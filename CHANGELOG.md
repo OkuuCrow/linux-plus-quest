@@ -1,0 +1,34 @@
+# Changelog
+
+## 4.1.0 — 2026-12-17
+
+### Added
+- **Enterprise Keep**, a seventh region for Rocky Linux and RHEL-family work. It's a bonus track, so it doesn't change your exam-readiness score.
+  - Atlas, a tortoise sysadmin guardian, with a full animated sprite, portrait, bio, stats and dialog lines.
+  - Regular battles against a new monster, the Unpatched CVE Gremlin.
+  - 14 lessons: the RHEL family, dnf in depth, BaseOS/AppStream/CRB/EPEL, subscriptions, Cockpit, tuned and kdump, SELinux in production, nmcli networking, XFS and Stratis storage, identity management, patch and change management, major upgrades (Leapp, migrate2rocky), Podman, and Ansible at scale.
+  - 50 new battle questions.
+  - 6 dungeon labs: Rocky repos (CRB and EPEL), the Cockpit web console, an SELinux custom port and folder, Security patch night (boss), tuned and crash capture, and a static IP with nmcli plus a firewalld rich rule.
+- The simulated terminal now behaves like a Rocky Linux server:
+  - Package management: `dnf` repos, install, history and undo, security updateinfo, and `needs-restarting`. Plus `rpm -q*`.
+  - SELinux: `semanage port`/`fcontext`, `restorecon`, `audit2why`, and `ausearch` for AVC denials.
+  - Networking: firewalld zones and rich rules, `nmcli`.
+  - Tuning: `tuned-adm`, `kdumpctl`.
+  - Kernel updates that take effect after a reboot.
+
+### Fixed
+- The Treasure vault pop-up no longer shakes while a chest opens. The chest animation was overflowing the dialog, so its scrollbar kept toggling and the dialog kept resizing.
+- A few leftover "capsule" wordings now say "chest".
+
+## 4.0.0
+- Full RPG redesign: parchment and night themes, pixel headings, an illustrated world map, turn-based quiz battles with monsters, full-body animated party members, typewriter dialog, and treasure chests.
+
+## 3.0.0
+- Engagement layer: bits, chest tickets, gacha chests with pity, 81 collectibles, daily bounties, streak shields, fever combos, lucky drops, and crew friendship.
+- Bonus "good to know" region.
+
+## 2.x
+- Desktop builds (.deb, .rpm, Windows), more lessons and labs, unique characters per region.
+
+## 1.0.0
+- First web version: lessons, quizzes, and simulated terminal labs.

@@ -1,0 +1,86 @@
+{
+  "name": "linux-plus-quest",
+  "productName": "Linux+ Quest",
+  "version": "4.1.0",
+  "description": "A calm, game-style study app for the CompTIA Linux+ XK0-006 exam with hands-on terminal labs.",
+  "main": "main.js",
+  "author": {
+    "name": "Jacob Holby"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/OkuuCrow/linux-plus-quest",
+  "scripts": {
+    "start": "electron .",
+    "build:app": "node ../scripts/build.js",
+    "dist:linux": "node ../scripts/build.js && electron-builder --linux deb rpm",
+    "dist:win": "node ../scripts/build.js && electron-builder --win dir --x64"
+  },
+  "build": {
+    "appId": "com.jacobholby.linuxplusquest",
+    "productName": "Linux+ Quest",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "app/**"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "rpm"
+      ],
+      "category": "Education",
+      "icon": "build/icons",
+      "maintainer": "Jacob Holby",
+      "synopsis": "Linux+ exam practice with labs"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "portable": {
+      "artifactName": "Linux-Plus-Quest-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OkuuCrow/linux-plus-quest.git"
+  }
+}

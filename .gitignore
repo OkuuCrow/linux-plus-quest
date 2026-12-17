@@ -1,0 +1,15 @@
+# build output
+dist/
+release/
+desktop/dist/
+desktop/app/index.html
+
+# dependencies
+node_modules/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
