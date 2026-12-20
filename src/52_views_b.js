@@ -4,7 +4,7 @@ function startQuiz(kind,d,n){let pool;
   if(kind==='exam'){pool=[];for(const k in DOMAINS){const c=Math.round(n*DOMAINS[k].p/100);pool.push(...shuf(QS.filter(q=>q.d==k)).slice(0,c))}pool=shuf(pool)}
   else{pool=QS.filter(q=>d==='missed'?isMissed(q):(+d?q.d===+d:true));const rank=q=>isMissed(q)?0:!P.q[q.q]?1:2;pool=shuf(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,n)}
   if(!pool.length){V.quiz={mode:'menu',note:d==='missed'?'No missed questions are waiting. Nice work.':'No questions here yet.'};return}
-  V.quiz={mode:'run',kind,d,list:pool.map(q=>({q,ord:shuf([0,1,2,3]),pick:null})),i:0,ok:0,combo:0,best:0,gained:0,timed:kind==='exam'&&V.timed,end:kind==='exam'&&V.timed?Date.now()+90*60000*pool.length/90:0}}
+  V.quiz={mode:'run',kind,d,list:pool.map(q=>({q,ord:shuf([0,1,2,3]),pick:null})),i:0,ok:0,combo:0,best:0,gained:0,mp:2,guard:false,timed:kind==='exam'&&V.timed,end:kind==='exam'&&V.timed?Date.now()+90*60000*pool.length/90:0}}
 const SWORD='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14 2l2 2-9 9-2-2z" fill="#d5dae3" stroke="#1b1a24" stroke-width="1.5"/><path d="M3 11l4 4M2 16l3-3" stroke="#1b1a24" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function arena(Q,it){const q=it.q,boss=Q.kind==='boss',exam=Q.kind==='exam',cd=boss?+Q.d:q.d,r=V.react;V.react=null;const hp=100-pct(Q.ok,Q.list.length);
   const ally=boss||exam?0:cd;const allyState=r==='hit'?'attack':r==='miss'?'dodge':it.pick!==null&&it.pick!==q.a&&!exam?'think':'idle';
@@ -31,18 +31,18 @@ ${P.exams.length?`<p class="small muted" style="margin-bottom:0">Past scores: ${
   const left=Q.timed?Math.max(0,Math.round((Q.end-Date.now())/60000)):null;const cd=boss?+Q.d:q.d;
   return `<div style="--rc:${RC(cd)}"><div class="row between" style="margin-bottom:8px"><span class="tag">${boss?'Boss battle · ':exam?'Grand Tournament · ':''}Turn ${Q.i+1} of ${Q.list.length}</span><span class="row" style="gap:8px">${Q.combo>=5&&!exam?'<span class="feverbadge">FEVER x2</span>':''}${Q.combo>=2?`<span class="combo">COMBO x${Q.combo}</span>`:''}${left!==null?`<span class="pill">${left} min left</span>`:''}<span class="pill" style="color:${RC(q.d)}">${REGION_NAME[q.d]}</span></span></div>
 ${arena(Q,it)}
-<div class="card battlewin ${Q.combo>=5&&!exam?'fever':''}"><h2 style="margin:0 0 6px;font-family:var(--body);font-weight:700;font-size:1.25em">${esc(q.q)}</h2><div class="menu">
-${it.ord.map((k,j)=>{let c='opt';if(shown){if(k===q.a)c+=' right';else if(k===it.pick)c+=' wrong'}else if(exam&&it.pick===k)c+=' chosen';
-  return `<button class="${c}" data-act="pick" data-k="${k}" ${shown?'disabled':''}><span class="key">${shown&&k===q.a?px('check',16):j+1}</span><span>${esc(q.o[k])}</span></button>`}).join('')}</div>
+<div class="card battlewin ${Q.combo>=5&&!exam?'fever':''}">${!exam&&!Q.noSkills?skillBar(Q,it,shown):''}<h2 style="margin:0 0 6px;font-family:var(--body);font-weight:700;font-size:1.25em">${esc(q.q)}</h2><div class="menu">
+${it.ord.map((k,j)=>{let c='opt';const sc=!shown&&it.scan&&it.scan.includes(k);if(sc)c+=' scanned';if(shown){if(k===q.a)c+=' right';else if(k===it.pick)c+=' wrong'}else if(exam&&it.pick===k)c+=' chosen';
+  return `<button class="${c}" data-act="pick" data-k="${k}" ${shown||sc?'disabled':''}><span class="key">${shown&&k===q.a?px('check',16):j+1}</span><span>${esc(q.o[k])}</span></button>`}).join('')}</div>
 ${exam?`<div class="row"><button class="btn" data-act="qnext" ${it.pick===null?'disabled':''}>${Q.i+1<Q.list.length?'Next':'Finish tournament'}</button>${Q.i?'<button class="btn alt" data-act="qprev">Back</button>':''}<button class="btn alt" data-act="pick" data-k="-1">Skip</button></div>`
  :it.pick===null?`<button class="btn alt" data-act="pick" data-k="-1">I do not know yet</button>`:
  `<div class="box ${it.pick===q.a?'why':'trap'}"><b class="l">${it.pick===q.a?(boss?'Direct hit!':'Critical hit! Correct'):it.pick===-1?'No problem. Here is the answer':'Missed! Here is why'}</b>${esc(q.e)}</div>
  <button class="btn" data-act="qnext">${Q.i+1<Q.list.length?'Next turn':'End battle'} <span class="kbd">Enter</span></button>`}</div></div>`}
 function pick(k){const Q=V.quiz,it=Q.list[Q.i],q=it.q;if(Q.kind==='exam'){it.pick=k;if(k===-1){it.pick=-1;return next()}render();return}
-  if(it.pick!==null)return;it.pick=k;const r=P.q[q.q]=P.q[q.q]||{s:0,m:0};
+  if(it.pick!==null||(it.scan&&it.scan.includes(k)))return;it.pick=k;const r=P.q[q.q]=P.q[q.q]||{s:0,m:0};
   if(k===q.a){Q.ok++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);let xp=r.ok?2:10;if(r.m>0&&!r.fix){r.fix=1;badge('comeback');xp=10}r.ok=1;r.s++;if(Q.combo>=3)xp+=2;
-    if(Q.combo>=5)xp*=2;V.react='hit';V.dmg=xp;Q.bits=(Q.bits||0)+(Q.combo>=5?10:5);Q.gained+=xp;addXP(xp,Q.combo>=5?'FEVER x2':Q.combo>=3?'combo x'+Q.combo:'');emit('answer',{ok:1,d:q.d,combo:Q.combo,xp,fever:Q.combo>=5});if(Q.combo>=5)badge('combo5');if(Q.combo>=10)badge('combo10');beep(990,.08)}
-  else{Q.combo=0;r.m++;r.fix=0;r.s=0;V.react='miss';markActive()}save();render()}
+    if(Q.combo>=5)xp*=2;if(it.focus)xp*=2;Q.mp=Math.min(6,(Q.mp||0)+1);V.react='hit';V.dmg=xp;Q.bits=(Q.bits||0)+(Q.combo>=5?10:5);Q.gained+=xp;addXP(xp,Q.combo>=5?'FEVER x2':Q.combo>=3?'combo x'+Q.combo:'');emit('answer',{ok:1,d:q.d,combo:Q.combo,xp,fever:Q.combo>=5});if(Q.combo>=5)badge('combo5');if(Q.combo>=10)badge('combo10');beep(990,.08)}
+  else{if(Q.guard&&k!==-1&&Q.combo>0){Q.guard=false;toast('Guard held! Your combo is safe');}else{Q.combo=0;if(Q.guard&&k!==-1)Q.guard=false}r.m++;r.fix=0;r.s=0;V.react='miss';markActive()}save();render()}
 function next(){const Q=V.quiz;if(Q.i+1<Q.list.length){Q.i++}else finishQuiz();render();window.scrollTo(0,0)}
 function finishQuiz(){const Q=V.quiz;Q.mode='end';
   if(Q.kind==='exam'){Q.ok=0;for(const it of Q.list){const r=P.q[it.q.q]=P.q[it.q.q]||{s:0,m:0};if(it.pick===it.q.a){Q.ok++;if(!r.ok){r.ok=1;Q.gained+=10}if(r.m>0)r.fix=1}else{r.m++;r.fix=0}}
@@ -90,3 +90,13 @@ function backdrop(d){const W=800,H=270;const sky=(a,b,c)=>`<linearGradient id="s
   case 7:defs=sky('#1a2028','#262e3a','#343c48');g=`${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*104}" y="40" width="86" height="180" fill="#20262e" stroke="#3a4450" stroke-width="2"/>${Array.from({length:9},(_,r)=>`<rect x="${i*104+8}" y="${50+r*18}" width="70" height="12" fill="#2a323c"/><circle cx="${i*104+68}" cy="${56+r*18}" r="2" fill="${(i+r)%4?'#7ae08a':'#e8c060'}" class="led" style="animation-delay:${-((i*7+r*3)%10)/5}s"/>`).join('')}`).join('')}${floor('#2a3038','#14181c')}`;break;
   default:defs=sky('#3a3a4a','#8a7a6a','#d8b88a');g=`${ridge(jag(170,50,8,2),'#4a5040',.8)}${ridge(jag(200,30,10,6),'#3a4032')}${floor('#4a4a3a','#24241c')}`}
   return `<svg class="bd" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${defs}<radialGradient id="vg${d}" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#sk${d})"/>${g}<rect width="${W}" height="${H}" fill="url(#vg${d})"/></svg>`}
+
+/* ---- battle skills: spend MP (earned by right answers) for a tactical edge ---- */
+const SKILLS=[{id:'scan',n:'Scan',c:2,ico:'lantern',key:'S',who:0,t:'Pip scans the foe: two wrong answers fade away'},{id:'focus',n:'Focus',c:1,ico:'star',key:'F',who:1,t:'Ore focuses: this answer deals and earns double'},{id:'guard',n:'Guard',c:2,ico:'shield',key:'G',who:3,t:'Bastion guards: your next miss keeps your combo'}];
+function skillBar(Q,it,shown){const mp=Q.mp||0;return `<div class="skills" role="group" aria-label="Battle skills"><span class="mp" title="MP: earn 1 per right answer, up to 6" aria-label="${mp} of 6 MP">${Array.from({length:6},(_,i)=>`<i class="${i<mp?'on':''}"></i>`).join('')}<em>MP</em></span>
+${SKILLS.map(s=>{const active=(s.id==='focus'&&it.focus)||(s.id==='guard'&&Q.guard)||(s.id==='scan'&&it.scan);return `<button class="skill ${active?'on':''}" data-act="skill" data-s="${s.id}" title="${s.t} (${s.c} MP, key ${s.key})" ${shown||active||mp<s.c?'disabled':''}>${px(s.ico,16)}<b>${s.n}</b><span>${s.c}</span></button>`}).join('')}</div>`}
+function useSkill(id){const Q=V.quiz;if(!Q||Q.mode!=='run')return;const it=Q.list[Q.i],s=SKILLS.find(x=>x.id===id);if(!s||it.pick!==null||(Q.mp||0)<s.c)return;
+  if(id==='scan'){if(it.scan)return;const wrong=shuf([0,1,2,3].filter(k=>k!==it.q.a)).slice(0,2);it.scan=wrong}
+  if(id==='focus'){if(it.focus)return;it.focus=true}
+  if(id==='guard'){if(Q.guard)return;Q.guard=true}
+  Q.mp-=s.c;P.stats.skills=(P.stats.skills||0)+1;if(P.stats.skills>=20)badge('tactician');toast(s.t);beep(660,.06);save();render()}

@@ -22,7 +22,7 @@ const BADGES=[
 ['combo5','On a roll','Answer 5 in a row correctly','x5'],['combo10','Unstoppable','Answer 10 in a row correctly','x10'],['comeback','Comeback','Get right a question you missed before','R'],
 ['cards-50','Card shark','Review 50 command cards','C'],['boss-1','Gatekeeper','Beat a region boss','B'],['boss-5','All gates open','Beat all five region bosses','B5'],
 ['final','Exam ready','Score 720 or more on the practice exam','720'],['shop','Weekend hero','Finish the boss mission lab','!'],
-['focus','Deep focus','Finish a focus session','F'],['lvl5','Level 5','Reach level 5','5'],['lvl10','Level 10','Reach level 10','10']];
+['focus','Deep focus','Finish a focus session','F'],['train-1','Sparring partner','Win a Training Hall drill','T'],['train-25','Drill master','Win 25 Training Hall drills','T25'],['spell-all','Spellbook','Solve every Spellcraft puzzle','SP'],['tactician','Tactician','Use 20 battle skills','MP'],['lvl5','Level 5','Reach level 5','5'],['lvl10','Level 10','Reach level 10','10']];
 const toastBox=()=>document.getElementById('toasts');
 function toast(t,kind){if(!toastBox())return;const d=document.createElement('div');d.className='toast '+(kind||'');d.textContent=t;const b=toastBox();b.append(d);while(b.children.length>2)b.firstChild.remove();setTimeout(()=>d.remove(),2000)}
 function badge(id){if(P.badges[id])return;P.badges[id]=Date.now();save();const b=BADGES.find(x=>x[0]===id);if(b){toast('Badge unlocked: '+b[1]);beep(880,.12);setTimeout(()=>beep(1175,.15),120)}}

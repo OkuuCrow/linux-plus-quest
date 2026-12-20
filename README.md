@@ -3,9 +3,9 @@
 # Linux+ Quest
 
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
-Read short lessons, fight quiz battles, clear terminal dungeons and open treasure chests, guided by a party of animated 3D heroes.
+Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-5.0.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-5.1.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -29,6 +29,52 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Rewards that bring you back.** EXP, levels, daily bounties, streaks with shields, combo fever and treasure chests full of collectibles.
 - **No shame mechanics.** Missed a day? A streak shield covers it. Wrong answer? You get the explanation, not a penalty.
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
+
+---
+
+## New in 5.1
+
+### The Training Hall
+
+Five quick drills, each hosted by a party member. Each one takes a minute or two and teaches by doing. Wins give EXP, bits and friendship, and count toward a new daily bounty.
+
+![The Training Hall with five drill stations](docs/screenshots/14-training-hall.png)
+
+| Drill | Host | How it works |
+|---|---|---|
+| **Spellcraft** | Octavia | Build a command from rune tiles to meet a goal, then cast it. 40 spells, with decoy tiles and flag order that doesn't matter. |
+| **Order of Rites** | Vesper | Put shuffled steps in order: the boot process, LVM, SSH keys, the troubleshooting method, patch night and 11 more. |
+| **Permission Forge** | Bastion | Toggle read, write and execute bits to match an octal number, a symbolic string or plain words. Also read permissions back as numbers and work out umasks. |
+| **Rune Match** | Rook | A memory pairs game with six decks: ports, signals, key files, permissions, tools and systemd targets. |
+| **Quick Draw** | Ore | Type the command for each task against a 60-second clock. 50 tasks, with flexible answer checking and a list of what you missed. |
+
+| Spellcraft | Permission Forge |
+|:---:|:---:|
+| ![Spellcraft: building ssh-keygen -t ed25519 from tiles](docs/screenshots/15-spellcraft.png) | ![Permission Forge: toggling rwx bits for owner, group and others](docs/screenshots/16-permission-forge.png) |
+| **Rune Match** | **Order of Rites** |
+| ![Rune Match: matching ports with services](docs/screenshots/17-rune-match.png) | ![Order of Rites: the steps of opening a web page, checked](docs/screenshots/18-order-of-rites.png) |
+
+### Battle skills
+
+Right answers now earn **MP**. Spend it on three skills mid-battle, with the mouse or the keys `S`, `F` and `G`:
+- **Scan** (Pip, 2 MP): two wrong answers fade away.
+- **Focus** (Ore, 1 MP): this answer deals and earns double.
+- **Guard** (Bastion, 2 MP): your next miss keeps your combo.
+
+![A battle with the MP orbs and skill buttons above the question](docs/screenshots/19-battle-skills.png)
+
+### Lots more good to know
+
+Tinker's Wilds grew from 10 to **38 lessons** and from 21 to **106 questions**. The new topics include:
+- rsync, backups (3-2-1, restic, borg), jq, curl, tcpdump and Wireshark, strace and lsof
+- systemd timers, journalctl filters, safe Bash scripting, xargs, sed and awk recipes
+- Nginx reverse proxies, TLS and Let's Encrypt, WireGuard, fail2ban, GPG
+- Flatpak, Snap and AppImage, Python venvs, dotfiles, finding help, the desktop stack (Wayland, PipeWire)
+- cloud-init, logrotate, disk health (SMART, trim), git rescue, namespaces and cgroups, modern CLI tools, career paths
+
+New lessons end with an interactive **Quick Check**: answer right on the page for instant feedback, with no penalty. **Rook's riddle of the day** on the Camp screen asks one good-to-know question every day.
+
+![A Quick Check at the end of the TLS lesson](docs/screenshots/20-quick-check.png)
 
 ---
 
@@ -92,14 +138,15 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 
 | | |
 |---|---|
-| **77 lessons** | Short reads with key facts and "spells to know" (commands) |
-| **284 battle questions** | Explanations for every answer, with options shuffled each time |
+| **105 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks |
+| **369 battle questions** | Explanations for every answer, options shuffled each time, and battle skills |
 | **36 dungeon labs** | Hands-on tasks in a simulated terminal with about 140 commands |
 | **7 region bosses** | Ten-question boss battles, one per region |
+| **5 Training Hall drills** | Spellcraft, Order of Rites, Permission Forge, Rune Match and Quick Draw |
 | **Practice exam** | 60 questions weighted like the real exam, with an optional timer |
 | **Spell cards** | Flashcards that track which commands you know |
 | **81 collectibles** | 15 hats, 3 face items, 10 titles, 5 terminal themes, 48 lore cards |
-| **Badges and ranks** | 11 ranks, from Fresh Login to Linux+ Legend |
+| **25 badges and 11 ranks** | Ranks run from Fresh Login to Linux+ Legend |
 
 ### The seven regions
 
@@ -110,7 +157,7 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 | 3 | **Fortress Gate**: Security | Bastion, hedgehog gate guard | 18% | 9 | 41 | 4 |
 | 4 | **Automation Works**: Automation, Orchestration, Scripting | Octavia, octopus engineer | 17% | 9 | 43 | 5 |
 | 5 | **Fix-It Canyon**: Troubleshooting | Vesper, fox detective | 22% | 8 | 36 | 6 |
-| 6 | **Tinker's Wilds**: Bonus, good to know | Rook, raccoon tinkerer | bonus | 10 | 21 | 2 |
+| 6 | **Tinker's Wilds**: Bonus, good to know | Rook, raccoon tinkerer | bonus | 38 | 106 | 2 |
 | 7 | **Enterprise Keep**: Rocky Linux and RHEL | Atlas, tortoise sysadmin | bonus | 14 | 50 | 6 |
 
 Pip, the guide robot, travels with you everywhere and leads the party in the status window.
@@ -178,13 +225,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.0.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.0.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-5.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.0.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.0.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-5.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-5.0.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.1.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.1.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.1.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.1.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-5.1.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.1.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.1.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.1.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.1.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-5.1.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-5.1.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -193,7 +240,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-5.0.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-5.1.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -216,10 +263,12 @@ Your progress is saved on your device. Use **Options, Save crystal** to copy a b
 | Key | Action |
 |---|---|
 | `1` – `4` | Pick an answer in a battle |
+| `S` / `F` / `G` | Battle skills: Scan, Focus, Guard |
 | `Enter` | Next question, or run a command |
 | `Space` | Flip a spell card |
 | `Up` / `Down` | Command history in the terminal |
 | `Tab` | Complete a command or path in the terminal |
+| `Tab` (Quick Draw) | Pass on a task |
 | `Esc` | Close a pop-up |
 
 The **Focus** button under the menu starts a quiet study timer. Finishing a session earns 30 EXP.
@@ -266,8 +315,9 @@ Building the Arch package on a non-Arch system needs `bsdtar` (Debian/Ubuntu: `l
 
 ```
 src/                 app source, concatenated in a fixed order into one HTML file
-  1x_lessons_*.js    lessons (LESSONS) and regions (DOMAINS)
-  1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time
+  1x_lessons_*.js    lessons (LESSONS) and regions (DOMAINS); 19_lessons_wilds.js is the good-to-know expansion
+  1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time;
+                     an l field links a question to a lesson's Quick Check
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)
   27_engine_ent.js   Rocky Linux layer: dnf/rpm, SELinux tools, firewalld zones, nmcli, tuned, kdump
   3x_labs_*.js       labs (LABS); each step has a hint, a model answer and an ok(state) check
@@ -285,11 +335,13 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   58b_c3d_crew.js    the eight 3D party members
   58c_c3d_mon.js     the seven 3D monsters, plus 3D hats and glasses
   59_icons.js        16x16 pixel icon set
+  64_arcade.js       Training Hall drills with their puzzle data, plus the riddle of the day
   54_events.js       routing, keyboard and click handling, typewriter dialog
   60_base.css        design tokens, material textures, frames, typography
   61_ui.css          shell, command menu, buttons, dialog windows, gauges, ledgers, modal
   62_screens.css     per-screen layouts
   63_art.css         2D sprite and map animations
+  64_arcade.css      Training Hall, battle skills and Quick Checks
   45_body.html       page shell: command window and status window
   meta.html          page metadata
 vendor/three.min.js  Three.js r158 (MIT), inlined by the build

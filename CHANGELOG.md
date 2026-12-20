@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.1.0 — 2026-12-20
+
+### Added
+- **Training Hall**, a new screen with five drills, each hosted by a party member:
+  - Spellcraft: 40 command-building puzzles with decoy tiles; flag order doesn't matter.
+  - Order of Rites: 16 sequences to put in order.
+  - Permission Forge: toggle permission bits, read octal values and work out umasks.
+  - Rune Match: memory pairs with six decks.
+  - Quick Draw: a 60-second typing challenge with 50 tasks.
+- **Battle skills**: right answers earn MP to spend on Scan, Focus and Guard (keys S, F and G).
+- **Tinker's Wilds expansion**: 28 new good-to-know lessons (38 total) and 85 new questions (106 total).
+- **Quick Checks**: interactive questions at the end of lessons, with instant feedback and no penalty.
+- **Rook's riddle of the day** on the Camp screen.
+- A new daily bounty (win Training Hall drills) and four new badges: Sparring partner, Drill master, Spellbook, Tactician.
+
 ## 5.0.0 — 2026-12-20
 
 ### Added

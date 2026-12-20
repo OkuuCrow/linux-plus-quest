@@ -15,7 +15,7 @@ function markActive(){const t=today(),S=P.streak;if(S.last===t)return;
   S.last=t;S.best=Math.max(S.best,S.n);if([3,7,14,30,60,100].includes(S.n)){addTix(S.n>=30?3:S.n>=14?2:1,`${S.n}-day streak`)}if(S.n%7===0&&S.shields<3){S.shields++;toast('+1 streak shield','tix')}save();paintWallet()}
 /* daily quests: 3 per day, picked by date */
 const DQ=[{k:'correct',t:'Answer {n} questions right',n:[8,10,12]},{k:'steps',t:'Finish {n} lab steps',n:[4,6,8]},{k:'lesson',t:'Read {n} lesson',n:[1]},{k:'cards',t:'Flip {n} command cards',n:[10]},
- {k:'combo',t:'Hit a combo of 5',n:[1]},{k:'xp',t:'Earn {n} XP',n:[120,180]},{k:'boss',t:'Challenge a region boss',n:[1]},{k:'bonus',t:'Do anything in Tinker\'s Wilds',n:[1]},{k:'pull',t:'Open {n} treasure chest',n:[1]}];
+ {k:'combo',t:'Hit a combo of 5',n:[1]},{k:'xp',t:'Earn {n} XP',n:[120,180]},{k:'boss',t:'Challenge a region boss',n:[1]},{k:'bonus',t:'Do anything in Tinker\'s Wilds',n:[1]},{k:'pull',t:'Open {n} treasure chest',n:[1]},{k:'arcade',t:'Win {n} Training Hall drills',n:[2,3]}];
 function seeded(seed){let x=seed%2147483647;if(x<=0)x+=2147483646;return()=>(x=x*16807%2147483647)/2147483647}
 function daily(){const t=today();if(P.daily&&P.daily.date===t)return P.daily;const R=seeded(dayNum(t)*7919);const pool=DQ.slice();const qs=[];
   while(qs.length<3){const q=pool.splice(Math.floor(R()*pool.length),1)[0];const n=q.n[Math.floor(R()*q.n.length)];qs.push({k:q.k,t:q.t.replace('{n}',n),n,p:0,done:0})}
@@ -37,6 +37,7 @@ function emit(ev,a={}){markActive();
   case 'lesson':addBits(25,'lesson');track('lesson');addAff(a.d,25);if(a.d===6)track('bonus');break;
   case 'step':addBits(8);track('steps');addAff(a.d,10);if(a.d===6)track('bonus');lucky(.05,10);break;
   case 'labdone':addBits(40,'lab complete');addAff(a.d,30);break;
+  case 'arcade':track('arcade');addAff(a.d,15);lucky(.06,10);break;
   case 'boss':track('boss');if(a.win&&a.first){addBits(150,'boss defeated');addTix(1,'boss')}break;
   case 'card':track('cards');if(a.ok)addBits(2);break;
   case 'xp':track('xp',a.n);break;

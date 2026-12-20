@@ -1,4 +1,4 @@
-const VIEWS={home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
+const VIEWS={arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
 let lastKey=null;
 /* typewriter for dialog boxes: reveals text node by node; click or any key finishes it */
 const TW={running:false,timer:null,nodes:[]};
@@ -7,7 +7,7 @@ function typewrite(){finishType();const els=[...document.querySelectorAll('#app 
   for(const el of els){el.closest('.dlg')?.classList.add('typing');const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))nodes.push([n,n.nodeValue])}
   TW.nodes=nodes;nodes.forEach(([n])=>n.nodeValue='');const total=nodes.reduce((s,[,f])=>s+f.length,0);const step=Math.max(1,Math.ceil(total/70));let i=0,ci=0;TW.running=true;
   TW.timer=setInterval(()=>{let k=step;while(k>0&&i<nodes.length){const [n,f]=nodes[i];const take=Math.min(k,f.length-ci);n.nodeValue=f.slice(0,ci+take);ci+=take;k-=take;TW.ch=f[ci-1];if(ci>=f.length){i++;ci=0}}if(i>=nodes.length)finishType()},18)}
-function render(){const key=V.view+'|'+(V.lesson||'')+'|'+(V.lab?V.lab.def.id+V.lab.gen:'')+'|'+(V.quiz?V.quiz.mode+V.quiz.i:'');const changed=key!==lastKey;lastKey=key;
+function render(){const key=V.view+'|'+(V.lesson||'')+'|'+(V.lab?V.lab.def.id+V.lab.gen:'')+'|'+(V.quiz?V.quiz.mode+V.quiz.i:'')+'|'+(V.view==='arcade'&&V.ar?[V.ar.g,V.ar.i,V.ar.res,V.ar.n,V.ar.state,V.ar.fin].join(','):'');const changed=key!==lastKey;lastKey=key;
   const doit=()=>{document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',b.dataset.go===V.view?'page':'false'));
     $app.classList.toggle('still',!changed);$app.innerHTML=VIEWS[V.view]();paintHeader();paintNav();paintWallet();
     if(V.view==='labs'&&V.lab){labPaint();const c=document.getElementById('cmd');c&&c.focus({preventScroll:true})}
@@ -19,6 +19,8 @@ document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){f
   const a=b.dataset.act,d=b.dataset,Q=V.quiz;
   switch(a){
   case 'quest':doQuest(quests()[+d.i]);break;
+  case 'skill':useSkill(d.s);break;
+  case 'qc':qcPick(+d.n,+d.k);break;
   case 'node':go(d.k,d.id);break;
   case 'region':V.mapsel=+d.d;go('map');setTimeout(()=>{const r=document.getElementById('regpanel');r&&r.scrollIntoView({behavior:motionOn()?'smooth':'auto',block:'start'})},motionOn()?420:0);break;
   case 'mapreg':V.mapsel=+d.d;render();setTimeout(()=>{const r=document.getElementById('regpanel');r&&r.scrollIntoView({behavior:motionOn()?'smooth':'auto',block:'nearest'})},60);break;
@@ -66,7 +68,8 @@ document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){f
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('modal')){closeModal();return}
   if((e.key==='Enter'||e.key===' ')&&e.target instanceof SVGElement&&e.target.closest('[data-act]')){e.preventDefault();e.target.closest('[data-act]').dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
   if(!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!document.getElementById('modal')&&V.view==='practice'&&V.quiz&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const Q=V.quiz;
-    if(Q.mode==='run'){if(/^[1-4]$/.test(e.key)){const o=document.querySelectorAll('.opt')[+e.key-1];if(o&&!o.disabled){e.preventDefault();o.click()}return}
+    if(Q.mode==='run'){const sk={s:'scan',f:'focus',g:'guard'}[e.key.toLowerCase()];if(sk&&Q.kind!=='exam'){const b=document.querySelector(`[data-act=skill][data-s=${sk}]:not([disabled])`);if(b){e.preventDefault();b.click()}return}
+      if(/^[1-4]$/.test(e.key)){const o=document.querySelectorAll('.opt')[+e.key-1];if(o&&!o.disabled){e.preventDefault();o.click()}return}
       if(e.key==='Enter'){const n=document.querySelector('[data-act=qnext]:not([disabled])');if(n){e.preventDefault();n.click()}return}}
     if(Q.mode==='cards'&&Q.i<Q.list.length){if(!Q.flip&&(e.key===' '||e.key==='Enter')){e.preventDefault();document.querySelector('[data-act=flip]').click();return}
       if(Q.flip&&e.key==='1'){document.querySelector('[data-act=card-yes]').click();return}if(Q.flip&&e.key==='2'){document.querySelector('[data-act=card-no]').click();return}}}

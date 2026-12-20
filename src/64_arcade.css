@@ -1,0 +1,117 @@
+/* =====================================================================
+   Training Hall, battle skills and lesson Quick Checks
+   ===================================================================== */
+/* ---- hall: one large station and four smaller ones ---- */
+.hall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
+.station{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:8px 14px 12px 8px;color:var(--surf-ink);
+  border:16px solid transparent;border-image:var(--fr-gild) 16 / 16px stretch;background:var(--m-parch);background-origin:border-box;box-shadow:0 12px 26px -14px rgba(0,0,0,.8)}
+.station.big{grid-column:1/-1;border-width:24px;border-image:var(--fr-wood) 24 / 24px stretch;padding:8px 18px 14px 10px}
+.station .st-art{align-self:stretch;display:grid;place-items:center;min-width:110px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--rc) 45%,#4a3626),#1a110b 80%);border:1px solid #120b06;box-shadow:inset 0 0 0 1px var(--gold-lo)}
+.station.big .st-art{min-width:160px}
+.station h2{display:flex;align-items:center;gap:8px;font:700 1.25rem/1.2 var(--display);letter-spacing:.04em;margin:2px 0 4px}
+.station.big h2{font-size:1.6rem}
+.station p{margin:0 0 6px}
+.arbar{margin-bottom:10px}
+/* ---- Spellcraft ---- */
+.spellbook{padding:16px 18px;color:#f0e4c8;border:12px solid transparent;border-image:var(--fr-dlg) 12 / 12px stretch;background:var(--m-night);background-clip:padding-box;box-shadow:0 18px 36px -18px rgba(0,0,0,.9)}
+.incant{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:56px;padding:10px 12px;margin-bottom:14px;background:#0f0b08;border:1px solid #2a2016;box-shadow:inset 0 0 18px rgba(0,0,0,.7);font:.95rem var(--mono)}
+.incant .ps1{color:#9ccf8a;margin-right:4px}
+.incant .hint{color:#7a6a52;font:italic .9rem var(--body)}
+.incant.ok{box-shadow:inset 0 0 18px rgba(0,0,0,.7),0 0 0 2px #7fa86e}
+.incant.bad{box-shadow:inset 0 0 18px rgba(0,0,0,.7),0 0 0 2px #b0544a}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.rune{padding:7px 12px;cursor:pointer;font:600 .92rem/1.2 var(--mono);color:#2a1c11;background:linear-gradient(#f3e6c7,#d9c294);border:1px solid #6b5030;box-shadow:0 2px 0 #4a3420,inset 0 1px 0 rgba(255,255,255,.5);transition:transform .1s,filter .15s}
+.rune:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.rune:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 #4a3420}
+.rune:disabled{opacity:.28;cursor:default}
+.rune.on{color:#f3e7cb;background:linear-gradient(#5a3e26,#3b2617);border-color:var(--gold-lo);box-shadow:inset 0 0 0 1px rgba(236,209,138,.2)}
+.rune.on:disabled{opacity:1}
+/* ---- Order of Rites ---- */
+.rites{padding:14px 16px;color:var(--ink);border:1px solid #6b5030;background:var(--tx-grain),linear-gradient(180deg,#f3e6c7,#e6d2a6);box-shadow:inset 0 0 40px rgba(110,70,30,.22),0 14px 28px -14px rgba(0,0,0,.9)}
+:root[data-theme="dark"] .rites{background:var(--m-parch);color:var(--surf-ink)}
+.ritelist{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.ritelist li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:40px;padding:4px 6px;border-bottom:1px dotted var(--surf-line)}
+.ritelist .n{flex:none;width:26px;height:26px;display:grid;place-items:center;font:700 .82rem/1 var(--display);color:#f3e7cb;background:radial-gradient(circle at 38% 32%,#8a5a3a,#5a3a22);border-radius:50%;box-shadow:0 0 0 1px #24160c}
+.ritelist li.ok .n{background:var(--ico-check) center/15px no-repeat,radial-gradient(circle at 38% 32%,#f6e2a0,#c9a44c 60%,#8f7233);color:transparent}
+.ritelist li.bad .n{background:radial-gradient(circle at 38% 32%,#c4504a,#8e2a2a)}
+.ritelist .should{flex-basis:100%;margin-left:36px;font-size:.86rem;color:var(--good)}
+.ritelist .should::before{content:"Correct: ";font-weight:700}
+.slot-empty{font:italic .9rem var(--body);color:var(--surf-muted)}
+.ritepool{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;padding-top:10px;border-top:1px solid var(--surf-line)}
+.rite{text-align:left;padding:8px 12px;cursor:pointer;font:500 .98rem/1.3 var(--body);color:var(--surf-ink);background:rgba(255,250,235,.4);border:1px solid var(--bronze);box-shadow:0 2px 0 rgba(90,60,30,.35)}
+.rite:hover:not(:disabled){border-color:var(--burgundy-hi);background:rgba(255,250,235,.7)}
+.rite:disabled{opacity:.3;cursor:default}
+.rite.on{flex:1;background:linear-gradient(#f0d78a,#d8b766);color:#2a1c11;border-color:#8f7233}
+.rite.on:disabled{opacity:1}
+/* ---- Permission Forge ---- */
+.forgewrap{padding:16px 18px;color:#f0e4c8;border:16px solid transparent;border-image:var(--fr-iron) 16 / 16px stretch;background:radial-gradient(ellipse at 50% 120%,rgba(240,140,60,.25),transparent 60%),var(--m-stone);background-clip:padding-box}
+.forge{display:inline-grid;gap:6px;margin-bottom:14px}
+.fhead,.frow{display:grid;grid-template-columns:80px repeat(3,58px) 50px;gap:8px;align-items:center}
+.fhead span{font:500 .72rem/1 var(--pix);letter-spacing:.1em;text-transform:uppercase;color:#cdb894;text-align:center}
+.frow .who{font:700 .9rem/1 var(--display);letter-spacing:.06em;color:#efe1c0}
+.bit{height:46px;cursor:pointer;font:700 1.2rem/1 var(--mono);color:#8a8278;background:linear-gradient(#3a3632,#26231f);border:1px solid #0e0c0a;box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+.bit.on{color:#2a1a0c;background:radial-gradient(circle at 50% 40%,#ffe6a0,#f0a040 70%,#b85a20);box-shadow:0 0 14px rgba(240,160,64,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.bit:focus-visible{outline:2px dotted var(--gold-hi)}
+.frow .val{font:700 1.4rem/1 var(--display);color:var(--gold-hi);text-align:center}
+.readout{display:flex;align-items:baseline;gap:16px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(236,209,138,.2)}
+.readout .pix{font-size:1.2rem;color:#e9dcc0;letter-spacing:.12em}
+.readout b{font:700 2rem/1 var(--display);color:var(--gold-hi)}
+.forgewrap input.txt{width:140px;font:700 1.4rem var(--mono);text-align:center;color:#2a1c11;background:#efe1c0}
+/* ---- Rune Match ---- */
+.decks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.runegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;perspective:900px}
+.runecard{position:relative;height:110px;cursor:pointer;background:none;border:0;padding:0;transform-style:preserve-3d;transition:transform .45s var(--ease)}
+.runecard>span{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border:1px solid #120b06;padding:8px;text-align:center}
+.runecard .back{background:radial-gradient(circle at 50% 40%,#4a3a5a,#1e1626 80%);box-shadow:inset 0 0 0 2px var(--gold-lo),inset 0 0 0 4px #120b06,inset 0 0 0 5px rgba(236,209,138,.3)}
+.runecard .face{transform:rotateY(180deg);font:600 1rem/1.25 var(--body);color:#2a1c11;background:var(--tx-grain),linear-gradient(175deg,#f5ead0,#e3cfa3);box-shadow:inset 0 0 0 2px var(--bronze);word-break:break-word}
+.runecard.a .face{font-family:var(--mono);font-size:.95rem;font-weight:700}
+.runecard.up{transform:rotateY(180deg)}
+.runecard.got .face{box-shadow:inset 0 0 0 3px #7fa86e,0 0 14px rgba(127,168,110,.5);background:var(--tx-grain),linear-gradient(175deg,#eef2d8,#d6e0b0)}
+.runecard:hover:not(.up) .back{filter:brightness(1.15)}
+.calm .runecard{transition:none}
+/* ---- Quick Draw ---- */
+.quickdraw{padding:18px 20px;color:#f0e4c8;border:12px solid transparent;border-image:var(--fr-dlg) 12 / 12px stretch;background:var(--m-night);background-clip:padding-box}
+.qdtimer{height:10px;background:#120b06;border:1px solid var(--gold-lo);margin-bottom:16px;overflow:hidden}
+.qdtimer i{display:block;height:100%;background:linear-gradient(90deg,#b0544a,#e8b04a 30%,#ecd18a);transition:width .2s linear}
+.qdtask{font:700 1.45rem/1.3 var(--display);letter-spacing:.02em;color:#fff3d6;margin-bottom:14px;min-height:2.6em}
+.qdin{border:1px solid var(--gold-lo)}
+.qdin input{font-size:1.05rem}
+.okflash{color:#9cc68a}
+.misslist{margin:0;padding-left:1.1em}.misslist li{margin:8px 0}
+/* ---- battle skills ---- */
+.skills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(236,209,138,.14)}
+.mp{display:flex;align-items:center;gap:4px;margin-right:6px}
+.mp i{width:12px;height:12px;border-radius:50%;background:#1e1a24;border:1px solid #4a4058;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.mp i.on{background:radial-gradient(circle at 38% 32%,#b8d8ff,#4a7eb0 60%,#2a4a70);border-color:#8ab0e0;box-shadow:0 0 6px rgba(120,170,230,.6)}
+.mp em{font:600 .7rem/1 var(--pix);font-style:normal;letter-spacing:.1em;color:#8ab0e0;margin-left:4px}
+.skill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 4px;cursor:pointer;font:600 .8rem/1 var(--display);letter-spacing:.05em;color:#ecdfc4;background:rgba(255,248,230,.04);border:1px solid var(--gold-lo);transition:background .15s,border-color .15s}
+.skill span{font:600 .72rem/1 var(--pix);color:#8ab0e0}
+.skill:hover:not(:disabled){background:rgba(201,164,76,.15);border-color:var(--gold)}
+.skill:disabled{opacity:.38;cursor:default}
+.skill.on{opacity:1;color:#2a1a0c;background:linear-gradient(#f0d78a,#cfa950);border-color:#8f7233}.skill.on span{color:#2a1a0c}
+.opt.scanned{opacity:.3;text-decoration:line-through;text-decoration-color:rgba(236,209,138,.3)}
+.opt.scanned::before{display:none}
+/* ---- Quick Check ---- */
+.quickcheck .qcq{padding:10px 0;border-bottom:1px dotted var(--surf-line)}
+.quickcheck .qcq:last-child{border-bottom:0}
+.qcopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.qco{text-align:left;padding:7px 10px;cursor:pointer;font:400 .95rem/1.3 var(--body);color:var(--surf-ink);background:rgba(255,250,235,.35);border:1px solid var(--surf-line)}
+.qco:hover:not(:disabled){border-color:var(--bronze);background:rgba(255,250,235,.6)}
+.qco:disabled{cursor:default;opacity:.65}
+.qco.right{opacity:1;border-color:var(--good);background:rgba(95,140,80,.2);box-shadow:inset 3px 0 0 var(--good)}
+.qco.wrong{opacity:1;border-color:var(--bad);background:rgba(160,50,40,.14);box-shadow:inset 3px 0 0 var(--bad)}
+.qce{margin:8px 0 0}
+@media (max-width:960px){.hall{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .station,.station.big{grid-template-columns:1fr}.station .st-art{min-height:120px}
+  .runegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.runecard{height:92px}.runecard .face{font-size:.85rem}
+  .fhead,.frow{grid-template-columns:64px repeat(3,46px) 36px;gap:6px}.bit{height:42px}
+  .qcopts{grid-template-columns:1fr}
+  .qdtask{font-size:1.2rem}
+}
+.decks .btn.alt,.arbar .btn.alt{color:#e9dcc0;background:rgba(20,12,6,.35);border-color:var(--bronze)}
+.quickdraw{display:grid;grid-template-columns:1fr auto;gap:0 18px}.quickdraw>*{grid-column:1}.quickdraw .qdhost{grid-column:2;grid-row:1/span 5;align-self:center;border:1px solid var(--gold-lo);background:radial-gradient(circle at 50% 40%,#4a3626,#1a110b 80%)}
+@media (max-width:600px){.quickdraw .qdhost{display:none}}
+/* riddle of the day */
+.riddle .qcopts{margin-top:10px}
+.riddle .rq{font:600 1.05rem/1.4 var(--body)}
