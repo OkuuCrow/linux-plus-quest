@@ -22,8 +22,13 @@ const MON={
 <g transform="rotate(-20 98 70)"><rect class="k" x="86" y="62" width="26" height="12" rx="2" fill="#1f8a4c"/><path d="M90 74v4M96 74v4M102 74v4M108 74v4" stroke="#f0b000" stroke-width="2.5"/></g><circle class="drip" cx="40" cy="104" r="3" fill="#8fc7ff"/></g>`}};
 function mon(d,state='idle',sz=150){return `<svg class="mon ${state}" width="${sz}" height="${sz}" viewBox="0 0 120 120" role="img" aria-label="${MON[d].n}"><ellipse cx="60" cy="114" rx="34" ry="5" fill="rgba(0,0,0,.25)"/><g class="mw" style="transform-origin:60px 112px">${MON[d].svg}</g></svg>`}
 /* ---- Treasure chest. viewBox 0 0 120 110 ---- */
-function chest(r=1,open=false,sz=120){const gem=RAR[r].c;return `<svg class="chest r${r} ${open?'open':''}" width="${sz}" height="${Math.round(sz*110/120)}" viewBox="0 0 120 110" aria-hidden="true">
-<g class="rays" style="transform-origin:60px 56px">${[0,30,60,90,120,150].map(a=>`<path d="M60 56L48 -40h24z" fill="${gem}" opacity=".35" transform="rotate(${a} 60 56)"/><path d="M60 56L48 -40h24z" fill="${gem}" opacity=".35" transform="rotate(${a+180} 60 56)"/>`).join('')}</g>
-<rect class="k" x="14" y="52" width="92" height="48" rx="6" fill="#9a5b2e"/><path d="M14 66h92" stroke="#6b3d1c" stroke-width="3"/><rect class="k" x="26" y="52" width="10" height="48" fill="#c9a24a"/><rect class="k" x="84" y="52" width="10" height="48" fill="#c9a24a"/>
-<g class="lid" style="transform-origin:60px 52px"><path class="k" d="M14 52V40q0-22 46-22t46 22v12z" fill="#b06a34"/><rect class="k" x="26" y="20" width="10" height="32" fill="#c9a24a"/><rect class="k" x="84" y="20" width="10" height="32" fill="#c9a24a"/></g>
-<rect class="k" x="50" y="44" width="20" height="22" rx="4" fill="#c9a24a"/><path class="k" d="M60 50l6 6-6 6-6-6z" fill="${gem}" style="stroke-width:2"/></svg>`}
+function chest(r=1,open=false,sz=120){const gem=RAR[r].c;const band=r>=4?'#d9b45a':r>=3?'#b8a06a':'#8d8a84',bandHi=r>=4?'#f6e2a0':'#c9c4ba';return `<svg class="chest r${r} ${open?'open':''}" width="${sz}" height="${Math.round(sz*110/120)}" viewBox="0 0 120 110" aria-hidden="true">
+<defs><linearGradient id="cw${r}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5030"/><stop offset="1" stop-color="#4a2e18"/></linearGradient></defs>
+<g class="rays" style="transform-origin:60px 56px">${[0,30,60,90,120,150].map(a=>`<path d="M60 56L50 -40h20z" fill="${gem}" opacity=".3" transform="rotate(${a} 60 56)"/><path d="M60 56L50 -40h20z" fill="${gem}" opacity=".3" transform="rotate(${a+180} 60 56)"/>`).join('')}</g>
+<ellipse cx="60" cy="102" rx="48" ry="5" fill="rgba(0,0,0,.35)"/>
+<rect class="k" x="14" y="52" width="92" height="48" fill="url(#cw${r})"/><path d="M14 64h92M14 76h92M14 88h92" stroke="#3a2212" stroke-width="1.4" opacity=".7"/>
+<rect class="k" x="26" y="52" width="9" height="48" fill="${band}"/><rect class="k" x="85" y="52" width="9" height="48" fill="${band}"/><path d="M27 54v44M86 54v44" stroke="${bandHi}" stroke-width="1.5" opacity=".6"/>
+<path class="k" d="M14 52h10v10H14zM96 52h10v10H96zM14 90h10v10H14zM96 90h10v10H96z" fill="#4a4643"/>
+<g class="lid" style="transform-origin:60px 52px"><path class="k" d="M14 52V40q0-22 46-22t46 22v12z" fill="url(#cw${r})"/><path d="M18 34q42-18 84 0" stroke="#3a2212" stroke-width="1.4" fill="none" opacity=".7"/>
+<path class="k" d="M26 52V24q4-3 9-4v32zM85 20q5 1 9 4v28h-9z" fill="${band}"/></g>
+<path class="k" d="M49 42h22v22q-11 6-22 0z" fill="${band}"/><circle cx="60" cy="50" r="4" fill="${gem}" stroke="#24160c" stroke-width="1.2"/><path d="M58.6 54h2.8l1 6h-4.8z" fill="#24160c"/></svg>`}

@@ -1,19 +1,19 @@
 <div align="center">
 
-# 🐧 Linux+ Quest
+# Linux+ Quest
 
-**A cozy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
-Learn in short lessons, fight quiz battles, clear terminal dungeons, open treasure chests, and build a party of Linux heroes.
+**A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
+Read short lessons, fight quiz battles, clear terminal dungeons and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-4.1.0-c8962e?style=flat-square)
-![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-3b4a9a?style=flat-square)
-![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20Web-2f7d4f?style=flat-square)
-![Offline](https://img.shields.io/badge/works-offline-6b4a2a?style=flat-square)
+![Version](https://img.shields.io/badge/version-5.0.0-c9a44c?style=flat-square)
+![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
+![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
+![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-555?style=flat-square)
 
-![The world map with seven regions, each guarded by a character](docs/screenshots/02-world-map.png)
+![The world map: an aged parchment chart of seven regions, each guarded by a 3D character](docs/screenshots/03-world-map.png)
 
-**[⬇ Download the latest release](https://github.com/OkuuCrow/linux-plus-quest/releases/latest)**
+**[Download the latest release](https://github.com/OkuuCrow/linux-plus-quest/releases/latest)**
 
 </div>
 
@@ -23,36 +23,68 @@ Learn in short lessons, fight quiz battles, clear terminal dungeons, open treasu
 
 Most certification prep is a wall of text and a timer. Linux+ Quest is built for brains that wander, including **ADHD and autistic learners**:
 
-- **One small thing at a time.** Lessons are a few minutes long. Each one opens with a short plain-English line from a character, then key facts, then the commands to know.
-- **Clear next step, always.** The Quest board on the Camp screen offers three things to do, and Pip, the guide robot, stands on the map where your next quest waits.
-- **Real hands-on practice.** Labs run in a simulated Linux terminal, so you type real commands and get realistic output without breaking anything.
-- **Rewards that keep you coming back.** XP, levels, daily bounties, streaks with shields, combo fever, and treasure chests full of collectibles.
-- **No shame mechanics.** Missed a day? Streak shields cover it. Wrong answer? You get the explanation, not a penalty screen.
-- **Calm mode.** One switch turns off all motion. Text size, font, and colors are adjustable.
+- **One small thing at a time.** Lessons take a few minutes. Each one opens with a plain-English line from a character, then the key facts, then the commands to know.
+- **A clear next step, always.** The quest board in Camp pins three things to do, and Pip, the guide robot, stands on the map where your next quest waits.
+- **Real hands-on practice.** Dungeons run in a simulated Linux terminal, so you type real commands and get realistic output without breaking anything.
+- **Rewards that bring you back.** EXP, levels, daily bounties, streaks with shields, combo fever and treasure chests full of collectibles.
+- **No shame mechanics.** Missed a day? A streak shield covers it. Wrong answer? You get the explanation, not a penalty.
+- **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
+
+---
+
+## New in 5.0
+
+### A party of 3D characters
+
+Every party member and monster is now a small 3D model with an animated face, drawn live with [Three.js](https://threejs.org/).
+
+![All eight party members and seven monsters as 3D models](docs/screenshots/10-models.png)
+
+- **They talk.** Mouths move with the dialog as it types out, opening wider on vowels.
+- **They're alive.** They breathe, blink, glance around and follow your pointer with their eyes. Octavia's tentacles curl, tails swish, Atlas's coffee steams and Pip's antenna glows.
+- **They react.** Hover over one to get a wave and a hello. In battle they cheer, think, lunge and flinch, and defeated monsters topple over.
+- **They dress up.** All 15 hats and 3 glasses from the treasure chests appear on the 3D models. The propeller and halo spin.
+- **They're light.** One shared renderer draws every character on screen, with a per-frame time budget. On computers without a usable graphics card the app switches to a lighter mode automatically. If WebGL isn't available at all, the original 2D drawings appear instead.
+
+### A traditional RPG interface
+
+The whole interface was redesigned in the spirit of classic Final Fantasy, Dragon Quest and Chrono Trigger menus:
+
+- **Materials:** a dark walnut desk, parchment and vellum panels, carved wooden frames with antique gold corner brackets, and subtle paper grain.
+- **Menu:** a command window on the right with a gold gauntlet cursor, plus a status window with your level, EXP bar and purse.
+- **Type:** Cinzel for titles, Alegreya for reading, and a pixel font only for small labels.
+- **Icons:** 31 hand-placed 16x16 pixel icons in the style of RPG inventory art.
+- **Screens:** an aged parchment world map with a compass rose, painted battle backdrops for every region, Dragon Quest style text windows and a notice board with wax-sealed quests.
+- **Themes:** Parchment by day, leather and gold for Night.
+- **Phones:** the command window becomes a header and a wooden bar along the bottom.
 
 ---
 
 ## Screenshots
 
-| Camp | Lesson |
+| Camp | Your party on stage |
 |:---:|:---:|
-| ![Camp screen with Pip's greeting, a quest board of three pinned quests, and a treasure banner](docs/screenshots/01-camp.png) | ![A lesson on file permissions, introduced by Marlo the otter](docs/screenshots/03-lesson.png) |
-| **Your home base.** A quest board, daily bounties, and your adventurer card. | **Short lessons.** Each region's guardian teaches its topics in plain language. |
+| ![Camp: Pip's dialog window, a wooden quest board with pinned notices, and the adventurer ledger](docs/screenshots/01-camp.png) | ![The seven guardians standing on a red carpet stage with name plates and readiness bars](docs/screenshots/02-party-stage.png) |
+| **Your home base.** The quest board, your adventurer ledger and daily bounties. | **Your party.** Hover to say hello, click to travel to that region. |
 
-| Quiz battle | Dungeon lab |
+| Lesson | Battle |
 |:---:|:---:|
-| ![A turn-based battle: Pip and Bastion face the Brute Force Imp over a firewalld question](docs/screenshots/04-battle.png) | ![An SELinux lab with the quest log on the left and a working terminal on the right](docs/screenshots/05-lab-terminal.png) |
-| **Turn-based battles.** Every right answer damages the monster, and your combo builds fever. | **Terminal dungeons.** A quest log of objectives, hints when you need them, and a real-feeling shell. |
+| ![A lesson page on file permissions with Marlo the otter talking in a dialog window](docs/screenshots/04-lesson.png) | ![Pip and Bastion fight the Brute Force Imp in front of a castle wall; a correct answer is marked](docs/screenshots/05-battle.png) |
+| **Short lessons.** A page from the region's tome, read aloud by its guardian. | **Turn-based battles.** Answer from the command window and watch the hit land. |
 
-| Treasure vault | Party |
+| Dungeon | Treasure |
 |:---:|:---:|
-| ![A treasure chest bursting open to reveal a lore card](docs/screenshots/06-treasure.png) | ![The party screen showing Ore the miner with stats, bio and friendship level](docs/screenshots/07-party.png) |
-| **Treasure chests.** Hats, glasses, titles, terminal themes, and 48 lore cards to collect. | **Your party.** Eight characters with bios, stats, favorite commands, and friendship levels. |
+| ![An SELinux dungeon: a quest log scroll beside an iron-framed terminal](docs/screenshots/06-dungeon.png) | ![A wooden chest bursting open to reveal a lore card](docs/screenshots/07-treasure.png) |
+| **Terminal dungeons.** A quest log of objectives, hints when you want them and a real-feeling shell. | **Treasure chests.** Hats, glasses, titles, terminal themes and 48 lore cards. |
 
-| Enterprise Keep (new in 4.1) | Night theme |
+| Party | Enterprise Keep |
 |:---:|:---:|
-| ![The Enterprise Keep region panel with Atlas the tortoise and 14 lessons and 6 labs](docs/screenshots/08-enterprise-keep.png) | ![The world map in the dark navy theme](docs/screenshots/09-dark-map.png) |
-| **Rocky Linux and RHEL** skills for real jobs, guarded by Atlas. | **Parchment by day, JRPG navy by night,** or match your device. |
+| ![The party screen: Octavia in a wizard hat with her stats, bio and equipment](docs/screenshots/08-party.png) | ![The Enterprise Keep region with Atlas the tortoise and its lessons and dungeons as waypoint seals](docs/screenshots/09-enterprise-keep.png) |
+| **Profiles.** Stats, bios, favorite commands, friendship and equipment. | **Rocky Linux and RHEL** skills for real jobs, guarded by Atlas. |
+
+| Night theme | On a phone |
+|:---:|:---:|
+| ![The world map and Enterprise Keep in the Night theme](docs/screenshots/11-night.png) | ![A battle on a phone screen](docs/screenshots/12-mobile-battle.png) ![Camp on a phone screen](docs/screenshots/13-mobile-camp.png) |
 
 ---
 
@@ -60,14 +92,14 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 
 | | |
 |---|---|
-| 📚 **77 lessons** | Short reads with key facts and "spells to know" (commands) |
-| ⚔️ **284 battle questions** | Explanations for every answer, with options shuffled each time |
-| 🖥️ **36 dungeon labs** | Hands-on tasks in a simulated terminal with about 140 commands |
-| 👑 **7 region bosses** | Ten-question boss battles, one per region |
-| 📝 **Practice exam** | 60 questions weighted like the real exam, with an optional timer |
-| 🃏 **Command cards** | Flashcards that track which commands you know |
-| 🎁 **81 collectibles** | 15 hats, 3 face items, 10 titles, 5 terminal themes, 48 lore cards |
-| 🏅 **Badges and ranks** | 11 ranks, from Fresh Login to Linux+ Legend |
+| **77 lessons** | Short reads with key facts and "spells to know" (commands) |
+| **284 battle questions** | Explanations for every answer, with options shuffled each time |
+| **36 dungeon labs** | Hands-on tasks in a simulated terminal with about 140 commands |
+| **7 region bosses** | Ten-question boss battles, one per region |
+| **Practice exam** | 60 questions weighted like the real exam, with an optional timer |
+| **Spell cards** | Flashcards that track which commands you know |
+| **81 collectibles** | 15 hats, 3 face items, 10 titles, 5 terminal themes, 48 lore cards |
+| **Badges and ranks** | 11 ranks, from Fresh Login to Linux+ Legend |
 
 ### The seven regions
 
@@ -81,7 +113,7 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 | 6 | **Tinker's Wilds**: Bonus, good to know | Rook, raccoon tinkerer | bonus | 10 | 21 | 2 |
 | 7 | **Enterprise Keep**: Rocky Linux and RHEL | Atlas, tortoise sysadmin | bonus | 14 | 50 | 6 |
 
-Pip, the guide robot, travels with you everywhere.
+Pip, the guide robot, travels with you everywhere and leads the party in the status window.
 
 ### The labs
 
@@ -98,15 +130,15 @@ The terminal is a full simulation written in JavaScript. It has a virtual filesy
 
 **Automation Works:** Schedule a job · Write your first script · Track changes with git · Slice text with awk and cut · Loops and decisions
 
-**Fix-It Canyon:** Find things and use pipes · The service will not start · No internet by name · 👑 Boss mission: bring the shop back online · The disk is full! · Why can Alice not log in?
+**Fix-It Canyon:** Find things and use pipes · The service will not start · No internet by name · Boss mission: bring the shop back online (boss) · The disk is full! · Why can Alice not log in?
 
 **Tinker's Wilds:** Hunt through logs with regex · SSH shortcuts with a config file
 
-**Enterprise Keep:** Rocky repos: CRB and EPEL · Set up the Cockpit web console · SELinux: custom port and folder · 👑 Security patch night · Tune a VM and capture crashes · Give a server a static IP
+**Enterprise Keep:** Rocky repos: CRB and EPEL · Set up the Cockpit web console · SELinux: custom port and folder · Security patch night (boss) · Tune a VM and capture crashes · Give a server a static IP
 
 </details>
 
-### New in 4.1: Enterprise Keep
+### Enterprise Keep (Rocky Linux and RHEL)
 
 A whole region for working on **Rocky Linux, RHEL, AlmaLinux and friends**, the systems you'll actually run at a job:
 
@@ -146,16 +178,36 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_4.1.0_amd64.deb` | `sudo apt install ./linux-plus-quest_4.1.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-4.1.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-4.1.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-4.1.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-4.1.0.x86_64.rpm` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-4.1.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-4.1.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-4.1.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.0.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.0.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-5.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.0.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.0.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-5.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-5.0.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 
-Your progress is saved on your device. Use **Options → Back up your progress** to copy a backup code that you can restore on another computer.
+### Arch Linux
+
+The release includes a native pacman package. Install it with:
+
+```bash
+sudo pacman -U ./linux-plus-quest-5.0.0-x86_64.pkg.tar.xz
+linux-plus-quest        # or find "Linux+ Quest" in your app menu
+```
+
+It installs to `/opt/Linux+ Quest`, with a menu launcher, icons and a `linux-plus-quest` command. To remove it: `sudo pacman -R linux-plus-quest`.
+
+To build the package yourself from this repository, use the included [PKGBUILD](packaging/arch/PKGBUILD). You need `base-devel`, `nodejs` and `npm`:
+
+```bash
+git clone https://github.com/OkuuCrow/linux-plus-quest.git
+cd linux-plus-quest/packaging/arch
+makepkg -si
+```
+
+Your progress is saved on your device. Use **Options, Save crystal** to copy a backup code you can restore on another computer.
 
 ---
 
@@ -164,19 +216,19 @@ Your progress is saved on your device. Use **Options → Back up your progress**
 | Key | Action |
 |---|---|
 | `1` – `4` | Pick an answer in a battle |
-| `Enter` | Next question or run a command |
-| `Space` | Flip a command card |
-| `↑` / `↓` | Command history in the terminal |
+| `Enter` | Next question, or run a command |
+| `Space` | Flip a spell card |
+| `Up` / `Down` | Command history in the terminal |
 | `Tab` | Complete a command or path in the terminal |
 | `Esc` | Close a pop-up |
 
-The **Focus** button in the top bar starts a quiet study timer. Finishing a session earns 30 XP.
+The **Focus** button under the menu starts a quiet study timer. Finishing a session earns 30 EXP.
 
 ### Comfort options
 
 - **Text size:** Smaller, Normal, Larger, Largest
-- **Font:** Easy-to-read font (Atkinson Hyperlegible, designed for low vision) or your system font
-- **Colors:** Match my device, Light (parchment), Dark (night)
+- **Font:** Book serif (Alegreya), Easy-to-read (Atkinson Hyperlegible, designed for low vision readers) or your system font
+- **Colors:** Match my device, Parchment, Night
 - **Motion:** Full, or Calm (nothing moves and text appears at once)
 - **Sounds:** off by default
 
@@ -196,7 +248,8 @@ node scripts/test-labs.js    # runs every lab's model answers through the termin
 cd desktop
 npm install
 npm start                    # run the desktop app
-npm run dist:linux           # .deb and .rpm into desktop/dist/
+npm run dist:linux           # .deb, .rpm and Arch .pkg.tar.xz into desktop/dist/
+npm run dist:arch            # just the Arch package
 npm run dist:win             # unpacked Windows build into desktop/dist/win-unpacked/
 ```
 
@@ -207,31 +260,42 @@ mkdir -p release
 makensis installer/windows/installer.nsi   # writes release/Linux-Plus-Quest-Setup-<version>.exe
 ```
 
-Building the Windows app requires a Windows machine, or Linux with the electron-builder toolchain.
+Building the Arch package on a non-Arch system needs `bsdtar` (Debian/Ubuntu: `libarchive-tools`).
 
 ### Project layout
 
 ```
 src/                 app source, concatenated in a fixed order into one HTML file
   1x_lessons_*.js    lessons (LESSONS) and regions (DOMAINS)
-  1x_q_*.js          battle questions (QS); the correct answer is always index 0, shuffled at display time
+  1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)
   27_engine_ent.js   Rocky Linux layer: dnf/rpm, SELinux tools, firewalld zones, nmcli, tuned, kdump
   3x_labs_*.js       labs (LABS); each step has a hint, a model answer and an ok(state) check
-  48_sprites.js      full-body character sprites (SVG) and animation states
-  48b_art.js         monsters and treasure chests
-  48c_map.js         the illustrated world map
-  49_chars.js        portraits, dialog and wearable items
+  48_sprites.js      2D full-body sprites (fallback when WebGL is unavailable)
+  48b_art.js         2D monsters and treasure chests
+  48c_map.js         the parchment world map
+  49_chars.js        2D portraits, dialog windows and wearable items
   49c_atlas.js       the Enterprise Keep guardian, monster and landmark
-  50_state.js        save data, XP, levels, badges, toasts
-  5x_views_*.js      screens: Camp, map, lessons, battles, labs, options
+  50_state.js        save data, EXP, levels, badges, toasts
+  5x_views_*.js      screens: Camp, map, lessons, battles (with painted backdrops), dungeons, options
   55_items.js        the collectible catalog
   56_meta.js         bits, tickets, chests with pity, dailies, streaks, fever, friendship
-  54_events.js       routing, keyboard and click handling, view transitions
-  4x_rpg_*.css       themes, UI, screens and animation styles
-  45_body.html       page shell and top bar
+  57_meta_views.js   treasure vault, party and collection screens
+  58_c3d_core.js     3D engine: shared WebGL renderer, toon materials, animation, lip sync, scheduler
+  58b_c3d_crew.js    the eight 3D party members
+  58c_c3d_mon.js     the seven 3D monsters, plus 3D hats and glasses
+  59_icons.js        16x16 pixel icon set
+  54_events.js       routing, keyboard and click handling, typewriter dialog
+  60_base.css        design tokens, material textures, frames, typography
+  61_ui.css          shell, command menu, buttons, dialog windows, gauges, ledgers, modal
+  62_screens.css     per-screen layouts
+  63_art.css         2D sprite and map animations
+  45_body.html       page shell: command window and status window
+  meta.html          page metadata
+vendor/three.min.js  Three.js r158 (MIT), inlined by the build
 desktop/             Electron wrapper (sandboxed, no Node in the page), icons and bundled fonts
 installer/windows/   NSIS installer script
+packaging/arch/      PKGBUILD for building the Arch package with makepkg
 scripts/             build.js and test-labs.js
 docs/screenshots/    images used in this README
 ```
@@ -266,4 +330,6 @@ This is an independent study aid. It is not affiliated with or endorsed by CompT
 
 ## License
 
-[MIT](LICENSE) © 2026 Jacob Holby. The bundled fonts are under the SIL Open Font License.
+[MIT](LICENSE) © 2026 Jacob Holby.
+
+Credits: [Three.js](https://threejs.org/) (MIT, see `vendor/THREE-LICENSE.txt`). Fonts under the SIL Open Font License: Cinzel, Alegreya and Alegreya SC, Atkinson Hyperlegible, Pixelify Sans, JetBrains Mono.

@@ -1,0 +1,60 @@
+# Maintainer: Jacob Holby
+#
+# Builds Linux+ Quest from this source checkout. The repository is private,
+# so makepkg cannot download it; instead, clone the repo and run from here:
+#
+#   cd packaging/arch
+#   makepkg -si
+#
+# For a ready-made package, download linux-plus-quest-<version>-x86_64.pkg.tar.xz
+# from the GitHub release and run:  sudo pacman -U linux-plus-quest-*.pkg.tar.xz
+
+pkgname=linux-plus-quest
+pkgver=5.0.0
+pkgrel=1
+pkgdesc="An RPG-style study app for the CompTIA Linux+ (XK0-006) exam, with 3D characters and hands-on terminal labs"
+arch=('x86_64')
+url="https://github.com/OkuuCrow/linux-plus-quest"
+license=('MIT')
+depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'libnotify' 'xdg-utils' 'at-spi2-core' 'mesa')
+makedepends=('nodejs' 'npm')
+options=('!strip' '!debug')
+source=()
+
+_root() { realpath "$startdir/../.."; }
+
+build() {
+  cd "$(_root)"
+  node scripts/build.js
+  cd desktop
+  npm ci --no-audit --no-fund
+  npx electron-builder --linux dir --x64
+}
+
+package() {
+  local root; root="$(_root)"
+  install -dm755 "$pkgdir/opt/$pkgname"
+  cp -a "$root/desktop/dist/linux-unpacked/." "$pkgdir/opt/$pkgname/"
+  chmod 4755 "$pkgdir/opt/$pkgname/chrome-sandbox"
+
+  install -dm755 "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/$pkgname" "$pkgdir/usr/bin/$pkgname"
+
+  for s in 16 32 48 64 128 256 512; do
+    install -Dm644 "$root/desktop/build/icons/${s}x${s}.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/$pkgname.png"
+  done
+
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$pkgname.desktop" <<EOF
+[Desktop Entry]
+Name=Linux+ Quest
+Comment=Study for CompTIA Linux+ with lessons, battles and terminal labs
+Exec=$pkgname %U
+Icon=$pkgname
+Terminal=false
+Type=Application
+Categories=Education;
+StartupWMClass=Linux+ Quest
+EOF
+
+  install -Dm644 "$root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

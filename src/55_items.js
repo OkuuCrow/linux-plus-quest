@@ -1,5 +1,5 @@
 /* ---- Collectibles: every capsule item. r: 1 common, 2 rare, 3 epic, 4 legendary ---- */
-const RAR={1:{n:'Common',c:'#8a8f9c'},2:{n:'Rare',c:'#2f8fd6'},3:{n:'Epic',c:'#9b4fe0'},4:{n:'Legendary',c:'#f0a500'}};
+const RAR={1:{n:'Common',c:'#8f8a80'},2:{n:'Rare',c:'#4a7eb0'},3:{n:'Epic',c:'#8a62b0'},4:{n:'Legendary',c:'#c9a44c'}};
 const ITEMS=[];const add=(type,id,r,name,x)=>ITEMS.push({type,id,r,name,x});
 [['beanie',1,'Cozy beanie'],['party',1,'Party hat'],['flower',1,'Daisy clip'],['bow',1,'Big bow'],['chef',1,'Chef hat'],['tophat',2,'Top hat'],['cowboy',2,'Cowboy hat'],['propeller',2,'Propeller cap'],['headphones',2,'Headphones'],['wizard',3,'Wizard hat'],['viking',3,'Viking helmet'],['halo',3,'Halo'],['crown',3,'Royal crown'],['laurel',4,'Golden laurel'],['astro',4,'Astronaut helmet']].forEach(([id,r,n])=>add('hat',id,r,n));
 [['nerd',1,'Round glasses'],['shades',2,'Cool shades'],['monocle',3,'Golden monocle']].forEach(([id,r,n])=>add('face',id,r,n));

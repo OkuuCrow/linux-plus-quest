@@ -51,13 +51,6 @@
 .chest.open .lid{transform:translateY(-6px) rotate(-28deg) translateX(-8px)}.chest.open .rays{opacity:1;animation:spin 6s linear infinite}
 .chest.shake{animation:capshake .6s ease-in-out 2}@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes capshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
-/* ---- map ---- */
-.worldmap{width:100%;height:auto;display:block;border-radius:12px}.worldmap g{transform-box:view-box}
-.ml-sea{fill:var(--m-sea)}.ml-land{fill:var(--m-land);stroke:#1b1a24;stroke-width:4}.ml-grass{fill:var(--m-grass)}.ml-waves path{stroke:var(--m-wave)}
-.ml-path{fill:none;stroke:var(--m-path);stroke-width:7;stroke-dasharray:4 14;stroke-linecap:round}
-.ml-label{font-family:var(--pix);font-weight:700;font-size:20px;fill:var(--m-text)}.ml-banner{font-family:var(--pix);font-weight:700;font-size:17px;fill:#fff;paint-order:stroke;stroke:#1b1a24;stroke-width:3px}
-.reg{cursor:pointer}.reg .regglow{fill:transparent;transition:fill .3s}.reg:hover .regglow,.reg:focus .regglow{fill:color-mix(in srgb,#ffd34d 22%,transparent)}.reg.sel .regglow{fill:color-mix(in srgb,#ffd34d 32%,transparent);stroke:#ffd34d;stroke-width:3;stroke-dasharray:8 6}
-.reg:focus{outline:none}
 .smoke circle{animation:smoke 3s ease-out infinite;transform-box:fill-box;transform-origin:center}.smoke circle:nth-child(2){animation-delay:-1s}.smoke circle:nth-child(3){animation-delay:-2s}
 @keyframes smoke{0%{transform:translateY(10px) scale(.5);opacity:0}30%{opacity:.9}100%{transform:translateY(-26px) scale(1.4);opacity:0}}
 .gear{animation:spin 6s linear infinite}.gear.rev{animation-direction:reverse;animation-duration:4s}
@@ -65,6 +58,11 @@
 .beam{animation:beam 4s ease-in-out infinite}@keyframes beam{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}}
 .boat{animation:boat 3s ease-in-out infinite}@keyframes boat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(4px) rotate(2deg)}}
 .fire{animation:fire .4s steps(2) infinite alternate}@keyframes fire{to{transform:scaleY(.82) scaleX(1.1)}}
-.cloud{animation:cloud 40s linear infinite}.cloud.c2{animation-duration:55s;animation-delay:-20s}@keyframes cloud{0%{transform:translateX(-120px)}50%{transform:translateX(160px)}100%{transform:translateX(-120px)}}
-.camp{cursor:pointer}.hero{pointer-events:none}
+.cloud{animation:cloud 40s linear infinite}.cloud.c2{animation-duration:55s;animation-delay:-20s}@keyframes cloud{0%{transform:translateX(-120px)}50%{transform:translateX(160px)}100%{transform:translateX(-120px)}}.hero{pointer-events:none}
 .led{animation:flicker 1.1s steps(2) infinite}.led.l1{animation-delay:-.4s}.led.l2{animation-delay:-.8s}.spr .steam{animation:emote 1.6s ease-in-out infinite}
+
+/* 3D canvases do their own animation: none of the SVG sprite CSS applies to them */
+canvas.c3d{display:block;flex:none;transform:none!important;filter:none!important;animation:none!important;image-rendering:auto}
+.member canvas.c3d,.foetile canvas.c3d,.crewchip canvas.c3d,.note canvas.c3d{cursor:inherit}
+.dlg .portrait canvas.c3d{width:100px!important;height:100px!important}
+@media (max-width:600px){.dlg .portrait canvas.c3d{width:70px!important;height:70px!important}}

@@ -1,5 +1,31 @@
 # Changelog
 
+## 5.0.0 — 2026-12-20
+
+### Added
+- **3D characters.** The eight party members and seven monsters are now low-poly toon-shaded 3D models, drawn with Three.js (bundled, works offline).
+  - Mouths move in time with the typewriter dialog, opening wider on vowels.
+  - Idle life: breathing, blinking, glancing around, eyes that follow the pointer, plus per-character motion (tentacles, tails, steam, antenna).
+  - Reactions: a wave and hello on hover, and battle states (cheer, think, attack, hurt, defeated).
+  - All 15 hats and 3 glasses have 3D versions. The propeller and halo spin.
+  - One shared renderer with a per-frame time budget, a lighter mode for software rendering, and the 2D art as a fallback when WebGL is missing.
+- **Traditional RPG redesign** of every screen:
+  - New design system: walnut, parchment, antique gold, forest green and burgundy, with paper, wood, stone and leather textures.
+  - Carved wooden frames with gold corner brackets, gilt-edged parchment panels and engraved title plaques.
+  - A command menu window on the right with a gold gauntlet cursor, and a status window with the party leader, level, EXP and purse.
+  - Typography: Cinzel titles, Alegreya body text, a pixel font for small labels.
+  - 31 hand-placed 16x16 pixel icons replace the old icons and symbols.
+  - A parchment world map with ink coastlines, a compass rose, a cartouche and ribbon banners.
+  - Painted battle backdrops for every region, a Dragon Quest style command window, and Dragon Quest style dialog boxes.
+  - A wooden quest board with wax-sealed notices, a party stage, a tome-style lesson page and a scroll quest log.
+  - Redrawn treasure chests in wood and iron.
+  - A Night theme in leather and gold, and a phone layout with a bottom menu bar.
+- **Arch Linux package** (`.pkg.tar.xz`) and a `PKGBUILD` in `packaging/arch/`.
+- A "Book serif" font option (the new default). Easy-to-read Atkinson Hyperlegible and the system font are still available.
+
+### Fixed
+- Elements with the `hidden` attribute could still show, such as the Skip button after a chest opened.
+
 ## 4.1.0 — 2026-12-17
 
 ### Added

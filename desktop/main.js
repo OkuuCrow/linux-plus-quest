@@ -10,5 +10,7 @@ function create(){
 Menu.setApplicationMenu(Menu.buildFromTemplate([
   {label:'File',submenu:[{role:'quit'}]},
   {label:'View',submenu:[{role:'reload'},{type:'separator'},{role:'zoomIn'},{role:'zoomOut'},{role:'resetZoom'},{type:'separator'},{role:'togglefullscreen'}]}]));
+/* the 3D party needs WebGL; on machines without a usable GPU (VMs) let Chromium fall back to software rendering */
+app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 app.whenReady().then(create);
 app.on('window-all-closed',()=>app.quit());

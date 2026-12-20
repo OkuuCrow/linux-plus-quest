@@ -1,7 +1,7 @@
 {
   "name": "linux-plus-quest",
   "productName": "Linux+ Quest",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "A calm, game-style study app for the CompTIA Linux+ XK0-006 exam with hands-on terminal labs.",
   "main": "main.js",
   "author": {
@@ -12,7 +12,8 @@
   "scripts": {
     "start": "electron .",
     "build:app": "node ../scripts/build.js",
-    "dist:linux": "node ../scripts/build.js && electron-builder --linux deb rpm",
+    "dist:linux": "node ../scripts/build.js && electron-builder --linux deb rpm pacman",
+    "dist:arch": "node ../scripts/build.js && electron-builder --linux pacman",
     "dist:win": "node ../scripts/build.js && electron-builder --win dir --x64"
   },
   "build": {
@@ -73,6 +74,20 @@
     },
     "portable": {
       "artifactName": "Linux-Plus-Quest-Portable-${version}.exe"
+    },
+    "pacman": {
+      "depends": [
+        "gtk3",
+        "nss",
+        "alsa-lib",
+        "libxss",
+        "libxtst",
+        "libnotify",
+        "xdg-utils",
+        "at-spi2-core",
+        "mesa"
+      ],
+      "artifactName": "${name}-${version}-x86_64.pkg.tar.xz"
     }
   },
   "devDependencies": {

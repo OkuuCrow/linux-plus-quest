@@ -6,7 +6,7 @@ function finishType(){clearInterval(TW.timer);for(const [n,full] of TW.nodes)n.n
 function typewrite(){finishType();const els=[...document.querySelectorAll('#app .tw, .modal .tw')].slice(0,2);if(!els.length)return;const nodes=[];
   for(const el of els){el.closest('.dlg')?.classList.add('typing');const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))nodes.push([n,n.nodeValue])}
   TW.nodes=nodes;nodes.forEach(([n])=>n.nodeValue='');const total=nodes.reduce((s,[,f])=>s+f.length,0);const step=Math.max(1,Math.ceil(total/70));let i=0,ci=0;TW.running=true;
-  TW.timer=setInterval(()=>{let k=step;while(k>0&&i<nodes.length){const [n,f]=nodes[i];const take=Math.min(k,f.length-ci);n.nodeValue=f.slice(0,ci+take);ci+=take;k-=take;if(ci>=f.length){i++;ci=0}}if(i>=nodes.length)finishType()},18)}
+  TW.timer=setInterval(()=>{let k=step;while(k>0&&i<nodes.length){const [n,f]=nodes[i];const take=Math.min(k,f.length-ci);n.nodeValue=f.slice(0,ci+take);ci+=take;k-=take;TW.ch=f[ci-1];if(ci>=f.length){i++;ci=0}}if(i>=nodes.length)finishType()},18)}
 function render(){const key=V.view+'|'+(V.lesson||'')+'|'+(V.lab?V.lab.def.id+V.lab.gen:'')+'|'+(V.quiz?V.quiz.mode+V.quiz.i:'');const changed=key!==lastKey;lastKey=key;
   const doit=()=>{document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',b.dataset.go===V.view?'page':'false'));
     $app.classList.toggle('still',!changed);$app.innerHTML=VIEWS[V.view]();paintHeader();paintNav();paintWallet();
@@ -79,9 +79,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
     if(!dir&&v.trim()===part)opts=Object.keys(C).filter(k=>k.startsWith(base));else{const n=get(s,abs(s,dir||'.'));opts=n&&n.t==='d'?Object.keys(n.ch).filter(k=>k.startsWith(base)).map(k=>k+(n.ch[k].t==='d'?'/':'')):[]}
     if(opts.length===1)e.target.value=v.slice(0,v.length-base.length)+opts[0];else if(opts.length>1){L.out+=`<span class="muted">${esc(opts.join('  '))}</span>\n`;labPaint();e.target.focus()}}});
 /* ---- Focus session ---- */
-let FT=null;function toggleFocus(){const el=document.getElementById('focusbtn');if(FT){clearInterval(FT.i);FT=null;el.textContent='Focus';toast('Focus session stopped');return}
-  FT={end:Date.now()+P.set.focusMin*60000};const tick=()=>{const left=Math.max(0,FT.end-Date.now());const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;el.textContent=`Focus ${m}:${String(s).padStart(2,'0')}`;
-    if(left<=0){clearInterval(FT.i);FT=null;el.textContent='Focus';P.stats.focus++;badge('focus');addXP(30,'focus session');emit('focus');modal(`${pip('Focus session complete. A short break now helps it stick. Stand up, stretch, drink some water.','happy')}<div class="row" style="margin-top:14px"><button class="btn" data-act="close-modal">Okay</button></div>`)}};
+let FT=null;function toggleFocus(){const el=document.getElementById('focusbtn');if(FT){clearInterval(FT.i);FT=null;el.querySelector('.ft').textContent='Focus';toast('Focus session stopped');return}
+  FT={end:Date.now()+P.set.focusMin*60000};const tick=()=>{const left=Math.max(0,FT.end-Date.now());const m=Math.floor(left/60000),s=Math.floor(left/1000)%60;el.querySelector('.ft').textContent=`${m}:${String(s).padStart(2,'0')}`;el.querySelector('.ft').style.display='inline';
+    if(left<=0){clearInterval(FT.i);FT=null;el.querySelector('.ft').textContent='Focus';el.querySelector('.ft').style.display='';P.stats.focus++;badge('focus');addXP(30,'focus session');emit('focus');modal(`${pip('Focus session complete. A short break now helps it stick. Stand up, stretch, drink some water.','happy')}<div class="row" style="margin-top:14px"><button class="btn" data-act="close-modal">Okay</button></div>`)}};
   FT.i=setInterval(tick,1000);tick()}
 setInterval(()=>{if(V.view==='practice'&&V.quiz&&V.quiz.timed&&V.quiz.mode==='run'){const pl=[...document.querySelectorAll('.pill')].find(x=>/min left/.test(x.textContent));if(pl)pl.textContent=Math.max(0,Math.round((V.quiz.end-Date.now())/60000))+' min left'}},20000);
-applySet();checkBadges();{const lg=document.getElementById('logoart');if(lg)lg.innerHTML=chr(0,'idle',36)}render();setTimeout(paintNav,300);if(document.fonts)document.fonts.ready.then(paintNav);
+applySet();checkBadges();render();setTimeout(paintNav,300);if(document.fonts)document.fonts.ready.then(paintNav);
