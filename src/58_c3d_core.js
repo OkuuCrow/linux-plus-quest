@@ -6,12 +6,21 @@ const C3D=(()=>{
   const stages=new Map();let raf=0,last=0,mouseX=0,mouseY=0,slow=0;
   /* ---------- materials ---------- */
   let GRAD=null;const MATS={};
-  function grad(){if(GRAD)return GRAD;const d=new Uint8Array([90,90,90,255,170,170,170,255,235,235,235,255,255,255,255,255]);GRAD=new T.DataTexture(d,4,1,T.RGBAFormat);GRAD.minFilter=GRAD.magFilter=T.NearestFilter;GRAD.needsUpdate=true;return GRAD}
+  function grad(){if(GRAD)return GRAD;const d=new Uint8Array([84,84,84,255,140,140,140,255,196,196,196,255,236,236,236,255,255,255,255,255]);GRAD=new T.DataTexture(d,5,1,T.RGBAFormat);GRAD.minFilter=GRAD.magFilter=T.NearestFilter;GRAD.needsUpdate=true;return GRAD}
   function M(c,o={}){const k=c+(o.map?o.map.uuid:'')+JSON.stringify({...o,map:0});if(MATS[k])return MATS[k];let m;
     if(o.glow)m=new T.MeshBasicMaterial({color:c,transparent:!!o.op,opacity:o.op||1});
     else if(o.glass)m=new T.MeshPhongMaterial({color:c,transparent:true,opacity:o.op||.3,shininess:90,depthWrite:false});
-    else m=new T.MeshToonMaterial({color:c,gradientMap:grad(),map:o.map||null,transparent:!!o.op,opacity:o.op||1});
+    else{m=new T.MeshToonMaterial({color:c,gradientMap:grad(),map:o.map||null,transparent:!!o.op,opacity:o.op||1});look(m,o.flat)}
     m.userData.nol=!!(o.glow||o.glass||o.nol);return MATS[k]=m}
+  /* 5.3 look: a painted grain from object-space value noise (skipped on software rendering) and a warm toon rim band.
+     Both run in the shader, so they add detail without adding a single vertex. */
+  const NOISE='varying vec3 vLP;float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}'+
+    'float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n';
+  function look(m,flat){const grain=!soft&&!flat;m.customProgramCacheKey=()=>'lpq'+(grain?1:0);
+    m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('void main() {','varying vec3 vLP;\nvoid main() {').replace('#include <begin_vertex>','#include <begin_vertex>\nvLP=position;');
+      sh.fragmentShader=sh.fragmentShader.replace('void main() {',NOISE+'void main() {')
+        .replace('#include <color_fragment>','#include <color_fragment>\n'+(grain?'float gr=.62*vn(vLP*22.)+.38*vn(vLP*57.);diffuseColor.rgb*=.92+.14*gr;':''))
+        .replace('#include <opaque_fragment>','{float rimF=1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.);outgoingLight+=diffuseColor.rgb*vec3(1.,.88,.66)*smoothstep(.6,.76,rimF)*.32;}\n#include <opaque_fragment>')}}
   const OUT=()=>MATS.__out||(MATS.__out=new T.ShaderMaterial({uniforms:{t:{value:.018},c:{value:new T.Color(0x2a1c12)}},side:T.BackSide,
     vertexShader:'uniform float t;void main(){vec3 p=position+normalize(normal)*t;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
     fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.0);}'}));
@@ -25,7 +34,7 @@ const C3D=(()=>{
   function mesh(g,m,pos,scl,rot,outline=true){const o=new T.Mesh(g,m);if(pos)o.position.set(...pos);if(scl)typeof scl==='number'?o.scale.setScalar(scl):o.scale.set(...scl);if(rot)o.rotation.set(...rot);
     if(outline&&!m.userData.nol){const ol=new T.Mesh(g,OUT());ol.userData.ol=1;o.add(ol)}return o}
   const S={
-    sph:(r,c,p,s,ro,o)=>mesh(geo('s'+r,()=>new T.SphereGeometry(r,22,15)),typeof c==='object'?c:M(c),p,s,ro,o),
+    sph:(r,c,p,s,ro,o)=>mesh(geo('s'+r,()=>new T.SphereGeometry(r,26,18)),typeof c==='object'?c:M(c),p,s,ro,o),
     hemi:(r,c,p,s,ro,o)=>mesh(geo('h'+r,()=>new T.SphereGeometry(r,22,9,0,Math.PI*2,0,Math.PI/2)),typeof c==='object'?c:M(c),p,s,ro,o),
     cap:(r,l,c,p,s,ro,o)=>mesh(geo(`c${r},${l}`,()=>new T.CapsuleGeometry(r,l,6,14)),typeof c==='object'?c:M(c),p,s,ro,o),
     cyl:(rt,rb,h,c,p,s,ro,o,seg=18)=>mesh(geo(`y${rt},${rb},${h},${seg}`,()=>new T.CylinderGeometry(rt,rb,h,seg)),typeof c==='object'?c:M(c),p,s,ro,o),
@@ -43,16 +52,17 @@ const C3D=(()=>{
       return tm},
     grp:(...kids)=>{const g=new T.Group();kids.forEach(k=>k&&g.add(k));return g},
     piv:(x,y,z,...kids)=>{const g=new T.Group();g.position.set(x,y,z);kids.forEach(k=>k&&g.add(k));return g},
-    M,tex};
+    det:o=>{o.userData.det=1;return o},M,tex};
   /* ---------- shared face parts ---------- */
-  function eye(r,iris=0x2a1c12,x=0,y=0,z=0){const g=S.piv(x,y,z);g.add(S.sph(r,0xfbf6ea,[0,0,0],[1,1.15,.7]));const pu=S.piv(0,0,r*.55);pu.add(S.sph(r*.62,M(iris,{nol:1}),[0,0,0],[1,1.1,.5],null,false));pu.add(S.sph(r*.2,M(0xffffff,{glow:1}),[r*.22,r*.28,r*.25],null,null,false));g.add(pu);g.userData.pupil=pu;return g}
+  function eye(r,iris=0x2a1c12,x=0,y=0,z=0){const g=S.piv(x,y,z);g.add(S.sph(r,0xfbf6ea,[0,0,0],[1,1.15,.7]));const pu=S.piv(0,0,r*.55);pu.add(S.sph(r*.62,M(iris,{nol:1}),[0,0,0],[1,1.1,.5],null,false));pu.add(S.sph(r*.2,M(0xffffff,{glow:1}),[r*.22,r*.28,r*.25],null,null,false));pu.add(S.det(S.sph(r*.08,M(0xffffff,{glow:1}),[-r*.2,-r*.24,r*.27],null,null,false)));g.add(pu);g.userData.pupil=pu;return g}
   function mouthPart(w,x,y,z,inner=0x4a1a16){const g=S.piv(x,y,z);const m=S.sph(w,M(inner,{nol:1}),[0,0,0],[1,1,.45],null,false);const tg=S.sph(w*.6,M(0xc45a5a,{nol:1}),[0,-w*.45,w*.1],[1,.5,.5],null,false);m.add(tg);g.add(m);g.userData.m=m;return g}
   function brow(w,c,x,y,z,side){const b=S.box(w,w*.22,w*.25,M(c,{nol:1}),[x,y,z],null,null,false);b.userData.side=side;return b}
   /* builders are registered by other files */
-  const BUILD={},MONB={},WEAR3={},FACE3={};
+  const BUILD={},MONB={},WEAR3={},FACE3={},DETAIL={crew:{},mon:{}},PERS={};
   function build(kind,d,wear,face){const B=kind==='mon'?MONB[d]:BUILD[d];if(!B)return null;const rig=B();rig.kind=kind;rig.d=d;
     if(kind!=='mon'){if(wear&&WEAR3[wear]&&rig.hatAt){const h=WEAR3[wear]();rig.hatAt.add(h);rig.hat=h}if(face&&FACE3[face]&&rig.faceAt){const f=FACE3[face]();rig.faceAt.add(f)}}
-    rig.root.traverse(o=>{o.frustumCulled=false});return rig}
+    const D=DETAIL[kind==='mon'?'mon':'crew'][d];if(D)try{D(rig)}catch(e){console.error(e)}
+    rig.dets=[];rig.root.traverse(o=>{o.frustumCulled=false;if(o.userData.det)rig.dets.push(o)});return rig}
   /* ---------- animation ---------- */
   const lerp=(a,b,k)=>a+(b-a)*k;const MOODOF={idle:'idle',walk:'idle',attack:'boss',hurt:'hurt',cheer:'happy',think:'think',boss:'boss',alert:'happy',wave:'happy',dodge:'think',happy:'happy',angry:'boss',dead:'hurt'};
   function vowel(ch){if(!ch)return 0;const c=ch.toLowerCase();if('aeiouy'.includes(c))return 1;if('mbp'.includes(c))return .05;if(/[a-z0-9]/.test(c))return .55;return .1}
@@ -77,6 +87,8 @@ const C3D=(()=>{
         if(s==='dead'){const f=Math.min(1,(now-st.born)/450);A.rotation.x=-1.3*f;A.position.z=-.3*f;A.position.y=.04*f;A.position.x=0}break}
       case 'dodge':B.rotation.x=-.25;A.position.x=-.12;break;
       case 'walk':lL=.5*Math.sin(t*7);lR=-lL;A.position.y=Math.abs(Math.sin(t*7))*.03;break}
+    /* 5.3: each character's own way of moving overrides the shared poses */
+    const pf=PERS[(st.kind==='mon'?'m':'c')+st.d];if(pf){const o={s,t,k,A,B,H,r,aL,aR,lL,lR,now,st,ph,born:st.born};pf(o);aL=o.aL;aR=o.aR;lL=o.lL;lR=o.lR}
     if(r.armL){r.armL.rotation.set(aL[1],aL[2],-aL[0]);r.armR.rotation.set(aR[1],aR[2],-aR[0])}
     if(r.legL){r.legL.rotation.x=lL;r.legR.rotation.x=lR}
     /* eyes: blink + follow the pointer */
@@ -120,6 +132,7 @@ const C3D=(()=>{
     if(el.width!==cw||el.height!==ch){el.width=cw;el.height=ch}
     if(cw>RW||ch>RH){RW=Math.max(RW,cw,256);RH=Math.max(RH,ch,256);R.setSize(RW,RH,false)}
     R.setViewport(0,0,cw,ch);R.setScissor(0,0,cw,ch);R.setScissorTest(true);R.clear();
+    const small=rc.width<76;if(st.small!==small){st.small=small;st.rig.dets.forEach(o=>o.visible=!small)}
     frame(st,cw,ch);scene.add(st.rig.root);scene.userData.shadow.scale.setScalar(st.rig.shadow||1);scene.userData.shadow.visible=st.kind!=='bust';
     R.render(scene,cam);scene.remove(st.rig.root);st.ctx.clearRect(0,0,cw,ch);st.ctx.drawImage(R.domElement,0,RH-ch,cw,ch,0,0,cw,ch)}
   function tick(ts){raf=0;if(!ok)return;const live=motionOn()&&document.visibilityState==='visible';const minGap=soft?90:(slow>3?50:33);
@@ -144,7 +157,7 @@ const C3D=(()=>{
   function cue(sel,state,ms=1500){const el=document.querySelector(sel);const st=el&&stages.get(el);if(!st)return false;const prev=st.state;st.state=state;st.born=performance.now();st.dirty=true;loop();setTimeout(()=>{st.state=prev;st.dirty=true;loop()},ms);return true}
   let SPR_SVG,CHR_SVG,MON_SVG;
   function hook(spr0,chr0,mon0){SPR_SVG=spr0;CHR_SVG=chr0;MON_SVG=mon0}
-  return {get ok(){return ok},get soft(){return soft},S,eye,mouthPart,brow,BUILD,MONB,WEAR3,FACE3,hook,cue,stages,tex,M,refresh:()=>{for(const s of stages.values())s.dirty=true;loop()}};
+  return {get ok(){return ok},get soft(){return soft},S,eye,mouthPart,brow,BUILD,MONB,WEAR3,FACE3,DETAIL,PERS,hook,cue,stages,tex,M,refresh:()=>{for(const s of stages.values())s.dirty=true;loop()}};
 })();
 /* ---- swap the SVG character functions for 3D placeholders ---- */
 (function(){const spr0=spr,chr0=chr,mon0=mon;C3D.hook(spr0,chr0,mon0);if(!C3D.ok)return;

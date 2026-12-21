@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-5.1.1-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-5.3.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -86,11 +86,15 @@ Every party member and monster is now a small 3D model with an animated face, dr
 
 ![All eight party members and seven monsters as 3D models](docs/screenshots/10-models.png)
 
+![The party wearing the new 5.3 cosmetics: fez, toadstool cap, pirate bicorne, knight's helm, dragon horns, brass goggles, masquerade mask and cyber visor](docs/screenshots/11-cosmetics.png)
+
 - **They talk.** Mouths move with the dialog as it types out, opening wider on vowels.
 - **They're alive.** They breathe, blink, glance around and follow your pointer with their eyes. Octavia's tentacles curl, tails swish, Atlas's coffee steams and Pip's antenna glows.
+- **They each move their own way.** Pip moves in stiff robot steps and spins when happy. Ore taps a hoof and swings a pickaxe. Marlo sways like a ship's deck and salutes. Bastion stands at attention and checks left and right. Octavia floats and waves with both arms. Vesper tips a hat and raises a magnifier. Rook fidgets and rubs his hands together. Atlas does everything at half speed and sips his coffee. Monsters have their own attacks too: the Golem slams, the Slime leaps and the Fork Bomb swells.
 - **They react.** Hover over one to get a wave and a hello. In battle they cheer, think, lunge and flinch, and defeated monsters topple over.
-- **They dress up.** All 15 hats and 3 glasses from the treasure chests appear on the 3D models. The propeller and halo spin.
-- **They're light.** One shared renderer draws every character on screen, with a per-frame time budget. On computers without a usable graphics card the app switches to a lighter mode automatically. If WebGL isn't available at all, the original 2D drawings appear instead.
+- **They're detailed.** Buttons, belts, stitching, rivets, suction cups, pocket tools, blush, glossy highlights and two catchlights in every eye. A painted grain and a warm rim light are drawn in the shader, so this detail adds no extra geometry.
+- **They dress up.** All 20 hats and 6 face items from the treasure chests appear on the 3D models. The propeller and halo spin.
+- **They're light.** One shared renderer draws every character on screen, with a per-frame time budget. Small details are hidden automatically when a character is drawn too small to see them. On computers without a usable graphics card the app switches to a lighter mode automatically. If WebGL isn't available at all, the original 2D drawings appear instead.
 
 ### A traditional RPG interface
 
@@ -145,7 +149,7 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 | **5 Training Hall drills** | Spellcraft, Order of Rites, Permission Forge, Rune Match and Quick Draw |
 | **Practice exam** | 60 questions weighted like the real exam, with an optional timer |
 | **Spell cards** | Flashcards that track which commands you know |
-| **81 collectibles** | 15 hats, 3 face items, 10 titles, 5 terminal themes, 48 lore cards |
+| **89 collectibles** | 20 hats, 6 face items, 10 titles, 5 terminal themes, 48 lore cards |
 | **25 badges and 11 ranks** | Ranks run from Fresh Login to Linux+ Legend |
 
 ### The seven regions
@@ -225,13 +229,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.1.1_amd64.deb` | `sudo apt install ./linux-plus-quest_5.1.1_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.1.1.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.1.1.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-5.1.1.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.1.1.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.1.1-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.1.1-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.1.1.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-5.1.1-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-5.1.1.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.3.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.3.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.3.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.3.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-5.3.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.3.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.3.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.3.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.3.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-5.3.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-5.3.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -240,7 +244,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-5.1.1-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-5.3.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -334,6 +338,8 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   58_c3d_core.js     3D engine: shared WebGL renderer, toon materials, animation, lip sync, scheduler
   58b_c3d_crew.js    the eight 3D party members
   58c_c3d_mon.js     the seven 3D monsters, plus 3D hats and glasses
+  58d_c3d_detail.js  small detail parts for every model (hidden when drawn small)
+  58e_c3d_moves.js   each character's own animations
   59_icons.js        16x16 pixel icon set
   64_arcade.js       Training Hall drills with their puzzle data, plus the riddle of the day
   54_events.js       routing, keyboard and click handling, typewriter dialog

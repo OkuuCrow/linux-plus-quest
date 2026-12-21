@@ -66,8 +66,28 @@
   H.crown=()=>{const g=S.grp(S.cyl(.62,.58,.32,0xc99a30,[0,1.02,0],null,null,true,16));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;g.add(S.cone(.12,.3,0xc99a30,[Math.cos(a)*.56,1.3,Math.sin(a)*.56]));if(i%2===0)g.add(S.sph(.07,0x8a2a3a,[Math.cos(a)*.6,1.04,Math.sin(a)*.6]))}return g};
   H.laurel=()=>{const g=S.piv(0,.55,0);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;if(Math.abs(a-Math.PI/2)<.45)continue;const l=S.sph(.15,0x8a9a3c,[Math.cos(a)*.98,0,Math.sin(a)*.98],[.5,.3,1]);l.rotation.y=-a;g.add(l)}return g};
   H.astro=()=>S.grp(S.sph(1.45,M(0xc8e8ff,{glass:1,op:.22}),[0,-.05,0],null,null,false),S.tor(1.18,.1,0xe6e2da,[0,-.95,0],null,[Math.PI/2,0,0]));
+  /* 5.3 hats */
+  H.fez=()=>{const g=S.grp(S.cyl(.5,.62,.62,0xa8323a,[0,1.12,0]),S.cyl(.51,.51,.02,0x7a2028,[0,1.43,0],null,null,false));g.add(S.tube([[0,1.44,0],[.2,1.46,.05],[.42,1.3,.12],[.46,1.0,.14]],.025,0x1d1410,true));g.add(S.cone(.07,.2,0x1d1410,[.46,.92,.14]));g.rotation.z=-.12;return g};
+  H.mushroom=()=>{const g=S.grp(S.cyl(.7,.75,.1,0xf2ead6,[0,.86,0]),S.hemi(1.2,0xc23a32,[0,.84,0],[1,.66,1]));
+    for(const [a,e] of[[0,.5],[1.3,.9],[2.5,.4],[3.7,.85],[5,.55],[.6,1.25],[3.1,1.3]]){const x=Math.cos(a)*Math.cos(e),y=Math.sin(e),z=Math.sin(a)*Math.cos(e);g.add(S.sph(.16,0xf6efe0,[x*1.17,.84+y*.78,z*1.17],[1,.45,1],null,false))}return g};
+  H.pirate=()=>{const g=S.grp(S.sph(1,0x1f1a1c,[0,1.02,0],[1.55,.72,.44]),S.tor(1,.05,0xc9a447,[0,1.02,0],[1.55,.72,1],null,true,Math.PI));
+    g.add(S.sph(.17,0xf2ecdc,[0,1.24,.43],[1,1,.4],null,false));for(const s of[-1,1])g.add(S.sph(.045,M(0x1f1a1c,{nol:1}),[.06*s,1.26,.5],null,null,false));
+    g.add(S.box(.36,.05,.02,M(0xf2ecdc,{nol:1}),[0,1.06,.42],null,[0,0,.6],false),S.box(.36,.05,.02,M(0xf2ecdc,{nol:1}),[0,1.06,.42],null,[0,0,-.6],false));return g};
+  H.knight=()=>{const st=0xa6acb6;const g=S.grp(S.hemi(1.08,st,[0,.12,0],[1,.95,1]),S.tor(1.06,.07,0xc9a447,[0,.15,0],null,[Math.PI/2,0,0]),S.box(.16,.55,.1,st,[0,.5,.94],null,[-.3,0,0]),S.box(.08,.9,.08,0xc9a447,[0,.72,.5],null,[-.9,0,0]));
+    for(const s of[-1,1])g.add(S.rbox(.4,.6,.12,.05,st,[.88*s,-.1,.32],null,[0,.7*s,0]));
+    g.add(S.tube([[0,1.05,0],[0,1.4,-.25],[0,1.5,-.7],[0,1.25,-1.15]],.2,0xa8323a,true,.75));return g};
+  H.dragon=()=>{const g=S.grp(S.sph(.13,M(0xff5a3a,{glow:1}),[0,.66,.78],[1,1.2,.5],null,false),S.tor(.16,.035,0xc9a447,[0,.66,.75],[1,1.2,1]));
+    for(const s of[-1,1]){g.add(S.tube([[.42*s,.72,.2],[.72*s,1.08,-.05],[.82*s,1.42,-.45],[.62*s,1.62,-.85]],.2,0x3a2a40,true,.88));g.add(S.sph(.05,M(0xe6c24a,{glow:1}),[.62*s,1.62,-.85],null,null,false));
+      for(const [x,y,z,k] of[[.55,.88,.1,.17],[.75,1.2,-.2,.13]])g.add(S.tor(k,.03,0xc9a447,[x*s,y,z],null,[Math.PI/2+.6,0,-.8*s]))}return g};
   /* ---- glasses (built around eyes at x = -0.5 and 0.5) ---- */
   FACE3.nerd=()=>S.grp(S.tor(.38,.07,0x24232b,[-.5,0,0]),S.tor(.38,.07,0x24232b,[.5,0,0]),S.box(.28,.06,.06,0x24232b,[0,.05,0]));
   FACE3.shades=()=>S.grp(S.rbox(.75,.48,.1,.12,0x18171d,[-.5,0,0]),S.rbox(.75,.48,.1,.12,0x18171d,[.5,0,0]),S.box(.3,.07,.06,0x18171d,[0,.1,0]));
   FACE3.monocle=()=>S.grp(S.tor(.42,.07,0xc99a30,[.5,0,0]),S.tube([[.5,-.42,0],[.6,-.9,.05],[.4,-1.4,0]],.025,0xc99a30));
+  /* 5.3 face wear */
+  FACE3.visor=()=>S.grp(S.rbox(1.9,.52,.1,.12,0x24232b,[0,0,-.04]),S.rbox(1.72,.34,.1,.1,M(0x4ae0d8,{glow:1}),[0,0,.03],null,null,false),S.box(1.5,.03,.02,M(0xc8fff8,{glow:1}),[0,.06,.09],null,null,false));
+  FACE3.mask=()=>{const g=S.grp(S.tor(.36,.11,0x7a2a50,[-.5,0,0],[1.15,.85,1]),S.tor(.36,.11,0x7a2a50,[.5,0,0],[1.15,.85,1]),S.sph(.14,0x7a2a50,[0,.02,0],[1.2,.6,.5]));
+    for(const s of[-1,1]){g.add(S.cone(.09,.55,0xc9a447,[1.0*s,.35,-.05],[1,1,.3],[0,0,-.6*s]));g.add(S.sph(.05,0xe6c24a,[.92*s,-.08,.04],null,null,false))}return g};
+  FACE3.goggles=()=>{const g=S.grp(S.tor(1.38,.07,0x5a3a24,[0,0,-1.25],null,[Math.PI/2,0,0]));
+    for(const s of[-1,1]){g.add(S.cyl(.36,.36,.22,0xb48a3c,[.5*s,0,.05],null,[Math.PI/2,0,0]));g.add(S.cyl(.29,.29,.04,M(0x9ad0d8,{glass:1,op:.38}),[.5*s,0,.17],null,[Math.PI/2,0,0],false));g.add(S.sph(.05,0x8a6a30,[.86*s,0,.05],null,null,false))}
+    g.add(S.box(.3,.08,.08,0xb48a3c,[0,.05,.05]));return g};
 })();

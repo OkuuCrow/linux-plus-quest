@@ -1,5 +1,44 @@
 # Changelog
 
+## 5.3.0 — 2026-12-21
+
+More detail everywhere, without changing the look.
+
+### Added
+- **Each character has its own animations.** Every party member idles, waves, cheers, thinks and attacks in its own way:
+  - Pip: stiff robot steps; spins when happy.
+  - Ore: taps a hoof; overhead pickaxe swing.
+  - Marlo: sways like a deck at sea; salutes; peers through the spyglass.
+  - Bastion: stands at attention, checks left and right; shield charge.
+  - Octavia: floats; waves with both arms; twirls; taps her head with the wrench.
+  - Vesper: tips a hat; magnifier to the eye; quick lunge.
+  - Rook: fidgets and rubs his hands; sneaky finger wiggle; throws a gadget.
+  - Atlas: everything at half speed; sips his coffee; checks the clipboard.
+  - Every monster has its own idle and attack (Golem slam, Slime leap, Fork Bomb swell, Imp dive and more).
+- **8 new cosmetics** from treasure chests, each with a 3D model and a 2D fallback drawing:
+  - Hats: Tasselled fez, Toadstool cap, Pirate bicorne, Knight's helm, Dragon horns (legendary).
+  - Face items: Brass goggles, Masquerade mask, Cyber visor.
+- **More detailed models**:
+  - Belts and buckles, buttons, pockets with tools, rivets, pauldrons, knee patches and cuffs.
+  - Octavia's suction cups and tool belt; Vesper's trench coat; Rook's work goggles; Atlas's pens and ID badge.
+  - Cheek blush and a second catchlight in every eye.
+  - Monsters get glowing cracks and moss, stitches, fangs, glossy highlights, bubbles and puddles.
+- **Richer shading**: a 5-step toon ramp, a painted grain and a warm rim light, all done in the shader with no added geometry.
+- **More detailed interface**, same design:
+  - Engraved corner flourishes on parchment windows, cards and dialogs.
+  - Riveted title plaques.
+  - Gilt end caps and a slow glint on gauges.
+  - A gold sweep on button hover.
+  - A gem marker on the active menu entry.
+  - A notch on the selected tab.
+  - Framed portraits.
+  - Themed scrollbars.
+
+### Performance
+- Small details are hidden automatically when a character is drawn under 76 px, and tiny parts skip the ink outline.
+- The painted grain is skipped on computers without a graphics card.
+- Measured in software rendering: 61 fps with 13 live characters on screen and no long frames.
+
 ## 5.1.1 — 2026-12-21
 
 A visual fix and bug-hunt release.

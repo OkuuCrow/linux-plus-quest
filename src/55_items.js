@@ -1,8 +1,8 @@
 /* ---- Collectibles: every capsule item. r: 1 common, 2 rare, 3 epic, 4 legendary ---- */
 const RAR={1:{n:'Common',c:'#8f8a80'},2:{n:'Rare',c:'#4a7eb0'},3:{n:'Epic',c:'#8a62b0'},4:{n:'Legendary',c:'#c9a44c'}};
 const ITEMS=[];const add=(type,id,r,name,x)=>ITEMS.push({type,id,r,name,x});
-[['beanie',1,'Cozy beanie'],['party',1,'Party hat'],['flower',1,'Daisy clip'],['bow',1,'Big bow'],['chef',1,'Chef hat'],['tophat',2,'Top hat'],['cowboy',2,'Cowboy hat'],['propeller',2,'Propeller cap'],['headphones',2,'Headphones'],['wizard',3,'Wizard hat'],['viking',3,'Viking helmet'],['halo',3,'Halo'],['crown',3,'Royal crown'],['laurel',4,'Golden laurel'],['astro',4,'Astronaut helmet']].forEach(([id,r,n])=>add('hat',id,r,n));
-[['nerd',1,'Round glasses'],['shades',2,'Cool shades'],['monocle',3,'Golden monocle']].forEach(([id,r,n])=>add('face',id,r,n));
+[['beanie',1,'Cozy beanie'],['party',1,'Party hat'],['flower',1,'Daisy clip'],['bow',1,'Big bow'],['chef',1,'Chef hat'],['tophat',2,'Top hat'],['cowboy',2,'Cowboy hat'],['propeller',2,'Propeller cap'],['headphones',2,'Headphones'],['wizard',3,'Wizard hat'],['viking',3,'Viking helmet'],['halo',3,'Halo'],['crown',3,'Royal crown'],['laurel',4,'Golden laurel'],['astro',4,'Astronaut helmet'],['fez',1,'Tasselled fez'],['mushroom',1,'Toadstool cap'],['pirate',2,'Pirate bicorne'],['knight',3,"Knight's helm"],['dragon',4,'Dragon horns']].forEach(([id,r,n])=>add('hat',id,r,n));
+[['nerd',1,'Round glasses'],['shades',2,'Cool shades'],['monocle',3,'Golden monocle'],['goggles',2,'Brass goggles'],['mask',2,'Masquerade mask'],['visor',3,'Cyber visor']].forEach(([id,r,n])=>add('face',id,r,n));
 [['t-pipe',1,'Pipe Dreamer'],['t-grep',1,'Grep Gremlin'],['t-tab',1,'Tab Completer'],['t-sudo',2,'Sudo Sandwich Maker'],['t-daemon',2,'Daemon Tamer'],['t-zombie',2,'Zombie Reaper'],['t-chmod',3,'The Chmod Wizard'],['t-inode',3,'Inode Collector'],['t-null',4,'Legend of /dev/null'],['t-kernel',4,'Kernel Whisperer']].forEach(([id,r,n])=>add('title',id,r,n));
 [['paper',1,'Paper white'],['amber',2,'Amber CRT'],['green',2,'Green phosphor'],['ocean',3,'Deep ocean'],['synth',4,'Synthwave']].forEach(([id,r,n])=>add('term',id,r,n));
 [
