@@ -35,7 +35,12 @@ const C3D=(()=>{
     tor:(R,t,c,p,s,ro,o,arc=Math.PI*2)=>mesh(geo(`t${R},${t},${arc}`,()=>new T.TorusGeometry(R,t,8,22,arc)),typeof c==='object'?c:M(c),p,s,ro,o),
     tube:(pts,r,c,o=true,taper=0)=>{const cv=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));const g=new T.TubeGeometry(cv,24,r,10,false);
       if(taper){const p=g.attributes.position,n=g.attributes.normal,seg=25,rad=11;for(let i=0;i<p.count;i++){const k=Math.floor(i/rad)/(seg-1),sc=1-taper*k;const cp=cv.getPointAt(Math.min(1,k));p.setXYZ(i,cp.x+(p.getX(i)-cp.x)*sc,cp.y+(p.getY(i)-cp.y)*sc,cp.z+(p.getZ(i)-cp.z)*sc)}g.computeVertexNormals()}
-      return mesh(g,typeof c==='object'?c:M(c),null,null,null,o)},
+      const tm=mesh(g,typeof c==='object'?c:M(c),null,null,null,o);
+      /* round caps so no open tube end ever shows its hollow inside */
+      const p0=cv.getPointAt(0),p1=cv.getPointAt(1);const m0=typeof c==='object'?c:M(c);
+      tm.add(mesh(geo('s'+r,()=>new T.SphereGeometry(r,14,10)),m0,[p0.x,p0.y,p0.z],null,null,o));
+      const r1=Math.max(.004,r*(1-taper));tm.add(mesh(geo('s'+r1,()=>new T.SphereGeometry(r1,14,10)),m0,[p1.x,p1.y,p1.z],null,null,o));
+      return tm},
     grp:(...kids)=>{const g=new T.Group();kids.forEach(k=>k&&g.add(k));return g},
     piv:(x,y,z,...kids)=>{const g=new T.Group();g.position.set(x,y,z);kids.forEach(k=>k&&g.add(k));return g},
     M,tex};
@@ -69,7 +74,7 @@ const C3D=(()=>{
       case 'boss':case 'attack':B.rotation.x=.16;if(H)H.rotation.x=-.12;aL=[.75,0,.3];aR=[-.75,0,.3];A.position.y=Math.abs(Math.sin(t*6))*.02*k;
         if(s==='attack'){const p=(Math.sin(t*7)+1)/2*k;A.position.z=.25*p;aR=[-1.6+p,-.6,0]}break;
       case 'hurt':case 'dead':{const e=Math.max(0,1-((now-st.born)/700));A.position.x=Math.sin(t*45)*.05*e*k;B.rotation.x=-.18;if(H)H.rotation.x=.15;
-        if(s==='dead'){A.rotation.z=-Math.min(1.45,(now-st.born)/400);A.position.y=-.05}break}
+        if(s==='dead'){const f=Math.min(1,(now-st.born)/450);A.rotation.x=-1.3*f;A.position.z=-.3*f;A.position.y=.04*f;A.position.x=0}break}
       case 'dodge':B.rotation.x=-.25;A.position.x=-.12;break;
       case 'walk':lL=.5*Math.sin(t*7);lR=-lL;A.position.y=Math.abs(Math.sin(t*7))*.03;break}
     if(r.armL){r.armL.rotation.set(aL[1],aL[2],-aL[0]);r.armR.rotation.set(aR[1],aR[2],-aR[0])}
@@ -108,9 +113,10 @@ const C3D=(()=>{
     if(kind==='bust'){const hat=r.hat?1:0;cy=hy-hr*.12+hat*hr*.32;fh=hr*(3.2+hat*.75)}else{cy=H*.53;fh=H*1.14}
     if(kind==='mon'){cy=H*.5;fh=H*1.25}
     if(kind==='body'&&r.hat){fh*=1.16;cy+=H*.07}
+    if(kind!=='bust'&&r.wide)fh*=r.wide;
     const asp=cw/ch;const fov=cam.fov*Math.PI/180;let dist=(fh/2)/Math.tan(fov/2);if(asp<.62)dist*=.62/asp;
     cam.aspect=asp;cam.position.set(0,cy+(kind==='bust'?.04:.22),dist);cam.lookAt(0,cy,0);cam.updateProjectionMatrix()}
-  function draw(st){const el=st.el,rc=st.rect;const dpr=soft?Math.min(1,window.devicePixelRatio||1)*.85:Math.min(2,window.devicePixelRatio||1);const cw=Math.max(8,Math.round(rc.width*dpr)),ch=Math.max(8,Math.round(rc.height*dpr));
+  function draw(st){const el=st.el,rc=st.rect;const dpr=soft?Math.min(1.25,window.devicePixelRatio||1):Math.min(2,window.devicePixelRatio||1);const cw=Math.max(8,Math.round(rc.width*dpr)),ch=Math.max(8,Math.round(rc.height*dpr));
     if(el.width!==cw||el.height!==ch){el.width=cw;el.height=ch}
     if(cw>RW||ch>RH){RW=Math.max(RW,cw,256);RH=Math.max(RH,ch,256);R.setSize(RW,RH,false)}
     R.setViewport(0,0,cw,ch);R.setScissor(0,0,cw,ch);R.setScissorTest(true);R.clear();

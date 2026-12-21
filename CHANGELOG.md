@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.1.1 — 2026-12-21
+
+A visual fix and bug-hunt release.
+
+### Fixed
+- **Window frames**: the gold frame artwork had no built-in size, so the browser stretched it across whole panels before slicing it. The corner brackets turned into long gold bars and the dialog box got a thick black border. The frames now have a fixed size, so the corners and double lines stay crisp at every screen scale.
+- **Octavia's model**: rebuilt so her arms and all six tentacles come out of her body instead of floating beside it. She now has a proper mantle, attached goggles and a wrench in her hand, and she's framed wider so nothing gets clipped.
+- **Open tube ends**: every limb, tentacle, tail and pipe on every model now has rounded end caps, so no black holes show at the joints.
+- **Defeated monsters** fall backward and stay in frame instead of tipping out of the window.
+- **Fork Bomb's minis** orbit clear of the body instead of clipping through it.
+- **Memory Leak and Segfault Slime** are now drawn solid, which fixes the see-through rendering glitches.
+- **Outline buttons on parchment** (Challenge, Restart lab, Give me a hint and others) used light text on light paper. They now use dark ink inside parchment panels and stay light on the dark page.
+- Muted text and tags in Training Hall stations and pop-ups now use the parchment colors, so they're readable.
+- Software-rendered 3D (no GPU) renders a little sharper.
+
+### Checked
+- An automated crawler clicked 333 buttons across 21 screens and drills with no script errors; all 36 labs still pass their checks.
+
 ## 5.1.0 — 2026-12-20
 
 ### Added

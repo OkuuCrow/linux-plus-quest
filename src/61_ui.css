@@ -86,7 +86,11 @@
 /* secondary: engraved outline on parchment, no wood */
 .btn.alt{color:var(--surf-ink);text-shadow:none;background:linear-gradient(rgba(255,250,235,.35),rgba(120,80,40,.06));border:1px solid var(--bronze);box-shadow:inset 0 0 0 2px rgba(255,248,230,.25),0 1px 0 rgba(0,0,0,.15)}
 .btn.alt:hover{border-color:var(--burgundy-hi);filter:none;background:linear-gradient(rgba(255,250,235,.6),rgba(120,80,40,.08))}
-#app>.row .btn.alt,#app>div>.row .btn.alt,.victory~.row .btn.alt{color:#e9dcc0;background:rgba(20,12,6,.35);border-color:var(--bronze)}
+/* outline buttons sit on the dark page by default; inside parchment panels they switch to ink */
+.btn.alt{color:#e9dcc0;background:rgba(20,12,6,.35);border-color:var(--bronze);box-shadow:inset 0 0 0 1px rgba(236,209,138,.12)}
+.btn.alt:hover{color:#fff3d6;border-color:var(--gold);background:rgba(201,164,76,.12)}
+:is(.card,.win,.fr,.sheet,.lablist,.daily,.modal>div,.station,.rites,.steps,.note,.quickcheck,.tabbody) .btn.alt{color:var(--surf-ink);background:linear-gradient(rgba(255,250,235,.35),rgba(120,80,40,.06));border-color:var(--bronze);box-shadow:inset 0 0 0 2px rgba(255,248,230,.25),0 1px 0 rgba(0,0,0,.15)}
+:is(.card,.win,.fr,.sheet,.lablist,.daily,.modal>div,.station,.rites,.steps,.note,.quickcheck,.tabbody) .btn.alt:hover{color:var(--surf-ink);border-color:var(--burgundy-hi);background:linear-gradient(rgba(255,250,235,.6),rgba(120,80,40,.08))}
 .btn.small{min-height:32px;padding:5px 12px;font-size:.8rem}
 .btn[aria-pressed="true"]{color:var(--gold-hi)}
 .btn[aria-pressed="false"]{opacity:.92}

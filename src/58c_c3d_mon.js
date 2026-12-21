@@ -30,15 +30,15 @@
   MONB[4]=()=>{const r=base(1.3),B=r.body;const hc=S.piv(0,.5,0);B.add(hc);r.head=hc;hc.add(S.sph(.46,0x2e2e38));hc.add(S.cyl(.1,.12,.12,0x5a5a66,[0,.48,0]));
     hc.add(S.tube([[0,.52,0],[.05,.66,0],[.15,.72,.02],[.22,.68,.03]],.018,0x9a7a4a));const spark=S.sph(.05,M(0xffc24a,{glow:1}),[.23,.69,.03],null,null,false);hc.add(spark);
     eyes(r,hc,{ex:.16,ey:.04,ez:.4,er:.085,my:-.18,mz:.42,mw:.09,brow:0xd8d4cc});const minis=[0,1].map(i=>{const m=S.piv(0,0,0);m.add(S.sph(.15,0x2e2e38));m.add(S.sph(.03,M(0xffc24a,{glow:1}),[0,.17,0],null,null,false));B.add(m);return m});
-    r.headY=.5;r.headR=.46;r.shadow=1.3;r.tick=(t,k)=>{spark.scale.setScalar(.7+.6*Math.abs(Math.sin(t*17)));minis.forEach((m,i)=>{const a=t*1.4*(k||0)+i*Math.PI;m.position.set(Math.cos(a)*.78,.62+.1*Math.sin(t*3+i),Math.sin(a)*.3-.1)})};return r};
+    r.headY=.5;r.headR=.46;r.shadow=1.3;r.tick=(t,k)=>{spark.scale.setScalar(.7+.6*Math.abs(Math.sin(t*17)));minis.forEach((m,i)=>{const a=t*1.4*(k||0)+i*Math.PI;m.position.set(Math.cos(a)*.6,.66+.08*Math.sin(t*3+i),Math.sin(a)*.28-.12)})};return r};
   /* 5 · Segfault Slime */
-  MONB[5]=()=>{const r=base(1.1),B=r.body,g=0x6aa25a;const hc=S.piv(0,0,0);B.add(hc);r.head=hc;const blob=S.sph(.5,M(g,{op:.92}),[0,.36,0],[1.1,.8,1]);hc.add(blob);hc.add(S.cone(.18,.3,M(g,{op:.92}),[0,.78,0]));
+  MONB[5]=()=>{const r=base(1.1),B=r.body,g=0x6aa25a;const hc=S.piv(0,0,0);B.add(hc);r.head=hc;const blob=S.sph(.5,g,[0,.36,0],[1.1,.8,1]);hc.add(blob);hc.add(S.cone(.18,.3,g,[0,.78,0]));
     for(const [x,y] of[[-.25,.2],[.3,.3]])hc.add(S.box(.06,.06,.06,M(0x2a3a20,{nol:1}),[x,y,.42],null,null,false));
     eyes(r,hc,{ex:.15,ey:.46,ez:.42,er:.09,my:.26,mz:.47,mw:.09,brow:false,iris:0x1a2a14});r.headY=.45;r.headR=.5;r.shadow=1.4;
     r.tick=(t,k)=>{const j=Math.sin(t*4)*k;blob.scale.set(1.1+.06*j,.8-.06*j,1+.04*j)};return r};
   /* 6 · Memory Leak */
-  MONB[6]=()=>{const r=base(1.3),B=r.body,c=0x6e8fb0;const hc=S.piv(0,.6,0);B.add(hc);r.head=hc;hc.add(S.sph(.42,M(c,{op:.9}),[0,0,0],[1,1.1,1]));hc.add(S.cone(.42,.5,M(c,{op:.9}),[0,-.4,0],null,[Math.PI,0,0]));
-    const pud=S.cyl(.4,.4,.02,M(c,{op:.6}),[0,.01,0],[1,1,.7],null,false);B.add(pud);
+  MONB[6]=()=>{const r=base(1.3),B=r.body,c=0x6e8fb0;const hc=S.piv(0,.6,0);B.add(hc);r.head=hc;hc.add(S.sph(.42,c,[0,0,0],[1,1.1,1]));hc.add(S.cone(.36,.42,c,[0,-.36,0],null,[Math.PI,0,0]));
+    const pud=S.cyl(.34,.34,.015,M(0x5a7a98,{nol:1}),[0,.008,0],[1,1,.7],null,false);B.add(pud);
     const drips=[0,1,2].map(i=>{const d=S.sph(.05,fresh(c,.8),[0,0,0],[1,1.4,1],null,false);B.add(d);return d});
     eyes(r,hc,{ex:.15,ey:.06,ez:.37,er:.085,my:-.16,mz:.4,mw:.08,brow:false,iris:0x1c2a3a});r.headY=.6;r.headR=.42;
     r.tick=(t,k)=>{r.root.position.y+=.05*Math.sin(t*1.8)*k;drips.forEach((d,i)=>{const p=((t*.7+i/3)%1);d.position.set((i-1)*.16,.3-p*.3,.15);d.material.opacity=.8*(1-p)})};return r};

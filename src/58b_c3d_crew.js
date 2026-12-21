@@ -69,19 +69,22 @@
     const sh=S.piv(0,-.3,.06);sh.add(S.cyl(.2,.2,.05,red,[0,0,0],null,[Math.PI/2,0,.0]));sh.add(S.tor(.2,.02,0xc9a447,[0,0,.02]));sh.add(S.box(.05,.22,.02,0xc9a447,[0,0,.03]));sh.add(S.box(.16,.05,.02,0xc9a447,[0,.03,.03]));r.armL.add(sh);
     const key=S.piv(0,-.31,0);key.add(S.cyl(.02,.02,.6,0x7a5532,[0,.12,0]));key.add(S.tor(.07,.02,0xc9a447,[0,.48,0]));r.armR.add(key);return r};
 
-  /* 4 · Octavia, octopus engineer */
-  BUILD[4]=()=>{const skin=0x7c5c9c,dark=0x5d4478,brass=0xb48a3c;const root=new THREE.Group();const B=S.piv(0,.2,0);root.add(B);
-    const head=S.piv(0,.3,0);B.add(head);const hc=S.piv(0,.55,0);head.add(hc);
-    hc.add(S.sph(.5,skin,[0,0,0],[1,1.05,.95]));for(const [x,y,z] of[[-.2,.3,.35],[.25,.22,.38],[0,.42,.22],[-.32,-.05,.36]])hc.add(S.sph(.04,dark,[x,y,z],null,null,false));
-    const tent=[];for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2+.3;const p=S.piv(Math.sin(a)*.28,.15,Math.cos(a)*.22);const s=1;
-      p.add(S.tube([[0,0,0],[Math.sin(a)*.12,-.18,Math.cos(a)*.12],[Math.sin(a)*.3,-.3,Math.cos(a)*.28],[Math.sin(a)*.42,-.28,Math.cos(a)*.38]],.075,skin,true,.65));p.userData.a=a;B.add(p);tent.push(p)}
-    const arm=s=>{const p=S.piv(.36*s,.38,.1);p.add(S.tube([[0,0,0],[.12*s,-.12,.05],[.16*s,-.28,.08],[.12*s,-.42,.1]],.06,skin,true,.5));const hand=S.sph(.05,skin,[.12*s,-.43,.1]);p.add(hand);p.userData.hand=hand;B.add(p);return p};
+  /* 4 · Octavia, octopus engineer: a round head on a soft mantle that the tentacles and arms grow from */
+  BUILD[4]=()=>{const skin=0x7c5c9c,dark=0x5d4478,brass=0xb48a3c;const root=new THREE.Group();const B=S.piv(0,0,0);root.add(B);
+    B.add(S.sph(.34,skin,[0,.5,0],[1.15,.78,1.05]));
+    const head=S.piv(0,.62,0);B.add(head);const hc=S.piv(0,.4,0);head.add(hc);
+    hc.add(S.sph(.46,skin,[0,0,0],[1,1.08,.95]));for(const [x,y,z] of[[-.2,.26,.33],[.24,.2,.34],[.02,.4,.2],[-.31,-.04,.31]])hc.add(S.sph(.035,dark,[x,y,z],null,null,false));
+    const tent=[];for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2+Math.PI/6;const sx=Math.sin(a),cz=Math.cos(a);const p=S.piv(0,0,0);
+      p.add(S.tube([[sx*.12,.5,cz*.1],[sx*.3,.32,cz*.25],[sx*.42,.12,cz*.34],[sx*.5,.05,cz*.4],[sx*.56,.1,cz*.44]],.07,skin,true,.72));p.userData.a=a;B.add(p);tent.push(p)}
+    const arm=s=>{const p=S.piv(.3*s,.56,.12);p.add(S.tube([[-.06*s,.02,-.04],[.08*s,-.06,.04],[.16*s,-.2,.08],[.16*s,-.34,.1]],.055,skin,true,.35));const hand=S.sph(.055,skin,[.16*s,-.36,.1]);p.add(hand);p.userData.hand=hand;B.add(p);return p};
     const armL=arm(-1),armR=arm(1);
-    const r={root,body:B,head,hc,armL,armR,arm2:1,H:1.6,headY:.2+.3+.55,headR:.5,shadow:1.2};
-    face(r,{ex:.17,ey:-.02,ez:.43,er:.085,my:-.22,mz:.45,mw:.06,hy:.12,hs:.5,iris:0x24324a});
-    const gog=S.piv(0,.25,.4);for(const s of[-1,1]){const lg=S.piv(.13*s,0,.04);lg.rotation.y=.3*s;lg.rotation.x=-.35;lg.add(S.cyl(.1,.1,.08,brass,[0,0,0],null,[Math.PI/2,0,0]));lg.add(S.sph(.08,M(0xa8dce6,{glow:1}),[0,0,.04],[1,1,.35],null,false));gog.add(lg)}gog.add(S.tor(.5,.03,0x4a3424,[0,.02,-.4],[1,1,.9],[Math.PI/2.3,0,0]));hc.add(gog);
-    const wr=S.piv(.12,-.43,.1);wr.add(S.box(.04,.28,.03,0x8d929a,[0,.1,0]));wr.add(S.tor(.05,.02,0x8d929a,[0,.27,0],null,null,true,Math.PI*1.5));armR.add(wr);
-    r.tick=(t,k)=>{tent.forEach((p,i)=>{p.rotation.x=.18*Math.sin(t*2+i)*k;p.rotation.z=.12*Math.cos(t*1.7+i*1.3)*k});gog.visible=!r.hat};return r};
+    const r={root,body:B,head,hc,armL,armR,H:1.55,headY:1.02,headR:.46,shadow:1.15,wide:1.12};
+    face(r,{ex:.16,ey:-.01,ez:.4,er:.082,my:-.21,mz:.41,mw:.055,hy:.1,hs:.48,iris:0x24324a});
+    const gog=S.piv(0,.25,0);gog.add(S.tor(.41,.028,0x4a3424,[0,0,0],[1,1,.92],[Math.PI/2,0,0]));
+    for(const s of[-1,1]){const lg=S.piv(.14*s,.01,.36);lg.rotation.y=.32*s;lg.rotation.x=-.3;lg.add(S.cyl(.09,.09,.07,brass,[0,0,0],null,[Math.PI/2,0,0]));lg.add(S.sph(.072,M(0xa8dce6,{glow:1}),[0,0,.035],[1,1,.35],null,false));gog.add(lg)}
+    hc.add(gog);
+    const wr=S.piv(.16,-.36,.1);wr.add(S.box(.035,.26,.03,0x8d929a,[0,.1,0]));wr.add(S.tor(.045,.018,0x8d929a,[0,.25,0],null,null,true,Math.PI*1.5));armR.add(wr);
+    r.tick=(t,k)=>{tent.forEach((p,i)=>{p.rotation.x=.1*Math.sin(t*2+i)*k;p.rotation.z=.08*Math.cos(t*1.7+i*1.3)*k});gog.visible=!r.hat};return r};
 
   /* 5 · Vesper, fox detective */
   BUILD[5]=()=>{const fur=0xc0642e,white=0xf2e8d8,coat=0xa98a5c;const r=body({pants:0x4a3a2e,shoe:0x2a1f18,shirt:coat,sleeve:coat,hand:0x3a2a20,

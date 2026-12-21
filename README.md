@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-5.1.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-5.1.1-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -225,13 +225,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.1.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.1.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.1.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.1.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-5.1.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.1.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.1.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.1.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.1.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-5.1.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-5.1.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.1.1_amd64.deb` | `sudo apt install ./linux-plus-quest_5.1.1_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.1.1.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.1.1.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-5.1.1.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.1.1.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.1.1-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.1.1-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.1.1.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-5.1.1-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-5.1.1.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -240,7 +240,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-5.1.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-5.1.1-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
