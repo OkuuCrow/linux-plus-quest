@@ -34,6 +34,9 @@ More detail everywhere, without changing the look.
   - Framed portraits.
   - Themed scrollbars.
 
+### Fixed
+- The battle panel keeps its dark background. An ornament rule had turned it into parchment, which made the question text faint.
+
 ### Performance
 - Small details are hidden automatically when a character is drawn under 76 px, and tiny parts skip the ink outline.
 - The painted grain is skipped on computers without a graphics card.
