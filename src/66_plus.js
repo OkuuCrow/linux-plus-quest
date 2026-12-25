@@ -48,7 +48,7 @@ function rtCard(big){const r=rtDay(),nxt=RT.find(s=>!r.done[s.k]),dueN=srDue().l
 <p class="small muted" style="margin:0 0 10px">${big?'Same four steps, in the same order, every day. Do the highlighted one next.':'Four steps, same order every day. +60 bits when all four are done.'}</p>
 <ol class="rtsteps">${RT.map((s,i)=>{const done=r.done[s.k],cur=nxt&&nxt.k===s.k;return `<li class="${done?'done':''} ${cur?'cur':''}"><span class="n">${done?px('check',18):i+1}</span><span><b>${s.t}</b><br><span class="small">${s.k==='review'&&!done?(dueN?`${dueN} question${dueN===1?'':'s'} due`:'Nothing due yet: a quick battle counts too'):s.s}</span></span>${cur?`<button class="btn small" data-act="px-rt" data-k="${s.k}">Start</button>`:''}</li>`}).join('')}</ol>
 ${nxt?'':`<p class="small" style="margin:8px 0 0">${px('check',14)} All done for today. Anything more is a bonus.</p>`}</div>`}
-function rtGo(k){if(k==='warm'){startCards();go('practice',1)}else if(k==='lesson'){const l=LESSONS.slice().sort((a,b)=>a.d-b.d).find(x=>!P.lessons[x.id])||LESSONS[0];go('learn',l.id)}
+function rtGo(k){if(k==='warm'){startCards();go('practice',1)}else if(k==='lesson'){const pt=typeof planToday==='function'&&planToday(),pi=pt&&pt.items.find(i=>i.k==='lesson'&&!P.lessons[i.id]);const l=(pi&&LESSONS.find(x=>x.id===pi.id))||LESSONS.slice().sort((a,b)=>a.d-b.d).find(x=>!P.lessons[x.id])||LESSONS[0];go('learn',l.id)}
   else if(k==='battle'){V.lastQ=0;V.lastK='quiz';startQuiz('quiz',0,5);go('practice',1)}else if(k==='review'){if(srDue().length){V.lastK='review';startQuiz('review',0,10)}else{V.lastK='quick';startQuiz('quick',0,5)}go('practice',1)}}
 function quickCard(){return `<div class="card quickstart rise" style="--i:1">${chr(0,'happy',56)}<span style="flex:1"><b class="pix" style="font-size:1.15em">Just 5 minutes?</b><br><span class="small">Five questions picked for you: things that are due first, then something new. No setup, no choices.</span></span><button class="btn gold" data-act="px-quick">Start</button></div>`}
 
@@ -196,6 +196,7 @@ function plusAct(a,d,b){const W=V.pbq;
   case 'px-done':closeModal();toast('Nice session. See you next time.');break;
   case 'px-savefile':saveFile();break;
   case 'px-loadfile':document.getElementById('loadfile').click();break;
+  default:if(typeof sixAct==='function')sixAct(a,d,b);
   }}
 
 /* ---------- new cards on the Battle page ---------- */

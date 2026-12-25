@@ -38,7 +38,7 @@ ${it.ord.map((k,j)=>{let c='opt';const sc=!shown&&it.scan&&it.scan.includes(k);i
   return `<button class="${c}" data-act="pick" data-k="${k}" ${shown||sc?'disabled':''}><span class="key">${shown&&k===q.a?px('check',16):j+1}</span><span>${esc(q.o[k])}</span></button>`}).join('')}</div>
 ${exam?`<div class="row"><button class="btn" data-act="qnext" ${it.pick===null?'disabled':''}>${Q.i+1<Q.list.length?'Next':'Finish tournament'}</button>${Q.i?'<button class="btn alt" data-act="qprev">Back</button>':''}<button class="btn alt" data-act="pick" data-k="-1">Skip</button></div>`
  :it.pick===null?`<button class="btn alt" data-act="pick" data-k="-1">I do not know yet</button>`:
- `<div class="box ${it.pick===q.a?'why':'trap'}"><b class="l">${it.pick===q.a?(boss?'Direct hit!':'Critical hit! Correct'):it.pick===-1?'No problem. Here is the answer':'Missed! Here is why'}</b>${esc(q.e)}</div>${it.alt?explainAlt(q):''}
+ `<div class="box ${it.pick===q.a?'why':'trap'}"><b class="l">${it.pick===q.a?(boss?'Direct hit!':'Critical hit! Correct'):it.pick===-1?'No problem. Here is the answer':'Missed! Here is why'}</b>${esc(q.e)}</div>${it.alt?explainAlt(q):''}${sixJournalBox(it,q)}
  <div class="row"><button class="btn" data-act="qnext">${Q.i+1<Q.list.length?'Next turn':'End battle'} <span class="kbd">Enter</span></button><button class="btn alt" data-act="px-explain" aria-pressed="${!!it.alt}">${it.alt?'Hide the plain version':'Explain it differently'}</button></div>`}</div></div>`}
 function pick(k){const Q=V.quiz,it=Q.list[Q.i],q=it.q;if(Q.kind==='exam'){it.pick=k;if(k===-1){it.pick=-1;return next()}render();return}
   if(it.pick!==null||(it.scan&&it.scan.includes(k)))return;it.pick=k;const r=P.q[q.q]=P.q[q.q]||{s:0,m:0};

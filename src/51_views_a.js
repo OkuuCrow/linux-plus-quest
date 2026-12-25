@@ -35,9 +35,9 @@ function vHome(){const L=lvl(P.xp),Q=quests(),R=readiness(),nl=Object.keys(P.les
   const hi=P.name?`Welcome back, <b>${esc(P.name)}</b>!`:'Welcome, adventurer!';
   const msg=P.xp===0?`${hi} I am Pip, your guide. Six friends guard the regions of the Linux+ realm. Lessons, battles and dungeons all earn EXP and bits, and bits open treasure chests. You already hold 3 free tickets. Take the first quest from the board below.`
     :`${hi} You are level ${L.n}, ${esc(L.rank)}. ${Q[0].d?CREW[Q[0].d].name+' has pinned a new quest to the board.':'Your next quest is on the board.'}`;
-  if(P.set.routine&&!V.fullcamp)return `${say(0,msg,'happy')}${quickCard()}${rtCard(true)}${eventCard()}<div class="row"><button class="btn alt" data-act="px-fullcamp">Show the whole camp</button></div>`;
+  if(P.set.routine&&!V.fullcamp)return `${say(0,msg,'happy')}${quickCard()}${rtCard(true)}${eventCard()}<div class="sixrow">${readyCard()}${petCard()}</div><div class="row"><button class="btn alt" data-act="px-fullcamp">Show the whole camp</button></div>`;
   return `${say(0,msg,'happy')}${P.set.routine?'<div class="row" style="margin:-4px 0 14px"><button class="btn alt small" data-act="px-fullcamp">Back to the simple camp</button></div>':''}
-<div class="plusrow">${quickCard()}${rtCard(false)}</div>${eventCard()}
+<div class="plusrow">${quickCard()}${rtCard(false)}</div>${eventCard()}<div class="sixrow">${readyCard()}${petCard()}</div>
 <div class="camp-top"><div class="board rise" style="--i:1"><span class="wtitle">Quest board</span><div class="notes">${Q.map((q,i)=>`<button class="note ${i===0?'main':''}" style="--rot:${[-1.2,1.6,-2][i]}deg" data-act="quest" data-i="${i}"><span class="pin"></span>
 <span class="row between" style="flex-wrap:nowrap"><span class="tag" style="color:#6e5c43">${esc(q.kind)}${i===0?' · suggested':''}</span>${q.d?chr(q.d,'idle',i===0?60:46):chr(0,'idle',46)}</span><b>${esc(q.t)}</b><span class="small" style="color:#6e5c43">${esc(q.s)}</span>
 <span class="reward"><span class="xp">+${q.xp} EXP</span><span class="xp">+${q.bits} bits</span></span>${i===0?'<span class="btn">Accept quest</span>':''}</button>`).join('')}</div></div>
@@ -68,7 +68,7 @@ function vLearn(){if(V.lesson){const l=LESSONS.find(x=>x.id===V.lesson);const li
     return `<div style="--rc:${RC(l.d)}"><div class="row between rise"><button class="btn alt" data-go="learn">${px('back',16)} All lessons</button><span class="tag">Lesson ${i+1} of ${list.length} · ${l.m} min · +20 EXP</span></div>
 <div class="banner pat pat${l.d} rise" style="--i:1">${chr(l.d,'idle',84)}<div><span class="tag">${REGION_NAME[l.d]} · ${esc(DOMAINS[l.d].n)}</span><h1 style="margin:.1em 0 0;font-size:1.9em">${esc(l.t)}</h1></div></div>
 ${say(l.d,esc(l.what),'idle')}
-<div class="sheet tome rise" style="--i:3"><span class="spine"></span><span class="wtitle">Tome of ${REGION_NAME[l.d]}</span><h2>Key facts</h2><ul>${l.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+<div class="sheet tome rise" style="--i:3"><span class="spine"></span><span class="wtitle">Tome of ${REGION_NAME[l.d]}</span>${P.set.voice?`<button class="btn alt small readpage" data-act="px-speakpage">Read this page aloud</button>`:''}<h2>Key facts</h2><ul>${l.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
 <h2>Spells to know</h2><pre class="ex">${l.cmds.map(c=>esc(c[0])+'\n<span class="c">  # '+esc(c[1])+'</span>').join('\n')}</pre>
 <div class="box why"><b class="l">Why it matters</b>${esc(l.why)}</div><div class="box trap"><b class="l">Beware! ${c.name}'s ${l.d===6?'warning':'exam trap'}</b>${esc(l.trap)}</div></div>
 ${quickCheck(l)}

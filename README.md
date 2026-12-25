@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-5.7.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-6.0.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -31,6 +31,62 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
 
 ---
+
+## New in 6.0
+
+### Every lab is now a 3D server room
+Each dungeon shows its server as a small 3D room built live from the simulated system:
+- **Services** are rack units with status lights.
+- **Disks** are drive bays, lit when mounted.
+- **The firewall** is a gate with the open ports on plaques.
+- **SELinux** is a shield, **DNS** is a globe and **cron jobs** are a wall clock.
+- **Files** in your folder are crates: green if executable, chained if immutable, striped if setuid/setgid.
+- **Users** are little pawns.
+
+Drag to look around, and click anything to inspect it. A button puts the matching command in the terminal. After every command, the room tells you what changed ("sshd is now failed", "deploy.sh permissions are now -rwxr-xr-x"). A "Just used" shelf shows the paths your last commands touched.
+
+### 14 new labs (50 in total)
+- **Practical:** back up and restore, your own commands on PATH, a shared team folder (setgid), turning a script into a systemd service, a nightly cron backup, a security sweep with `find`, password policy, immutable files, log analysis, and the slow server.
+- **Break it, then fix it:** SSH config, fstab, permissions and DNS. You cause the failure on purpose, read the logs, and repair it.
+- **Simulator upgrades:** `mount -a` reads fstab with real error messages, plus custom systemd units with `daemon-reload`, `find -perm/-user/-exec`, `ls -d`, setuid/setgid/sticky bits in listings, `chattr +i` that actually blocks changes, `blkid` and `findmnt`.
+
+### Jobs (new menu)
+- **First week on the job:** a five-day story as a junior sysadmin.
+- **Helpdesk queue:** 12 tickets from users, solved in the terminal. Stars for fewer commands and no hints.
+- **Real Linux kits:** 8 scripts (also in [`kits/`](kits/)) that set up a lab on your own VM or container, check your work, and give you a code to enter in the app.
+- **RHCSA starter track:** 8 new lessons, 25 new questions and 22 matched labs for Red Hat's next exam.
+
+### Library (new menu)
+- **Am I ready?** An estimated exam score with the three objectives most likely to cost you points.
+- **Study plan:** set your exam date and rest days, and get a day-by-day plan that adjusts if you miss a day.
+- **Spellbook:** every command in the game, searchable, with examples and links to lessons and labs.
+- **Mistake journal:** tag why you missed a question and see your patterns.
+- **Weekly report card:** your last seven days at a glance, which you can save as an image.
+- **Question packs:** write your own questions and share them as files.
+- **Study buddy:** swap codes with friends and take on the weekly challenge. There are no accounts and no server.
+- **Hall of achievements:** a 3D hall with your badges, boss trophies, hats and a wandering party.
+
+### More
+- **Training Hall:** two new drills, Flag decoder (30 commands) and Command builder (25 puzzles).
+- **Adaptive battles:** region battles get harder when you are on a roll and gentler when you struggle.
+- **Read aloud:** a speaker button on every dialog and lesson, using your computer's voices.
+- **Pebble the penguin:** hatches after a week of study and grows as you keep going. It never punishes a missed day.
+- **Export for CertForge:** Options can add your XK0-006 progress to a CertForge progress file, mapped to the 29 official objectives (see below).
+
+| 3D lab room | Helpdesk ticket |
+|:---:|:---:|
+| ![A break-it lab: the 3D server room shows a failed sshd light and two file crates above the terminal](docs/screenshots/25-lab-room.png) | ![A helpdesk ticket from the security team, solved in the lab terminal with the 3D room beside it](docs/screenshots/26-helpdesk-ticket.png) |
+| **Study plan and readiness** | **Hall of achievements** |
+| ![The study plan: an estimated score of 610 with weak objectives, the exam date form and the next two weeks](docs/screenshots/27-study-plan.png) | ![A 3D hall with badge plaques on the wall, guardian trophies on pedestals and the party walking on a red carpet](docs/screenshots/28-museum.png) |
+| **Spellbook** | **Jobs** |
+| ![The spellbook filtered to chmod, with examples and links to lessons and labs](docs/screenshots/29-spellbook.png) | ![The Jobs screen: First week on the job, Helpdesk queue, Real Linux kits and the RHCSA starter track](docs/screenshots/30-jobs.png) |
+
+### CertForge export
+Under **Options → Export for CertForge**, Linux+ Quest can write your progress in CertForge's progress-file format:
+- **Add to an existing save (recommended):** you pick your CertForge file, and you get a new file with all of your existing data unchanged, plus Linux+ Quest as its own device under XK0-006.
+- **Standalone:** a file with only your Linux+ Quest progress.
+
+The export includes the objectives you have lessons for, right and wrong answers per objective (questions are matched to objectives by topic), and mock exams taken in 6.0 or later. Older mock exams are left out because earlier versions did not record the per-region breakdown. Keep a copy of your original file.
 
 ## New in 5.7
 
@@ -175,9 +231,12 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 |---|---|
 | **105 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks |
 | **369 battle questions** | Explanations for every answer, options shuffled each time, and battle skills |
-| **36 dungeon labs** | Hands-on tasks in a simulated terminal with about 140 commands |
+| **50 dungeon labs** | Hands-on tasks in a simulated terminal, each with a clickable 3D server room |
+| **12 helpdesk tickets** | Real-world requests solved in the terminal, scored with stars |
+| **8 real Linux kits** | Scripts that run labs on your own VM or container |
 | **7 region bosses** | Ten-question boss battles, one per region |
-| **5 Training Hall drills** | Spellcraft, Order of Rites, Permission Forge, Rune Match and Quick Draw |
+| **7 Training Hall drills** | Spellcraft, Order of Rites, Permission Forge, Rune Match, Quick Draw, Flag decoder and Command builder |
+| **RHCSA starter track** | 8 lessons and 25 questions for Red Hat's exam |
 | **Mock exam** | 90 questions in 90 minutes, weighted like the real exam |
 | **15 hands-on tasks** | Practice performance-based questions: order, drag and drop, fill in, select all |
 | **Weak-spot review** | Spaced repetition for every question you miss |
@@ -264,13 +323,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.7.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.7.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.7.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.7.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-5.7.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.7.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.7.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.7.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.7.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-5.7.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-5.7.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.0.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.0.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-6.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.0.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.0.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-6.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-6.0.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The repo includes a ready-made signing workflow; see [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -279,7 +338,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-5.7.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-6.0.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -364,7 +423,9 @@ src/                 app source, concatenated in a fixed order into one HTML fil
                      an l field links a question to a lesson's Quick Check
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)
   27_engine_ent.js   Rocky Linux layer: dnf/rpm, SELinux tools, firewalld zones, nmcli, tuned, kdump
+  28_engine_plus.js  mount -a, custom systemd units, find -perm/-user/-exec, ls -d, special bits, chattr +i
   3x_labs_*.js       labs (LABS); each step has a hint, a model answer and an ok(state) check
+  35_labs_plus.js    the 14 labs added in 6.0, including the break-it labs
   48_sprites.js      2D full-body sprites (fallback when WebGL is unavailable)
   48b_art.js         2D monsters and treasure chests
   48c_map.js         the parchment world map
@@ -380,6 +441,10 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   58c_c3d_mon.js     the seven 3D monsters, plus 3D hats and glasses
   58d_c3d_detail.js  small detail parts for every model (hidden when drawn small)
   58e_c3d_moves.js   each character's own animations
+  67_scene3d.js      3D scenes: the live lab server room, the hall of achievements, the pet
+  68a_six_data.js    XK0-006 objectives, flag decoder, command builder, tickets, campaign, RHCSA, kits
+  68_six.js          readiness, study plan, journal, spellbook, voice, adaptive battles, report, packs,
+                     buddy codes, museum, pet, drills, jobs, CertForge export
   59_icons.js        16x16 pixel icon set
   64_arcade.js       Training Hall drills with their puzzle data, plus the riddle of the day
   66_plus.js         review deck, mock exam extras, hands-on tasks, boss rush, routine, quiet mode,
@@ -392,6 +457,8 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   64_arcade.css      Training Hall, battle skills and Quick Checks
   65_detail.css      ornament layer: corner flourishes, gauges, scrollbars
   66_plus.css        5.7 screens: routine, hands-on tasks, events, realm server, quiet mode
+  67_six.css         6.0 screens: lab room, plan, library, jobs, drills, museum, pet
+kits/                real Linux lab kits (bash scripts: setup, check, clean)
   45_body.html       page shell: command window and status window
   meta.html          page metadata
 vendor/three.min.js  Three.js r158 (MIT), inlined by the build

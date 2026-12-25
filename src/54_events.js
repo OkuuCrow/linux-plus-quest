@@ -1,4 +1,4 @@
-const VIEWS={pbq:()=>vPbq(),sandbox:()=>vSandbox(),arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
+const VIEWS={plan:()=>vPlan(),journal:()=>vJournal(),spellbook:()=>vSpellbook(),report:()=>vReport(),packs:()=>vPacks(),buddy:()=>vBuddy(),museum:()=>vMuseum(),jobs:()=>vJobs(),campaign:()=>vCampaign(),helpdesk:()=>vHelpdesk(),kits:()=>vKits(),rhcsa:()=>vRhcsa(),library:()=>vLibrary(),flags:()=>vFlags(),builder:()=>vBuilder(),certforge:()=>vCertforge(),pbq:()=>vPbq(),sandbox:()=>vSandbox(),arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
 let lastKey=null;
 /* typewriter for dialog boxes: reveals text node by node; click or any key finishes it */
 const TW={running:false,timer:null,nodes:[]};
@@ -10,12 +10,13 @@ function typewrite(){finishType();const els=[...document.querySelectorAll('#app 
 function render(){const key=V.view+'|'+(V.lesson||'')+'|'+(V.lab?V.lab.def.id+V.lab.gen:'')+'|'+(V.quiz?V.quiz.mode+V.quiz.i:'')+'|'+(V.view==='arcade'&&V.ar?[V.ar.g,V.ar.i,V.ar.res,V.ar.n,V.ar.state,V.ar.fin].join(','):'');const changed=key!==lastKey;lastKey=key;
   const doit=()=>{document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',b.dataset.go===V.view?'page':'false'));
     $app.classList.toggle('still',!changed);$app.innerHTML=VIEWS[V.view]();paintHeader();paintNav();paintWallet();
+    if(V.view==='museum')museumSync();if(V.view==='home')petSync();
     if(V.view==='sandbox'&&V.sb){V.sb.seen=V.sb.seen||0;sbPaint();const c=document.getElementById('cmd');c&&c.focus({preventScroll:true})}
     if(V.view==='labs'&&V.lab){labPaint();const c=document.getElementById('cmd');c&&c.focus({preventScroll:true})}
     if(changed&&motionOn())typewrite();else finishType()};
   if(changed&&document.startViewTransition&&motionOn()&&document.visibilityState==='visible'){try{const vt=document.startViewTransition(doit);setTimeout(()=>{try{vt.skipTransition()}catch(e){}},650)}catch(e){doit()}}else doit()}
 function doQuest(q){if(q.k==='learn')go('learn',q.id);else if(q.k==='labs')go('labs',q.id);else{V.lastQ=q.d;startQuiz('quiz',q.d,5);go('practice',1)}}
-document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){finishType();return}const g=e.target.closest('[data-go]');if(g){closeModal();go(g.dataset.go);return}
+document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){finishType();return}const g=e.target.closest('[data-go]');if(g){closeModal();go(g.dataset.go,g.dataset.x);return}
   const b=e.target.closest('[data-act]');if(!b){if(e.target.closest('#term')){const c=document.getElementById('cmd');c&&c.focus()}return}
   const a=b.dataset.act,d=b.dataset,Q=V.quiz;
   if(a.startsWith('px-')){plusAct(a,d,b);return}
@@ -42,7 +43,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){f
   case 'card-no':{const c=Q.list[Q.i];P.cards[c.k]=0;emit('card',{});P.stats.cards++;Q.i++;Q.flip=false;save();checkBadges();render();break}
   case 'open-lab':go('labs',d.id);break;
   case 'hint':if(V.lab.hints<3){V.lab.hints++;V.lab.used=true;P.stats.hints++;save();checkBadges()}labPaint();break;
-  case 'lab-reset':{const g=(V.lab.gen||0)+1;V.lab=startLab(V.lab.def.id);V.lab.gen=g;render();break}
+  case 'lab-reset':{if(V.lab.def.ticket){ticketStart(V.lab.def.id);break}const g=(V.lab.gen||0)+1;V.lab=startLab(V.lab.def.id);V.lab.gen=g;render();break}
   case 'lab-next':{const i=LABS.findIndex(l=>l.id===V.lab.def.id);const n=LABS.slice(i+1).find(l=>!(P.labs[l.id]&&P.labs[l.id].done))||LABS[i+1];go('labs',n?n.id:null);break}
   case 'ed-save':edSave();break;
   case 'close-modal':closeModal();if(V.view==='capsules'||V.view==='collection'||V.view==='home')render();{const c=document.getElementById('cmd');c&&c.focus()}break;

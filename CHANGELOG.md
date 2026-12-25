@@ -1,5 +1,59 @@
 # Changelog
 
+## 6.0.0 — 2026-12-25
+
+The biggest update so far: every lab is now 3D and interactive, there are 14 new labs, and two new menus (Jobs and Library).
+
+### Labs
+- **3D server room in every lab.** It's built live from the simulated system:
+  - services as rack units with status lights
+  - disks as drive bays
+  - the firewall as a gate with plaques for open ports
+  - an SELinux shield, a DNS globe and a clock for cron jobs
+  - files as crates showing permissions, immutability and special bits
+  - users as pawns
+  - the region guardian, who cheers when you finish a step
+
+  Drag to look around, and click anything to inspect it and drop the matching command into the terminal. After each command the room says what changed, and a "Just used" shelf shows the paths your last commands touched. It can be turned off in Options.
+- **14 new labs (50 in total):** archive, pathenv, teamdir, myunit, cronbak, findaudit, pwpolicy, attrs, logscan and killhog, plus four break-it labs: SSH config, fstab, permissions and DNS.
+- **Simulator:**
+  - `mount -a` reads fstab and reports real errors
+  - custom systemd units load with `daemon-reload`
+  - `find -perm/-user/-group/-exec`, `ls -d`, and 4-digit `chmod`
+  - special bits show in listings
+  - `chattr +i` blocks rm, mv, sed -i and tee
+  - `blkid` and `findmnt` work, and `head -N`/`tail -N` are accepted
+  - /tmp is 1777, and /etc/systemd/system, /usr/local/bin, /srv and /opt exist by default
+
+### Jobs
+- **First week on the job:** a 5-day campaign, with +100 bits for each day.
+- **Helpdesk queue:** 12 tickets, scored with 1 to 3 stars against a par number of commands.
+- **Real Linux kits:** 8 bash scripts (setup, check, clean), each with a verification code. 6 work in a home folder and 2 need a VM.
+- **RHCSA starter track:** 8 lessons, 25 questions, an RHCSA practice battle and 22 matched labs.
+
+### Library
+- Readiness estimate, a study plan with an exam date, the spellbook (162 commands), the mistake journal, a weekly report card (can be saved as a PNG), custom question packs (import/export), study buddy codes with a weekly challenge, and a 3D hall of achievements.
+
+### Everywhere
+- **New drills:** Flag decoder (30 commands) and Command builder (25 puzzles).
+- **Adaptive region battles**, which can be turned off in Options.
+- **Read aloud**, turned on in Options.
+- **Pebble the penguin pet** on the Camp.
+- **Mock exams** now record the per-region breakdown and time taken.
+- **Lessons** now record the date you read them.
+
+### CertForge export
+- Options → Export for CertForge writes XK0-006 progress in the CertForge progress-file format, mapped to the 29 official objectives.
+- **Merge mode** keeps every existing exam, device and lesson date untouched and adds Linux+ Quest as its own device.
+- **Standalone mode** writes a file with only Linux+ Quest progress.
+- Mock exams from before 6.0 are not exported, because they lack the per-region breakdown.
+
+### Checked
+- The crawler clicked 764 buttons across 53 screens with no script errors.
+- All 50 labs and all 12 tickets pass with their model answers.
+- The 6 home-folder kits were run end to end on real bash, and the 2 VM kits pass a syntax check.
+- The CertForge merge was checked against a real CertForge progress file: other exams and existing devices are unchanged.
+
 ## 5.7.0 — 2026-12-24
 
 A big release for passing the exam, staying focused and having fun.
