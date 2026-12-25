@@ -1,5 +1,42 @@
 # Changelog
 
+## 5.7.0 — 2026-12-24
+
+A big release for passing the exam, staying focused and having fun.
+
+### Exam prep
+- **Mock exam:** the Grand Tournament is now a 90-question, 90-minute mock exam weighted like XK0-006. The results show the time used, and missed questions go into the review deck.
+- **Weak-spot review** with spaced repetition. A missed question returns after 10 minutes, then after 1, 2, 4, 8, 16 and 32 days as long as you keep answering it right. A card on the Battle page shows what is due.
+- **15 hands-on tasks**, practice versions of performance-based questions, across all five exam regions. Four kinds:
+  - put the steps in order
+  - drag and drop (click or drag)
+  - fill in config lines
+  - select all that apply
+
+  Every part has an explanation, shows the correct answer when you miss, and gives XP and bits.
+- **Explain it differently:** after answering any battle question, a button shows a plain-language analogy (40 topics) and the key point of the closest matching lesson, with a link to it.
+
+### Focus
+- **Just 5 minutes:** a one-tap quick session from the Camp: five questions, due ones first, then new ones.
+- **Today's routine:** warm up, learn, battle, review, in the same order every day. The next step is highlighted, and finishing all four gives +60 bits.
+- **Simple camp** option: the Camp shows only the routine and the next step.
+- **Quiet mode** option: no confetti, sounds or movement, and softer colors.
+- **Study and break timer:** focus rounds are followed by a break (3, 5 or 10 minutes), then a gentle "one more round?"
+
+### Fun
+- **Boss rush:** seven guardians in a row, five questions each, three hearts for the whole run. It unlocks after beating every region boss. Clearing it gives +300 bits, and 2 tickets the first time.
+- **24 story chapters**, three for each character, unlocked at friendship levels 2, 4 and 6 (Pip at adventurer levels 3, 6 and 10). They're shown one line at a time, and each gives +40 bits the first time.
+- **Seasonal events** with limited hats: Winter Lights Festival (Frost crown), Bloom Week (Blossom wreath), Summer Uptime (Straw sun hat) and Lantern Night (Lantern pumpkin). Earn the hat with 25 correct answers during the event. Event hats never appear in chests or the shop.
+- **The realm server:** a free-roam sandbox with a Rocky-style filesystem, logs and services. Five hidden runestones teach `ls -a`, `sudo grep`, `find`, `chmod`, `systemctl` and `journalctl`. Each is worth 30 bits, and finding all five gives a ticket and a badge.
+- **4 new badges:** Hands on, Unbroken, Rune reader and Storyteller.
+
+### Practical
+- **Save files:** download progress as a `.json` file and load it in either the web version or the desktop app.
+- **Windows signing workflow:** `.github/workflows/windows.yml` builds the installer and portable app on GitHub, and signs every `.exe` with Azure Artifact Signing when the secrets are set. Setup steps are in `docs/SIGNING.md`.
+
+### Checked
+- The crawler clicked 455 buttons across 33 screens, including every new feature, with no script errors. All 36 labs pass, and all five runestones were verified with real commands.
+
 ## 5.3.0 — 2026-12-21
 
 More detail everywhere, without changing the look.

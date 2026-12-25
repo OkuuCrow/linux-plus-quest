@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-5.3.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-5.7.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -31,6 +31,37 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
 
 ---
+
+## New in 5.7
+
+### Built for passing the exam
+- **Mock exam:** 90 questions in 90 minutes, weighted like the real XK0-006, with an estimated score, the time you used and a breakdown by region.
+- **Weak-spot review:** every question you miss goes into a review deck. It comes back after 10 minutes, then after 1, 2, 4, 8, 16 and 32 days each time you get it right (spaced repetition).
+- **15 hands-on tasks:** practice versions of the exam's performance-based questions. Put steps in order, drag commands onto tasks, fill in fstab lines, systemd units, crontabs and sshd_config, or select all that apply. Covers every exam region.
+- **Explain it differently:** after any battle question, one tap gives a plain-language analogy plus the matching lesson's key point.
+
+### Built for focus
+- **Just 5 minutes:** one tap on the Camp starts five questions picked for you (due ones first). No choices to make.
+- **Today's routine:** the same four steps in the same order every day (warm up, learn, battle, review), with the next one highlighted.
+- **Simple camp:** an option that shows only the routine and the next step.
+- **Quiet mode:** no confetti, no sounds, no movement, softer colors.
+- **Study and break timer:** the Focus button now runs study rounds with breaks between them, then asks "one more round?"
+
+### Built for fun
+- **Boss rush:** all seven guardians back to back with three hearts for the whole run. It unlocks once every region boss is beaten.
+- **24 story chapters:** three per character, unlocked by friendship (Pip's unlock by your level). They're told one line at a time.
+- **Seasonal events:** Winter Lights, Bloom Week, Summer Uptime and Lantern Night each run for a few weeks a year, with a hat you can only earn during that event.
+- **The realm server:** a free-roam pretend server to explore with no goals, plus five hidden runestones to find using `ls -a`, `sudo grep`, `find`, `chmod`, `systemctl` and `journalctl`.
+
+### Practical
+- **Save files:** download your progress as a file and load it in the web version or the desktop app, on any computer.
+- **Signed Windows builds, ready to switch on:** `.github/workflows/windows.yml` builds the Windows apps and signs them with Azure Artifact Signing once the secrets are added. See [docs/SIGNING.md](docs/SIGNING.md).
+
+| Today's routine | Hands-on task |
+|:---:|:---:|
+| ![Camp with the Just 5 minutes card, today's four-step routine and the Winter Lights Festival event](docs/screenshots/21-routine.png) | ![A drag-and-drop task: firewall commands to drop onto the jobs they do](docs/screenshots/22-hands-on.png) |
+| **Explain it differently** | **The realm server** |
+| ![A missed battle question with the normal explanation and an "In plain words" analogy below it](docs/screenshots/23-explain.png) | ![The free-roam server: a runestone tracker beside a terminal showing the README](docs/screenshots/24-realm-server.png) |
 
 ## New in 5.1
 
@@ -147,10 +178,14 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 | **36 dungeon labs** | Hands-on tasks in a simulated terminal with about 140 commands |
 | **7 region bosses** | Ten-question boss battles, one per region |
 | **5 Training Hall drills** | Spellcraft, Order of Rites, Permission Forge, Rune Match and Quick Draw |
-| **Practice exam** | 60 questions weighted like the real exam, with an optional timer |
+| **Mock exam** | 90 questions in 90 minutes, weighted like the real exam |
+| **15 hands-on tasks** | Practice performance-based questions: order, drag and drop, fill in, select all |
+| **Weak-spot review** | Spaced repetition for every question you miss |
+| **24 story chapters** | Three per character, unlocked by friendship |
+| **Realm server** | A free-roam sandbox with five hidden runestones |
 | **Spell cards** | Flashcards that track which commands you know |
-| **89 collectibles** | 20 hats, 6 face items, 10 titles, 5 terminal themes, 48 lore cards |
-| **25 badges and 11 ranks** | Ranks run from Fresh Login to Linux+ Legend |
+| **93 collectibles** | 24 hats (4 only from seasonal events), 6 face items, 10 titles, 5 terminal themes, 48 lore cards |
+| **29 badges and 11 ranks** | Ranks run from Fresh Login to Linux+ Legend |
 
 ### The seven regions
 
@@ -229,22 +264,22 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.3.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.3.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.3.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.3.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-5.3.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.3.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.3.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.3.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.3.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-5.3.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-5.3.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_5.7.0_amd64.deb` | `sudo apt install ./linux-plus-quest_5.7.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-5.7.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-5.7.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-5.7.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-5.7.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-5.7.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-5.7.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-5.7.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-5.7.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-5.7.0.html` | Open the file in a browser. |
 
-> **Windows note:** the builds aren't code-signed, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
+> **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The repo includes a ready-made signing workflow; see [docs/SIGNING.md](docs/SIGNING.md).
 
 ### Arch Linux
 
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-5.3.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-5.7.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -284,6 +319,10 @@ The **Focus** button under the menu starts a quiet study timer. Finishing a sess
 - **Colors:** Match my device, Parchment, Night
 - **Motion:** Full, or Calm (nothing moves and text appears at once)
 - **Sounds:** off by default
+- **Quiet mode:** no confetti, sounds or movement, and softer colors
+- **Simple camp:** only today's routine and the next step
+- **Focus timer:** 10, 15 or 25 minute study rounds with 3, 5 or 10 minute breaks
+- **Save files:** move your progress between the web and desktop versions
 
 ---
 
@@ -320,6 +359,7 @@ Building the Arch package on a non-Arch system needs `bsdtar` (Debian/Ubuntu: `l
 ```
 src/                 app source, concatenated in a fixed order into one HTML file
   1x_lessons_*.js    lessons (LESSONS) and regions (DOMAINS); 19_lessons_wilds.js is the good-to-know expansion
+  19c_plus_data.js   hands-on tasks (PBQS), story chapters, plain-language hooks, seasonal events
   1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time;
                      an l field links a question to a lesson's Quick Check
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)
@@ -342,12 +382,16 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   58e_c3d_moves.js   each character's own animations
   59_icons.js        16x16 pixel icon set
   64_arcade.js       Training Hall drills with their puzzle data, plus the riddle of the day
+  66_plus.js         review deck, mock exam extras, hands-on tasks, boss rush, routine, quiet mode,
+                     study/break timer, stories, events, the realm server, save files
   54_events.js       routing, keyboard and click handling, typewriter dialog
   60_base.css        design tokens, material textures, frames, typography
   61_ui.css          shell, command menu, buttons, dialog windows, gauges, ledgers, modal
   62_screens.css     per-screen layouts
   63_art.css         2D sprite and map animations
   64_arcade.css      Training Hall, battle skills and Quick Checks
+  65_detail.css      ornament layer: corner flourishes, gauges, scrollbars
+  66_plus.css        5.7 screens: routine, hands-on tasks, events, realm server, quiet mode
   45_body.html       page shell: command window and status window
   meta.html          page metadata
 vendor/three.min.js  Three.js r158 (MIT), inlined by the build

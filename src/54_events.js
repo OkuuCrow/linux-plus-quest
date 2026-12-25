@@ -1,4 +1,4 @@
-const VIEWS={arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
+const VIEWS={pbq:()=>vPbq(),sandbox:()=>vSandbox(),arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
 let lastKey=null;
 /* typewriter for dialog boxes: reveals text node by node; click or any key finishes it */
 const TW={running:false,timer:null,nodes:[]};
@@ -10,6 +10,7 @@ function typewrite(){finishType();const els=[...document.querySelectorAll('#app 
 function render(){const key=V.view+'|'+(V.lesson||'')+'|'+(V.lab?V.lab.def.id+V.lab.gen:'')+'|'+(V.quiz?V.quiz.mode+V.quiz.i:'')+'|'+(V.view==='arcade'&&V.ar?[V.ar.g,V.ar.i,V.ar.res,V.ar.n,V.ar.state,V.ar.fin].join(','):'');const changed=key!==lastKey;lastKey=key;
   const doit=()=>{document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-current',b.dataset.go===V.view?'page':'false'));
     $app.classList.toggle('still',!changed);$app.innerHTML=VIEWS[V.view]();paintHeader();paintNav();paintWallet();
+    if(V.view==='sandbox'&&V.sb){V.sb.seen=V.sb.seen||0;sbPaint();const c=document.getElementById('cmd');c&&c.focus({preventScroll:true})}
     if(V.view==='labs'&&V.lab){labPaint();const c=document.getElementById('cmd');c&&c.focus({preventScroll:true})}
     if(changed&&motionOn())typewrite();else finishType()};
   if(changed&&document.startViewTransition&&motionOn()&&document.visibilityState==='visible'){try{const vt=document.startViewTransition(doit);setTimeout(()=>{try{vt.skipTransition()}catch(e){}},650)}catch(e){doit()}}else doit()}
@@ -17,6 +18,7 @@ function doQuest(q){if(q.k==='learn')go('learn',q.id);else if(q.k==='labs')go('l
 document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){finishType();return}const g=e.target.closest('[data-go]');if(g){closeModal();go(g.dataset.go);return}
   const b=e.target.closest('[data-act]');if(!b){if(e.target.closest('#term')){const c=document.getElementById('cmd');c&&c.focus()}return}
   const a=b.dataset.act,d=b.dataset,Q=V.quiz;
+  if(a.startsWith('px-')){plusAct(a,d,b);return}
   switch(a){
   case 'quest':doQuest(quests()[+d.i]);break;
   case 'skill':useSkill(d.s);break;
@@ -29,8 +31,8 @@ document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){f
   case 'lesson-done':if(!P.lessons[d.id]){P.lessons[d.id]=1;save();addXP(20,'lesson');emit('lesson',{d:LESSONS.find(l=>l.id===d.id).d});checkBadges()}render();break;
   case 'quiz-region':V.lastQ=d.d;V.lastK='quiz';startQuiz('quiz',d.d,5);go('practice',1);break;
   case 'boss':V.lastQ=d.d;V.lastK='boss';startQuiz('boss',d.d,10);go('practice',1);break;
-  case 'exam':{const t=document.getElementById('timed');V.timed=!!(t&&t.checked);V.lastK='exam';startQuiz('exam',0,60);render();window.scrollTo(0,0);break}
-  case 'again':if(V.lastK==='exam')startQuiz('exam',0,60);else startQuiz(V.lastK||'quiz',V.lastQ??0,V.lastK==='boss'?10:5);render();window.scrollTo(0,0);break;
+  case 'exam':{const t=document.getElementById('timed');V.timed=!!(t&&t.checked);V.lastK='exam';startQuiz('exam',0,90);render();window.scrollTo(0,0);break}
+  case 'again':if(V.lastK==='exam')startQuiz('exam',0,90);else startQuiz(V.lastK||'quiz',V.lastQ??0,V.lastK==='boss'?10:5);render();window.scrollTo(0,0);break;
   case 'pick':if(Q.timed&&Date.now()>Q.end){finishQuiz();render();break}pick(+d.k);break;
   case 'qnext':if(Q.timed&&Date.now()>Q.end){finishQuiz();render();break}next();break;
   case 'qprev':Q.i=Math.max(0,Q.i-1);render();break;
@@ -44,7 +46,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){f
   case 'lab-next':{const i=LABS.findIndex(l=>l.id===V.lab.def.id);const n=LABS.slice(i+1).find(l=>!(P.labs[l.id]&&P.labs[l.id].done))||LABS[i+1];go('labs',n?n.id:null);break}
   case 'ed-save':edSave();break;
   case 'close-modal':closeModal();if(V.view==='capsules'||V.view==='collection'||V.view==='home')render();{const c=document.getElementById('cmd');c&&c.focus()}break;
-  case 'set':P.set[d.k]=d.v==='true'?true:d.v==='false'?false:(['size','focusMin'].includes(d.k)?+d.v:d.v);save();applySet();render();break;
+  case 'set':P.set[d.k]=d.v==='true'?true:d.v==='false'?false:(['size','focusMin','breakMin'].includes(d.k)?+d.v:d.v);save();applySet();render();break;
   case 'save-name':P.name=document.getElementById('pname').value.trim().slice(0,30);save();toast('Name saved');break;
   case 'backup':{const code=btoa(unescape(encodeURIComponent(JSON.stringify(P))));const box=document.getElementById('bk');
     box.innerHTML=`<textarea class="txt" style="max-width:100%;height:90px;margin-top:10px" readonly aria-label="Backup code">${code}</textarea>`;

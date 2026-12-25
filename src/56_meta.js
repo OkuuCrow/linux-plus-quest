@@ -49,7 +49,7 @@ const RATES={1:.60,2:.28,3:.10,4:.02};
 function rollRarity(){const P_=P.pity;if(P_.l>=59)return 4;if(P_.e>=9)return Math.random()<.17?4:3;const x=Math.random();return x<RATES[4]?4:x<RATES[4]+RATES[3]?3:x<RATES[4]+RATES[3]+RATES[2]?2:1}
 const SHARD={1:5,2:15,3:50,4:150},PRICE={1:30,2:90,3:240,4:600};
 function pullOne(){const r=rollRarity();P.pity.e=r>=3?0:P.pity.e+1;P.pity.l=r===4?0:P.pity.l+1;P.pulls++;
-  const pool=ITEMS.filter(i=>i.r===r),fresh=pool.filter(i=>!P.own[i.id]);const src=fresh.length&&Math.random()<.7?fresh:pool;const it=src[Math.floor(Math.random()*src.length)];
+  const pool=ITEMS.filter(i=>i.r===r&&!i.ev),fresh=pool.filter(i=>!P.own[i.id]);const src=fresh.length&&Math.random()<.7?fresh:pool;const it=src[Math.floor(Math.random()*src.length)];
   const isNew=!P.own[it.id];P.own[it.id]=(P.own[it.id]||0)+1;let sh=0;if(!isNew){sh=SHARD[r];P.shards+=sh}return {it,isNew,sh}}
 function canPull(n){return P.tix>=n||P.bits>=(n===10?900:100)}
 function pay(n){if(P.tix>=n){P.tix-=n;return 'tickets'}const cost=n===10?900:100;if(P.bits>=cost){P.bits-=cost;return 'bits'}return null}

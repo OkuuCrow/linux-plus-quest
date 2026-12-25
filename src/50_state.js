@@ -1,7 +1,8 @@
 /* ---- Saved progress (this browser / this app only) ---- */
 const KEY='linuxplus-quest-v2';
 const DEF={v:2,name:'',xp:0,lessons:{},labs:{},q:{},cards:{},badges:{},boss:{},exams:[],stats:{cmds:0,hints:0,cards:0,focus:0,best:0},
-  set:{size:1,font:'atk',theme:'auto',fx:'full',sound:false,focusMin:25,nudge:false}};
+  sr:{},pbq:{},rush:{best:0,clears:0},rt:{day:'',done:{},cards:0},story:{},ev:{},runes:{},
+  set:{size:1,font:'atk',theme:'auto',fx:'full',sound:false,focusMin:25,breakMin:5,quiet:false,routine:false,nudge:false}};
 let P=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r){const x=JSON.parse(r);P=Object.assign(P,x);P.set=Object.assign({},DEF.set,x.set);P.stats=Object.assign({},DEF.stats,x.stats)}
   else{const o=localStorage.getItem('linuxplus-calm-v1');if(o){const x=JSON.parse(o);P.lessons=x.lessons||{};for(const k in x.labs||{})P.labs[k]={done:1};P.q=x.q||{};
@@ -15,7 +16,7 @@ const need=n=>50*n*(n+1); // XP needed to reach level n+1 from 0
 function lvl(xp){let n=0;while(xp>=need(n+1))n++;return {n:n+1,rank:RANKS[Math.min(n,RANKS.length-1)],from:need(n),to:need(n+1)}}
 /* ---- Badges ---- */
 const BADGES=[
-['first-lesson','First page','Finish your first lesson','1'],['scholar','Scholar','Finish every lesson','33'],
+['first-lesson','First page','Finish your first lesson','1'],['pbq-all','Hands on','Clear every hands-on task','PBQ'],['rush','Unbroken','Clear the boss rush','7'],['runes','Rune reader','Find all five runestones on the realm server','R'],['stories','Storyteller','Read 10 story chapters','10'],['scholar','Scholar','Finish every lesson','33'],
 ['first-cmd','Hello, shell','Type your first command in a lab','>_'],['cmd-100','Busy fingers','Type 100 lab commands','100'],['cmd-500','Terminal native','Type 500 lab commands','500'],
 ['lab-1','First mission','Finish a lab','L1'],['lab-5','Field agent','Finish 5 labs','L5'],['lab-all','Every mission','Finish every lab','ALL'],
 ['solo','Solo run','Finish a lab without opening a hint','S'],['hints','Uses the map','Open 10 hints. Hints are tools, and using them is smart','?'],
@@ -33,10 +34,10 @@ function checkBadges(){const nl=Object.keys(P.lessons).length,nb=LABS.filter(l=>
   if(nb>=1)badge('lab-1');if(nb>=5)badge('lab-5');if(nb>=LABS.length)badge('lab-all');if(P.stats.hints>=10)badge('hints');if(P.stats.cards>=50)badge('cards-50');
   const bw=Object.values(P.boss).filter(x=>x>=70).length;if(bw>=1)badge('boss-1');if(bw>=5)badge('boss-5');if(P.labs.boss&&P.labs.boss.done)badge('shop')}
 /* ---- Sound (off unless chosen) ---- */
-let AC=null;function beep(f,d){if(!P.set.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
+let AC=null;function beep(f,d){if(!P.set.sound||P.set.quiet)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;
   g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 /* ---- Confetti (only when celebrations are "full" and motion is allowed) ---- */
-function confetti(){if(P.set.fx!=='full'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';document.body.append(c);
+function confetti(){if(P.set.fx!=='full'||P.set.quiet||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.id='fx';document.body.append(c);
   let x=null;try{x=c.getContext("2d")}catch(e){}if(!x){c.remove();return}c.width=innerWidth;c.height=innerHeight;const cs=['#0d7a84','#3460c9','#c2404f','#7552c2','#e3a31c'];
   const ps=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-11-2,s:4+Math.random()*5,c:cs[Math.floor(Math.random()*5)],r:Math.random()*6}));
   let t=0;(function f(){x.clearRect(0,0,c.width,c.height);for(const p of ps){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()}

@@ -55,5 +55,7 @@ const ITEMS=[];const add=(type,id,r,name,x)=>ITEMS.push({type,id,r,name,x});
 ['c-unixphil',4,'The Unix philosophy','Doug McIlroy summed it up: write programs that do one thing well, that work together, and that handle text streams.'],
 ['c-penguin',4,'Why a penguin?','Linus joked that he got "penguinitis" after a small penguin nipped him at a zoo in Australia.']
 ].forEach(([id,r,n,x])=>add('card',id,r,n,x));
+/* 5.7 seasonal hats: never in chests or the shop; each one comes from its event */
+[['frostcrown',3,'Frost crown'],['blossom',3,'Blossom wreath'],['sunhat',3,'Straw sun hat'],['pumpkin',3,'Lantern pumpkin']].forEach(([id,r,n])=>{add('hat',id,r,n,'Seasonal event reward');ITEMS[ITEMS.length-1].ev=1});
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const TERMS={def:{n:'Default'},paper:{bg:'#f7f3ea',fg:'#2b2a33',p:'#1f7a4c'},amber:{bg:'#140c02',fg:'#ffb000',p:'#ffd36b'},green:{bg:'#031407',fg:'#41ff6b',p:'#a8ffb9'},ocean:{bg:'#04182b',fg:'#cde8ff',p:'#4fd6ff'},synth:{bg:'linear-gradient(160deg,#1a0636,#3a0b4f 60%,#5a1050)',fg:'#ffd6f5',p:'#3ff7ff'}};

@@ -1,11 +1,11 @@
 const $app=document.getElementById('app');
 let V={view:'home'};
-const motionOn=()=>P.set.fx!=='simple'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionOn=()=>P.set.fx!=='simple'&&!P.set.quiet&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function applySet(){const r=document.documentElement;r.style.setProperty('--fs',P.set.size);
   if(P.set.fontV!==2){P.set.fontV=2;if(P.set.font==='atk')P.set.font='book'}
   r.style.setProperty('--body',P.set.font==='sys'?'system-ui,-apple-system,"Segoe UI",sans-serif':P.set.font==='atk'?"'Atkinson Hyperlegible',system-ui,sans-serif":"'Alegreya',Georgia,serif");
   r.style.setProperty('--pix',P.set.font==='sys'?'system-ui,-apple-system,"Segoe UI",sans-serif':"'Pixelify Sans','Atkinson Hyperlegible',monospace");
-  r.classList.toggle('calm',P.set.fx==='simple');if(P.set.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',P.set.theme)}
+  r.classList.toggle('calm',P.set.fx==='simple'||!!P.set.quiet);r.classList.toggle('quiet',!!P.set.quiet);if(P.set.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',P.set.theme)}
 let shownXP=null;
 function paintHeader(){const el=document.getElementById('lvl');if(!el)return;const L=lvl(P.xp);
   if(!el.firstChild)el.innerHTML=`<span class="lead">${chr(0,'happy',58,'',true)}</span><span class="nm"></span><span class="lvn"></span><span class="rk"></span><span class="xprow"><span class="lab">EXP</span><span class="xpbar" role="progressbar" aria-label="EXP to next level" aria-valuemin="0" aria-valuemax="100"><i></i></span><span class="xpn"></span></span>`;
@@ -35,7 +35,9 @@ function vHome(){const L=lvl(P.xp),Q=quests(),R=readiness(),nl=Object.keys(P.les
   const hi=P.name?`Welcome back, <b>${esc(P.name)}</b>!`:'Welcome, adventurer!';
   const msg=P.xp===0?`${hi} I am Pip, your guide. Six friends guard the regions of the Linux+ realm. Lessons, battles and dungeons all earn EXP and bits, and bits open treasure chests. You already hold 3 free tickets. Take the first quest from the board below.`
     :`${hi} You are level ${L.n}, ${esc(L.rank)}. ${Q[0].d?CREW[Q[0].d].name+' has pinned a new quest to the board.':'Your next quest is on the board.'}`;
-  return `${say(0,msg,'happy')}
+  if(P.set.routine&&!V.fullcamp)return `${say(0,msg,'happy')}${quickCard()}${rtCard(true)}${eventCard()}<div class="row"><button class="btn alt" data-act="px-fullcamp">Show the whole camp</button></div>`;
+  return `${say(0,msg,'happy')}${P.set.routine?'<div class="row" style="margin:-4px 0 14px"><button class="btn alt small" data-act="px-fullcamp">Back to the simple camp</button></div>':''}
+<div class="plusrow">${quickCard()}${rtCard(false)}</div>${eventCard()}
 <div class="camp-top"><div class="board rise" style="--i:1"><span class="wtitle">Quest board</span><div class="notes">${Q.map((q,i)=>`<button class="note ${i===0?'main':''}" style="--rot:${[-1.2,1.6,-2][i]}deg" data-act="quest" data-i="${i}"><span class="pin"></span>
 <span class="row between" style="flex-wrap:nowrap"><span class="tag" style="color:#6e5c43">${esc(q.kind)}${i===0?' · suggested':''}</span>${q.d?chr(q.d,'idle',i===0?60:46):chr(0,'idle',46)}</span><b>${esc(q.t)}</b><span class="small" style="color:#6e5c43">${esc(q.s)}</span>
 <span class="reward"><span class="xp">+${q.xp} EXP</span><span class="xp">+${q.bits} bits</span></span>${i===0?'<span class="btn">Accept quest</span>':''}</button>`).join('')}</div></div>

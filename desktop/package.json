@@ -1,7 +1,7 @@
 {
   "name": "linux-plus-quest",
   "productName": "Linux+ Quest",
-  "version": "5.3.0",
+  "version": "5.7.0",
   "description": "A calm, game-style study app for the CompTIA Linux+ XK0-006 exam with hands-on terminal labs.",
   "main": "main.js",
   "author": {

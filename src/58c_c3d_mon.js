@@ -79,6 +79,15 @@
   H.dragon=()=>{const g=S.grp(S.sph(.13,M(0xff5a3a,{glow:1}),[0,.66,.78],[1,1.2,.5],null,false),S.tor(.16,.035,0xc9a447,[0,.66,.75],[1,1.2,1]));
     for(const s of[-1,1]){g.add(S.tube([[.42*s,.72,.2],[.72*s,1.08,-.05],[.82*s,1.42,-.45],[.62*s,1.62,-.85]],.2,0x3a2a40,true,.88));g.add(S.sph(.05,M(0xe6c24a,{glow:1}),[.62*s,1.62,-.85],null,null,false));
       for(const [x,y,z,k] of[[.55,.88,.1,.17],[.75,1.2,-.2,.13]])g.add(S.tor(k,.03,0xc9a447,[x*s,y,z],null,[Math.PI/2+.6,0,-.8*s]))}return g};
+  /* 5.7 seasonal hats */
+  H.frostcrown=()=>{const g=S.grp(S.tor(.8,.07,0xbfe6f2,[0,.78,0],null,[Math.PI/2,0,0]));for(let i=0;i<7;i++){const a=i/7*Math.PI*2,h=i%2?.32:.5;g.add(S.cone(.09,h,0x9fe0f0,[Math.sin(a)*.8,.78+h/2,Math.cos(a)*.8]))}
+    g.add(S.sph(.1,M(0xe8fbff,{glow:1}),[0,.86,.84],[1,1,.5],null,false));return g};
+  H.blossom=()=>{const g=S.grp(S.tor(.86,.1,0x5e8a3a,[0,.68,0],null,[Math.PI/2,0,0]));for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2,x=Math.sin(a)*.88,z=Math.cos(a)*.88;
+    for(let k=0;k<5;k++){const b=k/5*Math.PI*2;g.add(S.sph(.07,i%2?0xf4a6c6:0xfbe7f0,[x+Math.cos(b)*.08,.74+Math.sin(b)*.08,z],null,null,false))}g.add(S.sph(.05,0xe8c040,[x,.74,z+.02],null,null,false))}return g};
+  H.sunhat=()=>S.grp(S.cyl(1.55,1.55,.06,0xe6c47a,[0,.8,0]),S.cyl(.72,.8,.5,0xe6c47a,[0,1.06,0]),S.cyl(.81,.81,.12,0xa8323a,[0,.88,0]),S.hemi(.72,0xe6c47a,[0,1.3,0],[1,.25,1]));
+  H.pumpkin=()=>{const g=S.grp(S.sph(.78,0xe07a2a,[0,1.12,0],[1.2,.82,1.2]),S.cyl(.07,.09,.24,0x4e6a2a,[0,1.74,0],null,[0,0,.2]));
+    for(let i=0;i<4;i++)g.add(S.tor(.66,.05,0xc8641e,[0,1.12,0],[1.42,.98,1],[0,i/4*Math.PI,0]));
+    const gl=M(0xffd34d,{glow:1});for(const s of[-1,1])g.add(S.cone(.12,.16,gl,[.28*s,1.24,.9],[1,1,.4],[0,0,0],false));g.add(S.box(.42,.08,.06,gl,[0,.98,.92],null,null,false));return g};
   /* ---- glasses (built around eyes at x = -0.5 and 0.5) ---- */
   FACE3.nerd=()=>S.grp(S.tor(.38,.07,0x24232b,[-.5,0,0]),S.tor(.38,.07,0x24232b,[.5,0,0]),S.box(.28,.06,.06,0x24232b,[0,.05,0]));
   FACE3.shades=()=>S.grp(S.rbox(.75,.48,.1,.12,0x18171d,[-.5,0,0]),S.rbox(.75,.48,.1,.12,0x18171d,[.5,0,0]),S.box(.3,.07,.06,0x18171d,[0,.1,0]));
