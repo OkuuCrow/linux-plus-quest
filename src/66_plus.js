@@ -158,7 +158,10 @@ function focusRun(phase){if(FT)clearInterval(FT.i);const min=phase==='study'?P.s
 toggleFocus=function(){if(FT)focusStop('Focus session stopped');else focusRun('study')};
 
 /* ---------- save files (work across the web app and the desktop app) ---------- */
-function saveFile(){const data=JSON.stringify({app:'linux-plus-quest',saved:new Date().toISOString(),progress:P},null,1);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+async function saveFile(){const data=JSON.stringify({app:'linux-plus-quest',saved:new Date().toISOString(),progress:P},null,1),fn=`linux-plus-quest-save-${dayKey()}.json`;
+  /* inside the claude.ai viewer, files go through its downloads capability */
+  if(window.claude&&typeof window.claude.use==='function'){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data});toast('Save file downloaded');return}}catch(e){toast('The download was cancelled.');return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
   a.download=`linux-plus-quest-save-${dayKey()}.json`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Save file downloaded')}
 function loadFile(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const x=j.progress||j;if(x.v!==2)throw 0;P=Object.assign(JSON.parse(JSON.stringify(DEF)),x);P.set=Object.assign({},DEF.set,x.set);metaInit();
   P.sr=x.sr||{};P.pbq=x.pbq||{};P.rush=x.rush||{best:0,clears:0};P.rt=x.rt||{day:'',done:{},cards:0};P.story=x.story||{};P.ev=x.ev||{};P.runes=x.runes||{};save();applySet();toast('Progress loaded');render()}catch(e){toast('That file is not a Linux+ Quest save.')}};r.readAsText(f)}
