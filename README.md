@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-6.2.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-6.3.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -29,6 +29,23 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Rewards that bring you back.** EXP, levels, daily bounties, streaks with shields, combo fever and treasure chests full of collectibles.
 - **No shame mechanics.** Missed a day? A streak shield covers it. Wrong answer? You get the explanation, not a penalty.
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
+
+---
+
+## New in 6.3: more good-to-know in Tinker's Wilds
+
+Tinker's Wilds, the region for useful skills beyond the exam, gets **20 new lessons**. Each has a full deep dive (how it works, a worked terminal example, a comparison table, warnings, a real-world story and flip-card checks) and three linked questions. **All 166 Wilds questions** now explain every wrong option too.
+
+| Theme | New lessons |
+|---|---|
+| Self-hosting | Podman Quadlet services · restic and Borg backups · your own DNS and DHCP (dnsmasq, Pi-hole, unbound) · Caddy with automatic HTTPS · Prometheus and Grafana · Syncthing · Tailscale and mesh VPNs |
+| Security | Sandboxing services with systemd · hardware security keys for SSH, sudo and disk unlock · firmware updates with fwupd |
+| Desktop and hardware | Laptop battery and power · PipeWire sound · printing with CUPS · UEFI boot entries and dual boot · immutable distros (Silverblue, Aeon) |
+| Developer workflow | Make · Git hooks and pre-commit · eBPF tracing tools · Distrobox and Toolbx · community repos (AUR, COPR, PPA, OBS) |
+
+| | |
+|---|---|
+| ![The Quadlet lesson's worked example: a rootless container as a systemd service](docs/screenshots/42-quadlet-example.png) | ![A Tinker's Wilds battle with "Why not the others?" open](docs/screenshots/44-wilds-why-not.png) |
 
 ---
 
@@ -286,8 +303,8 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 
 | | |
 |---|---|
-| **139 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks; the 87 exam lessons also have a deep dive |
-| **551 battle questions** | Explanations for every answer (and for every wrong option on exam questions), options shuffled each time, and battle skills |
+| **159 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks; 107 of them (all 87 exam lessons and 20 Wilds lessons) also have a deep dive |
+| **611 battle questions** | Explanations for every answer and for every wrong option on exam and Wilds questions, options shuffled each time, and battle skills |
 | **50 dungeon labs** | Hands-on tasks in a simulated terminal, each with a clickable 3D server room |
 | **12 helpdesk tickets** | Real-world requests solved in the terminal, scored with stars |
 | **8 real Linux kits** | Scripts that run labs on your own VM or container |
@@ -312,7 +329,7 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 | 3 | **Fortress Gate**: Security | Bastion, hedgehog gate guard | 18% | 9 | 41 | 4 |
 | 4 | **Automation Works**: Automation, Orchestration, Scripting | Octavia, octopus engineer | 17% | 9 | 43 | 5 |
 | 5 | **Fix-It Canyon**: Troubleshooting | Vesper, fox detective | 22% | 8 | 36 | 6 |
-| 6 | **Tinker's Wilds**: Bonus, good to know | Rook, raccoon tinkerer | bonus | 38 | 106 | 2 |
+| 6 | **Tinker's Wilds**: Bonus, good to know | Rook, raccoon tinkerer | bonus | 58 | 166 | 2 |
 | 7 | **Enterprise Keep**: Rocky Linux and RHEL | Atlas, tortoise sysadmin | bonus | 14 | 50 | 6 |
 
 Pip, the guide robot, travels with you everywhere and leads the party in the status window.
@@ -380,13 +397,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.2.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.2.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.2.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.2.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-6.2.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.2.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.2.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.2.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.2.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-6.2.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-6.2.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.3.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.3.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.3.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.3.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-6.3.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.3.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.3.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.3.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.3.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-6.3.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-6.3.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The repo includes a ready-made signing workflow; see [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -395,7 +412,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-6.2.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-6.3.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -482,6 +499,8 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   19k_q_obj.js       the 122 questions added in 6.1; each has an objective (ob) and per-option notes (w)
   19l_more_*.js      the 20 lessons (with deep dives) added in 6.2
   19m_q_more.js      their 60 linked questions
+  19n_wilds_*.js     the 20 Tinker's Wilds lessons (with deep dives) added in 6.3
+  19o_q_wilds.js     "why not the others" notes for the Wilds questions, plus 60 new Wilds questions
   1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time;
                      an l field links a question to a lesson's Quick Check
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)

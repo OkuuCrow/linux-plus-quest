@@ -1,5 +1,22 @@
 # Changelog
 
+## 6.3.0 — 2026-12-26
+
+More good-to-know content in Tinker's Wilds.
+
+### New lessons (20, all with deep dives)
+- **Self-hosting:** Podman Quadlet, restic and Borg, dnsmasq/Pi-hole/unbound, Caddy, Prometheus and Grafana, Syncthing, Tailscale and mesh VPNs
+- **Security:** systemd service sandboxing, FIDO2 security keys, firmware updates with fwupd
+- **Desktop and hardware:** laptop power, PipeWire, CUPS printing, UEFI boot entries and dual boot, immutable distros
+- **Developer workflow:** Make, Git hooks and pre-commit, eBPF tools, Distrobox and Toolbx, community repositories (AUR, COPR, PPA, OBS)
+
+### Questions
+- 60 new Wilds questions, three linked to each new lesson's Quick Check.
+- "Why not the others?" notes for all 106 existing Wilds questions, so every one of the 166 Wilds questions explains its wrong options.
+
+### Totals
+- 159 lessons (107 with deep dives) and 611 questions. Tinker's Wilds now has 58 lessons and 166 questions.
+
 ## 6.2.0 — 2026-12-26
 
 20 more lessons, built the same way as 6.1: each has an XK0-006 objective, a full deep dive and three linked questions with every wrong option explained.
