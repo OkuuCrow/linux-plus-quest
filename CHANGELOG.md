@@ -1,5 +1,30 @@
 # Changelog
 
+## 6.1.0 — 2026-12-26
+
+Deep Study: much more detailed study content, organised by the official XK0-006 objectives.
+
+### Lessons
+- **Deep dive in all 67 exam lessons**, below the key facts. Each one has:
+  - How it works: two or three plain-language paragraphs
+  - a worked terminal example (command, output, and what it means)
+  - a comparison table
+  - three to five extra exam traps
+  - a real-world scenario
+  - flip-card self-checks
+  Sections stay open or closed as you left them, and the deep dive can be read aloud.
+- **14 new lessons** for objectives that had no lesson or a thin one: network tools, backup strategy, redirection, the account lifecycle, job control, container images and networks, firewall concepts, account hardening, compliance and secure disposal, Python, responsible AI use, security troubleshooting, monitoring, and performance tuning (119 lessons in total).
+- Every exam lesson shows its objective number and has a **Practice objective** button.
+
+### Questions
+- **122 new exam questions** (491 in total), aimed at the thinnest objectives. Every objective now has at least 7.
+- **"Why not the others?"** for all 335 exam questions: every wrong option has its own short explanation. It appears after each battle answer (open by default when you miss), in Quick Checks, and in the mock exam review.
+
+### Study by objective
+- New **Exam objectives** screen in the Library: all 29 objectives with their lessons, question counts, recent accuracy, and Study and Practice buttons.
+- New objective practice battles (10 questions, missed and unseen ones first).
+- Lessons and new questions carry their objective explicitly. The readiness estimate, the mock exam breakdown and the CertForge export now use the real exam domains rather than the game regions.
+
 ## 6.0.0 — 2026-12-25
 
 The biggest update so far: every lab is now 3D and interactive, there are 14 new labs, and two new menus (Jobs and Library).

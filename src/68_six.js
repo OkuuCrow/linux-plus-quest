@@ -9,10 +9,10 @@ ensureSix();const S6=()=>P.six&&P.six.log&&P.six.pet?P.six:ensureSix();
 /* ---------- objectives ---------- */
 const OBJC=new Map();
 function objOf(text,d){const k=d+'|'+text;if(OBJC.has(k))return OBJC.get(k);let best=null,bs=0;
-  for(const [id,,re] of OBJ){if(d>=1&&d<=5&&id[0]!==String(d))continue;const m=text.match(new RegExp(re.source,'gi'));const sc=m?m.length:0;if(sc>bs){bs=sc;best=id}}
+  for(const [id,,re] of OBJ){const m=text.match(new RegExp(re.source,'gi'));let sc=m?m.length:0;if(d>=1&&d<=5){if(id[0]===String(d))sc+=sc?1:0;else if(sc<2)sc=0}if(sc>bs){bs=sc;best=id}}
   if(!best&&d>=1&&d<=5)best=OBJ.find(o=>o[0][0]===String(d))[0];if(d>5&&bs<1)best=null;OBJC.set(k,best);return best}
-const qObj=q=>objOf(q.q+' '+q.o[q.a]+' '+(q.e||''),q.d);
-const lObj=l=>objOf(l.t+' '+l.what+' '+(l.pts||[]).join(' ')+' '+(l.cmds||[]).map(c=>c.join(' ')).join(' '),l.d);
+const qObj=q=>q.ob||objOf(q.q+' '+q.o[q.a]+' '+(q.e||''),q.d);
+const lObj=l=>l.o||(typeof DEEP!=='undefined'&&DEEP[l.id]&&DEEP[l.id].o)||objOf(l.t+' '+l.what+' '+(l.pts||[]).join(' ')+' '+(l.cmds||[]).map(c=>c.join(' ')).join(' '),l.d);
 
 /* ---------- every answer: daily log, objective stats, domain accuracy ---------- */
 function dayLog(){const k=dayKey(),L=S6().log;return L[k]=L[k]||{q:0,ok:0,les:0,lab:0,tk:0,pbq:0}}
@@ -21,19 +21,19 @@ const _sr6=srUpdate;srUpdate=function(q,ok){_sr6(q,ok);if(q.pack)return;const g=
     const a=S6().dacc[q.d]=S6().dacc[q.d]||[];a.push(ok?1:0);if(a.length>20)a.shift()}
   const p=S6().pet;if(p.lastDay!==dayKey()){p.lastDay=dayKey();p.credit=(p.credit||0)+1}};
 const _emit6=emit;emit=function(ev,a={}){_emit6(ev,a);const g=dayLog();if(ev==='lesson'){g.les++;for(const id of Object.keys(P.lessons))if(!(id in S6().ldate))S6().ldate[id]=dayKey()}if(ev==='labdone')g.lab++;save()};
-const _fq6=finishQuiz;finishQuiz=function(){const Q=V.quiz;_fq6();if(Q&&Q.kind==='exam'&&!Q.rec){Q.rec=1;const by={};for(const it of Q.list){const d=it.q.d;if(d<1||d>5)continue;by[d]=by[d]||[0,0];by[d][1]++;if(it.pick===it.q.a)by[d][0]++}
+const _fq6=finishQuiz;finishQuiz=function(){const Q=V.quiz;_fq6();if(Q&&Q.kind==='exam'&&!Q.rec){Q.rec=1;const by={};for(const it of Q.list){if(it.q.d<1||it.q.d>5)continue;const d=+String(qObj(it.q)||it.q.d)[0];by[d]=by[d]||[0,0];by[d][1]++;if(it.pick===it.q.a)by[d][0]++}
   S6().exams.push({at:dayKey(),total:Q.list.length,correct:Q.ok,scaled:Q.score,byDomain:by,seconds:Math.round((Date.now()-(Q.t0||Date.now()))/1000)});save()}};
 
 /* ---------- adaptive difficulty ---------- */
 function qDiff(q){const r=P.q[q.q];let s=1;if(r&&r.m>1)s+=1;if(q.q.length>120)s+=.5;if(/-\w|\/\w|\d{2,}/.test(q.o.join(' ')))s+=.5;const L=q.o.map(o=>o.length),mx=Math.max(...L),mn=Math.min(...L);if(mx-mn<8)s+=.5;return Math.min(3,s)}
-const _sq6=startQuiz;startQuiz=function(kind,d,n){if(kind==='pack'||kind==='rhcsa'||kind==='journal')return sixQuiz(kind,d,n);_sq6(kind,d,n);const Q=V.quiz;
+const _sq6=startQuiz;startQuiz=function(kind,d,n){if(kind==='pack'||kind==='rhcsa'||kind==='journal'||kind==='obj')return sixQuiz(kind,d,n);_sq6(kind,d,n);const Q=V.quiz;
   if(kind==='quiz'&&P.set.adaptive!==false&&Q&&Q.list){const a=S6().dacc[d]||[];if(a.length<5)return;const acc=a.reduce((x,y)=>x+y,0)/a.length;const pool=QS.filter(q=>q.d===d);
     const want=acc>.8?3:acc<.5?1:2;const sc=q=>-Math.abs(qDiff(q)-want)+Math.random()*.8;Q.list=pool.sort((x,y)=>sc(y)-sc(x)).slice(0,Q.list.length).map(q=>({q,ord:shuf([0,1,2,3]),pick:null}));
     Q.adapt=want===3?'harder':want===1?'gentler':'mixed';if(want!==2)toast(want===3?`You are on a roll in ${REGION_NAME[d]}: here come tougher questions.`:`Let's rebuild confidence in ${REGION_NAME[d]} with gentler questions.`)}};
 function sixQuiz(kind,d,n){let pool=[];if(kind==='pack'){const pk=S6().packs.find(p=>p.id===d);pool=shuf(pk.qs.map(q=>({...q,a:0,d:6,pack:pk.id})))}
-  else if(kind==='rhcsa')pool=shuf(RH_QS.concat(QS.filter(q=>q.d===7))).slice(0,n||10);else if(kind==='journal'){const seen=new Set();pool=S6().journal.slice().reverse().map(j=>QS.find(q=>q.q===j.q)).filter(q=>q&&!seen.has(q.q)&&seen.add(q.q)).slice(0,10)}
+  else if(kind==='rhcsa')pool=shuf(RH_QS.concat(QS.filter(q=>q.d===7))).slice(0,n||10);else if(kind==='obj'){const all=QS.filter(q=>q.d>=1&&q.d<=5&&qObj(q)===d);const rank=q=>isMissed(q)?0:!P.q[q.q]?1:2;pool=shuf(all).sort((x,y)=>rank(x)-rank(y)).slice(0,n||10)}else if(kind==='journal'){const seen=new Set();pool=S6().journal.slice().reverse().map(j=>QS.find(q=>q.q===j.q)).filter(q=>q&&!seen.has(q.q)&&seen.add(q.q)).slice(0,10)}
   if(!pool.length){V.quiz={mode:'menu',note:'There is nothing to practice here yet.'};return}
-  V.quiz={mode:'run',kind,d:kind==='rhcsa'?7:0,t0:Date.now(),list:pool.slice(0,n||pool.length).map(q=>({q,ord:shuf([0,1,2,3].slice(0,q.o.length)),pick:null})),i:0,ok:0,combo:0,best:0,gained:0,mp:2,guard:false,timed:false,end:0}}
+  V.quiz={mode:'run',kind,d:kind==='rhcsa'?7:kind==='obj'?+String(d)[0]:0,obj:kind==='obj'?d:undefined,t0:Date.now(),list:pool.slice(0,n||pool.length).map(q=>({q,ord:shuf([0,1,2,3].slice(0,q.o.length)),pick:null})),i:0,ok:0,combo:0,best:0,gained:0,mp:2,guard:false,timed:false,end:0}}
 
 /* ---------- exam readiness ---------- */
 function examReady(){const by={};let wsum=0,acc=0,cov=0;for(const [d,D] of Object.entries(DOMAINS)){if(d>5)continue;const qs=QS.filter(q=>q.d==d),ans=qs.filter(q=>P.q[q.q]);const last=ans.map(q=>P.q[q.q].s>0?1:0);
@@ -273,7 +273,7 @@ function rhRead(id){const l=RH_LESSONS.find(x=>x.id===id);modal(`<span class="ta
 
 /* ---------- library hub ---------- */
 function vLibrary(){const J=S6().journal.length;return `<h1 class="rise">Library</h1>${say(5,'Your study tools live here: a plan to your exam date, the book of every command, your mistake journal, weekly reports, your own question packs, a study buddy, and the hall where your trophies stand.','idle')}
-<div class="libgrid">${[['plan','crown','Study plan','Am I ready? An estimate, weak spots and a day-by-day plan to your exam date.'],['spellbook','book','Spellbook',`Every command in the game, searchable, with examples (${spellIndex().length}).`],['journal','quill','Mistake journal',`Why you missed what you missed, and your patterns (${J}).`],['report','scroll','Weekly report','Your last seven days at a glance. Save it as an image.'],['packs','cards','Question packs','Write your own questions or load a friend\'s pack.'],['buddy','party','Study buddy','Swap codes with friends and take on the weekly challenge.'],['museum','trophy','Hall of achievements','A 3D hall with your badges, trophies, hats and party.']].map(([g,ic,n,t],i)=>`<button class="card libcard rise" style="--i:${i}" data-go="${g}">${px(ic,26)}<b class="pix">${n}</b><span class="small">${t}</span></button>`).join('')}</div>`}
+<div class="libgrid">${[['syllabus','scroll','Exam objectives','All 29 XK0-006 objectives with your lessons, question counts and recent accuracy.'],['plan','crown','Study plan','Am I ready? An estimate, weak spots and a day-by-day plan to your exam date.'],['spellbook','book','Spellbook',`Every command in the game, searchable, with examples (${spellIndex().length}).`],['journal','quill','Mistake journal',`Why you missed what you missed, and your patterns (${J}).`],['report','scroll','Weekly report','Your last seven days at a glance. Save it as an image.'],['packs','cards','Question packs','Write your own questions or load a friend\'s pack.'],['buddy','party','Study buddy','Swap codes with friends and take on the weekly challenge.'],['museum','trophy','Hall of achievements','A 3D hall with your badges, trophies, hats and party.']].map(([g,ic,n,t],i)=>`<button class="card libcard rise" style="--i:${i}" data-go="${g}">${px(ic,26)}<b class="pix">${n}</b><span class="small">${t}</span></button>`).join('')}</div>`}
 
 /* ---------- CertForge export ---------- */
 function cfData(){const S=S6(),day=dayKey();const lessons={};for(const l of LESSONS){if(l.d>5||!P.lessons[l.id])continue;const o=lObj(l);if(!o)continue;const dt=S.ldate[l.id]||day;if(!lessons[o]||dt<lessons[o])lessons[o]=dt}

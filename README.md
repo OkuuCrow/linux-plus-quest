@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-6.0.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-6.1.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -29,6 +29,43 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Rewards that bring you back.** EXP, levels, daily bounties, streaks with shields, combo fever and treasure chests full of collectibles.
 - **No shame mechanics.** Missed a day? A streak shield covers it. Wrong answer? You get the explanation, not a penalty.
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
+
+---
+
+## New in 6.1: Deep Study
+
+The study content is much more detailed, and it now follows the official CompTIA XK0-006 objectives one by one.
+
+### A deep dive in every exam lesson
+All 67 exam lessons have a **Deep dive** section under the key facts. Open only the parts you want:
+- **How it works:** two or three plain-language paragraphs on what is really going on.
+- **Worked example:** a step-by-step terminal session showing each command, what the system printed, and what it tells you.
+- **Compare at a glance:** a table, such as subnet sizes, RAID levels, signals, tar compressors or firewall tools.
+- **More exam traps:** three to five extra traps per lesson.
+- **In the real world:** a short scenario showing where the topic comes up at work.
+- **Check yourself:** flip cards to test recall.
+
+| | |
+|---|---|
+| ![The LVM lesson's deep dive: How it works and a worked example of growing /var](docs/screenshots/33-deep-dive.png) | ![The subnetting lesson's comparison table of prefixes, masks and usable hosts](docs/screenshots/34-deep-compare.png) |
+
+### 14 new lessons for objectives that had no lesson
+Network tools (capture, latency, bandwidth), backup strategy and restores, redirection and here-documents, the account lifecycle and login history, job control, container images, volumes and networks, firewall concepts, account hardening and MFA, compliance and secure disposal, **Python for sysadmins**, **using AI tools responsibly**, troubleshooting security problems, monitoring and alerting, and performance tuning.
+
+### 122 new questions and "Why not the others?"
+- 122 new exam questions for the objectives that had few, including Python (4.3), AI (4.5), containers (2.6), account hardening (3.4) and monitoring (5.5). Every exam objective now has at least 7 questions.
+- **Every one of the 335 exam questions now explains every wrong option.** After a battle answer, open "Why not the others?" (it opens by itself when you miss). Quick Checks and the mock exam review show why your pick was wrong too.
+
+| | |
+|---|---|
+| ![A battle after a wrong answer, with "Why not the others?" explaining each wrong option](docs/screenshots/35-why-not.png) | ![The Exam objectives screen: domain 1.0 with each objective's lessons, question count, recent accuracy and Practice button](docs/screenshots/36-syllabus.png) |
+
+### Study by objective
+- **Exam objectives** (Library): all 29 XK0-006 objectives in their 5 domains, with each objective's lessons, question count and your recent accuracy, plus Study and Practice buttons.
+- Each lesson shows its objective number and has a **Practice objective** button.
+- Lessons and new questions carry their objective explicitly, so the readiness estimate, the mock exam breakdown and the CertForge export now use the real exam domains.
+
+![The new "Using AI tools responsibly" lesson with its deep dive open](docs/screenshots/37-new-lesson-deep.png)
 
 ---
 
@@ -86,7 +123,7 @@ Under **Options → Export for CertForge**, Linux+ Quest can write your progress
 - **Add to an existing save (recommended):** you pick your CertForge file, and you get a new file with all of your existing data unchanged, plus Linux+ Quest as its own device under XK0-006.
 - **Standalone:** a file with only your Linux+ Quest progress.
 
-The export includes the objectives you have lessons for, right and wrong answers per objective (questions are matched to objectives by topic), and mock exams taken in 6.0 or later. Older mock exams are left out because earlier versions did not record the per-region breakdown. Keep a copy of your original file.
+The export includes the objectives you have lessons for, right and wrong answers per objective (new questions carry their objective; older ones are matched by topic), and mock exams taken in 6.0 or later. Older mock exams are left out because earlier versions did not record the per-region breakdown. Keep a copy of your original file.
 
 ## New in 5.7
 
@@ -229,8 +266,8 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 
 | | |
 |---|---|
-| **105 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks |
-| **369 battle questions** | Explanations for every answer, options shuffled each time, and battle skills |
+| **119 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks; the 67 exam lessons also have a deep dive |
+| **491 battle questions** | Explanations for every answer (and for every wrong option on exam questions), options shuffled each time, and battle skills |
 | **50 dungeon labs** | Hands-on tasks in a simulated terminal, each with a clickable 3D server room |
 | **12 helpdesk tickets** | Real-world requests solved in the terminal, scored with stars |
 | **8 real Linux kits** | Scripts that run labs on your own VM or container |
@@ -323,13 +360,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.0.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.0.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-6.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.0.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.0.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-6.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-6.0.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.1.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.1.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.1.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.1.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-6.1.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.1.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.1.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.1.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.1.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-6.1.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-6.1.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The repo includes a ready-made signing workflow; see [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -338,7 +375,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-6.0.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-6.1.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -419,6 +456,10 @@ Building the Arch package on a non-Arch system needs `bsdtar` (Debian/Ubuntu: `l
 src/                 app source, concatenated in a fixed order into one HTML file
   1x_lessons_*.js    lessons (LESSONS) and regions (DOMAINS); 19_lessons_wilds.js is the good-to-know expansion
   19c_plus_data.js   hands-on tasks (PBQS), story chapters, plain-language hooks, seasonal events
+  19d-19h_deep_*.js  deep dives for each exam lesson (DEEP: objective, how, worked example, table, traps, real world, check)
+  19i_obj_lessons.js the 14 lessons added in 6.1 for objectives that had none
+  19j_why.js         "why not the others" notes for the original exam questions
+  19k_q_obj.js       the 122 questions added in 6.1; each has an objective (ob) and per-option notes (w)
   1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time;
                      an l field links a question to a lesson's Quick Check
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)
@@ -445,6 +486,7 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   68a_six_data.js    XK0-006 objectives, flag decoder, command builder, tickets, campaign, RHCSA, kits
   68_six.js          readiness, study plan, journal, spellbook, voice, adaptive battles, report, packs,
                      buddy codes, museum, pet, drills, jobs, CertForge export
+  69_deep.js         6.1 Deep Study: lesson deep dives, "why not the others", objective practice, the Exam objectives screen
   59_icons.js        16x16 pixel icon set
   64_arcade.js       Training Hall drills with their puzzle data, plus the riddle of the day
   66_plus.js         review deck, mock exam extras, hands-on tasks, boss rush, routine, quiet mode,

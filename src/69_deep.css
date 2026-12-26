@@ -1,0 +1,55 @@
+/* ==== 6.1 Deep Study ==== */
+.objtag{margin-left:6px;background:rgba(201,162,39,.16);border-color:var(--gold-lo)}
+.card.deep{color:var(--surf-ink)}
+.card.deep{min-width:0;max-width:100%}
+.dsec{min-width:0;max-width:100%;overflow:hidden;border:1px solid var(--surf-line);border-radius:6px;margin:8px 0;background:rgba(255,250,235,.25)}
+:root[data-theme="dark"] .dsec{background:rgba(0,0,0,.18)}
+.dsec>summary{cursor:pointer;padding:10px 12px;font-family:var(--head);font-weight:700;font-size:1.05em;display:flex;align-items:center;gap:8px;list-style:none}
+.dsec>summary::-webkit-details-marker{display:none}
+.dsec>summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--surf-muted)}
+.dsec[open]>summary::after{content:"−"}
+.dsec>summary:focus-visible{outline:2px solid var(--rc);outline-offset:2px}
+.dsec>:not(summary){margin-left:14px;margin-right:14px}
+.dsec>:last-child{margin-bottom:12px}
+.dsec p{line-height:1.6;max-width:72ch}
+.dterm{display:flex;flex-direction:column;gap:8px}
+.dstep{display:flex;gap:10px;align-items:flex-start}
+.dstep .dn{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 .8em var(--mono);color:#fdf6e3;background:var(--rc,var(--walnut-700));margin-top:6px}
+.dstep .dbody{flex:1;min-width:0}
+pre.ex.dt{margin:0;white-space:pre-wrap;word-break:break-word}
+pre.ex.dt .pr{color:#9ccf8a;user-select:none}
+pre.ex.dt .out{color:#cbbd9f}
+.dmean{margin:4px 0 0;color:var(--surf-ink)}
+.dtwrap{overflow-x:auto;max-width:100%}
+.dtable{border-collapse:collapse;width:100%;font-size:.92em;margin:2px 0}
+.dtable th,.dtable td{border:1px solid var(--surf-line);padding:6px 8px;text-align:left;vertical-align:top}
+.dtable thead th{background:rgba(120,80,40,.14);font-family:var(--head)}
+.dtable tbody th{font-family:var(--mono);font-weight:600;font-size:.95em;white-space:nowrap}
+.dtable tbody tr:nth-child(even){background:rgba(120,80,40,.05)}
+.dtraps li{margin:4px 0;line-height:1.5}
+.dflips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.dflip{all:unset;box-sizing:border-box;cursor:pointer;min-height:84px;padding:10px 12px;border:1px solid var(--bronze);border-radius:6px;background:rgba(255,250,235,.45);color:var(--surf-ink);line-height:1.45;transition:background .2s var(--ease,ease)}
+:root[data-theme="dark"] .dflip{background:rgba(255,255,255,.05)}
+.dflip .fa{display:none}
+.dflip.on{background:rgba(63,107,60,.16);border-color:var(--forest)}
+.dflip.on .fq{display:none}.dflip.on .fa{display:block}
+.dflip:focus-visible{outline:2px solid var(--rc);outline-offset:2px}
+.whynot{margin:8px 0;border:1px dashed var(--surf-line);border-radius:6px;padding:4px 10px;color:var(--surf-ink)}
+.battlewin .whynot{color:#f0e4c8;border-color:rgba(236,209,138,.3);background:rgba(255,255,255,.03)}
+.battlewin .whynot li.picked{color:#f0a598}
+.whynot>summary{cursor:pointer;font-weight:700;padding:4px 0}
+.whynot ul{margin:4px 0 6px;padding-left:1.1em}
+.whynot li{margin:5px 0;line-height:1.45}
+.whynot li.picked{color:var(--bad)}
+.whynot li.picked b{text-decoration:line-through}
+.syl{color:var(--surf-ink)}
+.sylrows{display:flex;flex-direction:column}
+.sylrow{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--surf-line)}
+.sylrow:last-child{border-bottom:0}
+.syid{font:700 1.05em var(--mono);color:var(--rc)}
+.syl-main .lnk{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--surf-line)}
+.syl-main .lnk:hover{color:var(--rc)}.syl-main .lnk.done{color:var(--good)}
+.sybar{height:6px;border-radius:3px;background:rgba(120,80,40,.15);margin-top:6px;overflow:hidden}.sybar i{display:block;height:100%}
+.sy-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+@media (max-width:640px){.dtable{font-size:.84em}.dtable th,.dtable td{padding:5px 6px}.dtable tbody th{white-space:normal}.sylrow{grid-template-columns:44px 1fr}.sy-side{grid-column:1/-1;align-items:flex-start;text-align:left}.dsec>:not(summary){margin-left:8px;margin-right:8px}}
+@media (prefers-reduced-motion:reduce){.dflip{transition:none}}
