@@ -1,5 +1,22 @@
 # Changelog
 
+## 6.2.0 — 2026-12-26
+
+20 more lessons, built the same way as 6.1: each has an XK0-006 objective, a full deep dive and three linked questions with every wrong option explained.
+
+### New lessons
+- **System Management:** GPU drivers (1.2); ext4/XFS/Btrfs/tmpfs tools (1.3); NFS, SMB and autofs (1.3); IPv6 in practice (1.4); VM disks, cloning, snapshots and templates (1.7)
+- **Services and Users:** file operations and file types (2.1); finding and comparing files (2.1); Flatpak, Snap, AppImage and language package managers (2.4); systemd analysis (2.5)
+- **Security:** PAM stacks and control flags (3.1); SSH keys, config, tunnels and SFTP jails (3.3); certificates and PKI (3.5)
+- **Automation and Scripting:** Ansible roles, handlers and vault (4.1); OpenTofu/Terraform (4.1); advanced Bash (4.2); Python admin scripts (4.3); Git for teams (4.4)
+- **Troubleshooting:** failed package installs and updates (5.1); memory, OOM and leaks (5.1); storage latency and I/O (5.4)
+
+### Questions
+- 60 new questions (3 per lesson) that also appear in each lesson's Quick Check, with per-option explanations. 551 questions in total, 395 of them exam questions.
+
+### Totals
+- 139 lessons, 87 exam lessons with a deep dive.
+
 ## 6.1.0 — 2026-12-26
 
 Deep Study: much more detailed study content, organised by the official XK0-006 objectives.

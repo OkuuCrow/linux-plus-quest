@@ -5,7 +5,7 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-6.1.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-6.2.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
 ![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
@@ -29,6 +29,26 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Rewards that bring you back.** EXP, levels, daily bounties, streaks with shields, combo fever and treasure chests full of collectibles.
 - **No shame mechanics.** Missed a day? A streak shield covers it. Wrong answer? You get the explanation, not a penalty.
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
+
+---
+
+## New in 6.2: 20 more lessons
+
+Twenty new lessons, all built like the 6.1 ones: an XK0-006 objective, a full deep dive (how it works, a worked terminal example, a comparison table, extra exam traps, a real-world story and flip-card checks) and three linked Quick Check questions whose wrong options are all explained.
+
+| Domain | New lessons |
+|---|---|
+| 1.0 System Management | GPU drivers · filesystem tools for ext4, XFS, Btrfs and tmpfs · NFS, SMB and autofs mounts · IPv6 in practice · VM disks, cloning, snapshots and templates |
+| 2.0 Services and Users | Everyday file operations and file types · finding and comparing files · Flatpak, Snap, AppImage and language package managers · systemd analysis |
+| 3.0 Security | PAM stacks and control flags · SSH keys, config, tunnels and SFTP jails · certificates and PKI |
+| 4.0 Automation and Scripting | Ansible roles, handlers and vault · OpenTofu/Terraform · advanced Bash · Python admin scripts · Git for teams |
+| 5.0 Troubleshooting | Failed package installs and updates · memory, OOM and leaks · storage latency and I/O |
+
+The worked examples were checked: the Bash backup script and the Python cleanup script run as shown, and they pass shellcheck and flake8.
+
+| | |
+|---|---|
+| ![The SSH lesson's worked example: a bastion, short host names and an SFTP-only group](docs/screenshots/38-sshsec-deep.png) | ![The storage latency lesson's worked example: iostat, iotop, dmesg and smartctl finding a failing disk](docs/screenshots/39-iolatency-example.png) |
 
 ---
 
@@ -266,8 +286,8 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 
 | | |
 |---|---|
-| **119 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks; the 67 exam lessons also have a deep dive |
-| **491 battle questions** | Explanations for every answer (and for every wrong option on exam questions), options shuffled each time, and battle skills |
+| **139 lessons** | Short reads with key facts, "spells to know" (commands) and Quick Checks; the 87 exam lessons also have a deep dive |
+| **551 battle questions** | Explanations for every answer (and for every wrong option on exam questions), options shuffled each time, and battle skills |
 | **50 dungeon labs** | Hands-on tasks in a simulated terminal, each with a clickable 3D server room |
 | **12 helpdesk tickets** | Real-world requests solved in the terminal, scored with stars |
 | **8 real Linux kits** | Scripts that run labs on your own VM or container |
@@ -360,13 +380,13 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.1.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.1.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.1.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.1.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-6.1.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.1.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.1.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.1.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.1.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-6.1.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-6.1.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.2.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.2.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.2.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.2.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-6.2.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.2.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.2.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.2.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.2.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-6.2.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser | `linux-plus-quest-web-6.2.0.html` | Open the file in a browser. |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The repo includes a ready-made signing workflow; see [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -375,7 +395,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-6.1.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-6.2.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -460,6 +480,8 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   19i_obj_lessons.js the 14 lessons added in 6.1 for objectives that had none
   19j_why.js         "why not the others" notes for the original exam questions
   19k_q_obj.js       the 122 questions added in 6.1; each has an objective (ob) and per-option notes (w)
+  19l_more_*.js      the 20 lessons (with deep dives) added in 6.2
+  19m_q_more.js      their 60 linked questions
   1x_q_*.js          battle questions (QS); the correct answer is index 0, shuffled at display time;
                      an l field links a question to a lesson's Quick Check
   2x_engine_*.js     terminal simulator: virtual filesystem, shell parser, commands (C.*)
