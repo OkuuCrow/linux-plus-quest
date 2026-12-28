@@ -58,6 +58,22 @@ setTimeout(() => {
     if (!/<!DOCTYPE html>/.test(w.eval('cheatHTML(2,true)'))) fail('downloadable cheat sheet is not a full page');
     // RHCSA modal shows its deep dive
     w.eval("rhRead('rh-boot')"); if (!$('#modal .deep')) fail('RHCSA lesson modal has no deep dive'); w.eval('closeModal()');
+    // classroom: a teacher code, a student joins, the progress file round-trips, CSV export
+    w.eval("V.clsTab='teacher';go('classroom')"); w.document.getElementById('clsname').value = 'Period 3'; click('[data-act=px-clsnew]');
+    const code = w.eval('V.clsSel');
+    if (!w.eval(`clsValid(${JSON.stringify(code)})`)) fail('a new class code does not validate');
+    const broken = code.slice(0, -1) + (code.slice(-1) === 'A' ? 'B' : 'A'); if (w.eval(`clsValid(${JSON.stringify(broken)})`)) fail('a mistyped class code was accepted');
+    w.eval("V.clsTab='student';go('classroom')"); w.document.getElementById('clscode').value = code.toLowerCase(); click('[data-act=px-clsjoin]');
+    if (w.eval('clsS().join') !== code) fail('student could not join with a lower-case code');
+    const file = w.eval("P.name='Robin';JSON.stringify(clsProgress())");
+    w.eval(`(()=>{const j=clsReadFile(${JSON.stringify(file)});clsS().teach[${JSON.stringify(code)}].students[j.student]=j})()`);
+    const edited = w.eval(`clsReadFile(${JSON.stringify(file.replace('"xp":', '"xp":1'))}).edited`); if (!edited) fail('an edited progress file was not flagged');
+    const csv = w.eval(`clsCSV(${JSON.stringify(code)})`); if (!/^"Student"/.test(csv) || !/"Robin"/.test(csv)) fail('CSV export is missing the student');
+    w.eval("V.clsTab='teacher';go('classroom')"); if (!/Robin/.test(w.document.querySelector('.clstable').textContent)) fail('dashboard does not show the student');
+    for (const v of ['install', 'library']) { w.eval(`go('${v}')`); }
+    if (!$('[data-go=classroom]') || !$('[data-go=install]') || !$('[data-go=cheat]')) fail('Library is missing the new cards');
+    // back-button logic
+    w.eval("NAVSTACK.length=0;go('home');go('library');go('cheat')"); w.eval('lpqBack()'); if (w.eval('V.view') !== 'library') fail('back did not return to the previous screen');
     console.log(`  drills, evidence, Just one card, confidence and ${keys.length} option buttons checked`);
   } catch (e) { fail(e.message); }
   errs.forEach(e => fail(e)); w.close(); done('features');

@@ -63,3 +63,22 @@ html.onething .dlg{padding-left:14px}
 .rvmcmd:hover,.rvmcmd:focus-visible{border-color:#6fa8dc}.rvmcmd code{background:none;white-space:pre-wrap;word-break:break-all}
 .rvmad{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .rvmhost,.rvmhost *{letter-spacing:0!important;line-height:normal;word-spacing:0!important}
+/* classroom and install */
+.clscode{font-size:1.2em;letter-spacing:.06em}.clstable td.good{color:var(--good)}.clstable td.bad{color:var(--bad)}.clstable td,.clstable th{white-space:nowrap}
+.card.hl{box-shadow:0 0 0 3px var(--gold,#c9a44c) inset}
+/* phones */
+@media (max-width:960px){.cmd{padding-bottom:env(safe-area-inset-bottom)}#app{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media (max-width:600px){
+  .ex7top{padding:6px 8px;font-size:.92em}.ex7top .row{width:100%;justify-content:flex-end}
+  .ex7grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr))}.ex7grid button{min-height:34px}
+  .ex7opt .opt{min-height:48px}.ex7x{width:40px}
+  .ex7bar{grid-template-columns:1fr 3em}.ex7bar .bar{grid-column:1/-1;order:3}
+  .odterm{font-size:.78em}.odl{padding:1px 6px}
+  .p7line{font-size:.92em;padding:6px}.p7line .p7btns{flex-direction:column}
+  .p7build{grid-template-columns:1fr}
+  .cheatsheet .cols{columns:1}
+  .rvmcmds{flex-direction:column}.rvmcmd{width:100%}
+  .ex7forms{grid-template-columns:1fr 1fr}
+  .dtwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+html.native .sidebar .focus{display:none}
