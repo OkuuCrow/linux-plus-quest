@@ -131,7 +131,7 @@ let DRG=null;
 document.addEventListener('dragstart',e=>{const li=e.target.closest&&e.target.closest('.pbqorder li[draggable=true]'),ch=e.target.closest&&e.target.closest('.chip');if(li)DRG={k:'o',i:+li.dataset.i};else if(ch)DRG={k:'c',i:+ch.dataset.i};else return;try{e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move'}catch(err){}});
 document.addEventListener('dragover',e=>{if(!DRG)return;const t=e.target.closest&&(e.target.closest('.pbqorder li')||e.target.closest('.mslot'));if(t){e.preventDefault();document.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'));t.classList.add('dragover')}});
 document.addEventListener('drop',e=>{if(!DRG||!V.pbq)return;e.preventDefault();const s=V.pbq.st[V.pbq.pi];const li=e.target.closest('.pbqorder li'),sl=e.target.closest('.mslot');
-  if(DRG.k==='o'&&li){const to=+li.dataset.i,[x]=s.ord.splice(DRG.i,1);s.ord.splice(to,0,x)}else if(DRG.k==='c'&&sl){const i=+sl.dataset.i;s.slot=s.slot.map(v=>v===DRG.i?null:v);s.slot[i]=DRG.i;s.sel=null}DRG=null;render()});
+  if(DRG.k==='o'&&li){const to=+li.dataset.i,[x]=s.ord.splice(DRG.i,1);s.ord.splice(to,0,x);s.moved=1}else if(DRG.k==='c'&&sl){const i=+sl.dataset.i;s.slot=s.slot.map(v=>v===DRG.i?null:v);s.slot[i]=DRG.i;s.sel=null}DRG=null;render()});
 document.addEventListener('dragend',()=>{DRG=null;document.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'))});
 
 /* ---------- sandbox server ---------- */
@@ -202,7 +202,7 @@ function plusAct(a,d,b){const W=V.pbq;
   case 'px-pbq-check':pbqCheck();break;
   case 'px-pbq-next':W.pi++;render();window.scrollTo(0,0);break;
   case 'px-pbq-end':pbqFinish();window.scrollTo(0,0);break;
-  case 'px-mv':{const s=W.st[W.pi],i=+d.i,j=i+ +d.dir;[s.ord[i],s.ord[j]]=[s.ord[j],s.ord[i]];render();setTimeout(()=>{const x=document.querySelector(`[data-act=px-mv][data-i="${j}"][data-dir="${d.dir}"]`)||document.querySelector(`[data-act=px-mv][data-i="${j}"]`);x&&x.focus()},0);break}
+  case 'px-mv':{const s=W.st[W.pi],i=+d.i,j=i+ +d.dir;s.moved=1;[s.ord[i],s.ord[j]]=[s.ord[j],s.ord[i]];render();setTimeout(()=>{const x=document.querySelector(`[data-act=px-mv][data-i="${j}"][data-dir="${d.dir}"]`)||document.querySelector(`[data-act=px-mv][data-i="${j}"]`);x&&x.focus()},0);break}
   case 'px-chip':{const s=W.st[W.pi];s.sel=s.sel===+d.i?null:+d.i;render();break}
   case 'px-slot':{const s=W.st[W.pi],i=+d.i;if(s.sel!==null){s.slot=s.slot.map(v=>v===s.sel?null:v);s.slot[i]=s.sel;s.sel=null}else if(s.slot[i]!==null)s.slot[i]=null;render();break}
   case 'px-multi':{const s=W.st[W.pi],i=+d.i;s.pick=s.pick.includes(i)?s.pick.filter(x=>x!==i):s.pick.concat(i);render();break}

@@ -108,6 +108,12 @@ if (X.EXAM_FORMS) {
     const items = F.items;
     if (new Set(items).size !== items.length) fail(`form ${name} repeats an item`);
     for (const id of items) { if (all.has(id)) fail(`item ${id} is in forms ${all.get(id)} and ${name}`); all.set(id, name); }
+    const qByText = new Map(QS.map(q => [q.q, q])), per = {};
+    for (const id of items) { const q = qByText.get(id); if (!q) { fail(`form ${name}: item not found: ${id.slice(0, 60)}`); continue; } if (!(q.d >= 1 && q.d <= 5)) fail(`form ${name}: item is not an exam-domain question`); per[q.d] = (per[q.d] || 0) + 1; }
+    if (items.length !== 87) fail(`form ${name} has ${items.length} multiple-choice items, expected 87`);
+    for (const d of [1, 2, 3, 4, 5]) { const want = 87 * X.QS.length && Math.round(87 * ({ 1: 23, 2: 20, 3: 18, 4: 17, 5: 22 })[d] / 100); if (Math.abs((per[d] || 0) - want) > 1) fail(`form ${name}: domain ${d} has ${per[d] || 0} items, expected about ${want}`); }
+    if (!F.pbq || F.pbq.length !== 3) fail(`form ${name} needs 3 hands-on tasks`);
+    for (const id of F.pbq || []) { if (!X.PBQS.find(t => t.id === id)) fail(`form ${name}: unknown hands-on task ${id}`); if (all.has('pbq:' + id)) fail(`hands-on task ${id} is in two forms`); all.set('pbq:' + id, name); }
   }
 }
 console.log(`  ${LESSONS.length} lessons, ${Object.keys(DEEP).length} deep dives, ${QS.length} questions` + (X.OUTDRILLS ? `, ${X.OUTDRILLS.length} drills` : '') + (X.PBQS ? `, ${X.PBQS.length} hands-on tasks` : ''));
