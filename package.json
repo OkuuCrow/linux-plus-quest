@@ -7,9 +7,11 @@
     "test": "node scripts/test/run-all.js",
     "test:fast": "node scripts/test/run-all.js --fast",
     "screens": "node scripts/test/screens.js",
-    "vm": "node scripts/vm/fetch.js"
+    "vm": "node scripts/vm/fetch.js",
+    "pages": "node scripts/build.js && node scripts/build-pages.js"
   },
   "devDependencies": {
-    "jsdom": "^24.1.0"
+    "jsdom": "^24.1.0",
+    "sharp": "^0.33.5"
   }
 }

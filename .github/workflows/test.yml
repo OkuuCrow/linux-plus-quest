@@ -1,6 +1,7 @@
 # Runs the full test suite on every push and pull request:
 # syntax and duplicate-name checks, content validation, every lab and ticket,
-# a jsdom smoke test with an old save file, and the Electron crawler that clicks every button.
+# a jsdom smoke test with an old save file, the Exam day and feature tests, the Electron crawler that
+# clicks every button, and a boot of the Real Linux VM inside the desktop app.
 name: Tests
 
 on:
@@ -15,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install test dependencies
         run: npm ci
@@ -26,6 +27,9 @@ jobs:
 
       - name: Install a virtual display
         run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - name: Fetch and build the Real Linux VM files
+        run: npm run vm
 
       - name: Build
         run: node scripts/build.js
