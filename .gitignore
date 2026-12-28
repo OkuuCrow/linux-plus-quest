@@ -16,3 +16,4 @@ Thumbs.db
 desktop/node_modules
 dist/web/vm/
 desktop/app/vm/
+__pycache__/
