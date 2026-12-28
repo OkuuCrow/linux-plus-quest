@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: android-actions/setup-android@v3
+        with:
+          # the old 'tools' package (the action's default) no longer exists in the SDK repository
+          packages: platform-tools platforms;android-35 build-tools;35.0.0
       - run: npm ci
       - run: npm run vm
       - run: node scripts/build.js
