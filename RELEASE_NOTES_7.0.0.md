@@ -49,7 +49,7 @@ A teacher makes a class code. Students join it and send a small progress file. T
 | Windows installer | `Linux-Plus-Quest-Setup-7.0.0.exe` |
 | Windows portable | `Linux-Plus-Quest-7.0.0-Windows-portable.zip` |
 | Any browser (single file) | `linux-plus-quest-web-7.0.0.html` |
-| Any Linux (AppImage) | see "What was built where" below |
+| Any Linux (AppImage) | `Linux-Plus-Quest-7.0.0-x86_64.AppImage` |
 | Android | from the Android workflow (see below) |
 | Flatpak | from the Flatpak workflow (see below) |
 
@@ -66,7 +66,7 @@ Built and tested in the build environment:
 - The Electron crawler clicking every button on the main screens, at desktop size and at phone size.
 - Real Linux booting inside the desktop app and running commands.
 - The GitHub Pages build: service worker registered and the app shell cached for offline use (on localhost).
-- The .deb, .rpm, Arch, Windows (installer and portable) and web builds.
+- The .deb, .rpm, Arch, AppImage, Windows (installer and portable) and web builds. Real Linux was also booted from the packaged app (inside app.asar), not just from the source folder.
 
 Set up but only built by GitHub Actions (the build environment cannot download the Android SDK, Gradle or Flatpak runtimes):
 - **Android APK and AAB**: `.github/workflows/android.yml`. Debug APK on every push to main; a signed release on `v*` tags once you add the signing secrets (docs/MOBILE.md).

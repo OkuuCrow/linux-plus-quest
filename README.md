@@ -486,7 +486,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 | Arch, EndeavourOS, Manjaro | `linux-plus-quest-7.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-7.0.0-x86_64.pkg.tar.xz` |
 | Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-7.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
 | Windows (portable) | `Linux-Plus-Quest-7.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any Linux (AppImage) | `Linux-Plus-Quest-7.0.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-7.0.0-x86_64.AppImage && ./Linux-Plus-Quest-7.0.0-x86_64.AppImage` (if it was built for the release; see the release notes) |
+| Any Linux (AppImage) | `Linux-Plus-Quest-7.0.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-7.0.0-x86_64.AppImage && ./Linux-Plus-Quest-7.0.0-x86_64.AppImage` |
 | Android | `linux-plus-quest-7.0.0.apk` | Built by the Android workflow. Open the file and allow your browser to install apps. |
 | iPhone, iPad | (website) | Open the GitHub Pages site in Safari, tap Share, then Add to Home Screen. See [docs/MOBILE.md](docs/MOBILE.md). |
 | Any browser | `linux-plus-quest-web-7.0.0.html` | Open the file in a browser. Real Linux needs the `vm/` folder next to it, so it is not available in this single file. |
