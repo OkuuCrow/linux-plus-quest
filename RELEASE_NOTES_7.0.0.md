@@ -1,6 +1,6 @@
 # Linux+ Quest 7.0.0
 
-The roadmap release. Linux+ Quest now has a realistic **Exam day simulator**, **output-reading drills**, **40 hands-on tasks** with partial credit, **12 new labs**, a **real Linux VM** inside the app, a **deep dive for every lesson**, new **comfort settings**, a serverless **Classroom** mode, and ways to use it on **phones**.
+The roadmap release. **If you are coming from 6.0, this release also includes everything from 6.1, 6.2 and 6.3** (more detailed study content, 54 new lessons and 242 new questions); those are listed further down. Linux+ Quest now has a realistic **Exam day simulator**, **output-reading drills**, **40 hands-on tasks** with partial credit, **12 new labs**, a **real Linux VM** inside the app, a **deep dive for every lesson**, new **comfort settings**, a serverless **Classroom** mode, and ways to use it on **phones**.
 
 ## Highlights
 
@@ -38,6 +38,99 @@ A teacher makes a class code. Students join it and send a small progress file. T
 ### Phones
 - **iPhone and iPad**: the GitHub Pages version can be added to the Home Screen from Safari and works offline after the first visit.
 - **Android**: an APK, built with Capacitor, with the back button and saving through the Share sheet.
+
+## Also in this release: 6.1, 6.2 and 6.3
+
+6.1 to 6.3 were not released on their own, so their changes ship here too.
+
+### 6.1: Deep Study
+- **A deep dive in every exam lesson.** Each one sits below the key facts and has:
+  - how it works, in plain language
+  - a worked terminal example (the command, its output, and what the output means)
+  - a comparison table
+  - extra exam traps
+  - a real-world scenario
+  - flip-card self-checks
+
+  Sections stay open or closed as you left them, and the deep dive can be read aloud.
+- **14 new lessons** for objectives that had no lesson or only a thin one:
+  - network tools, backup strategy and redirection
+  - the account lifecycle and job control
+  - container images and networks, firewall concepts, account hardening
+  - compliance and secure disposal, Python, and responsible AI use
+  - security troubleshooting, monitoring and performance tuning
+- **122 new exam questions**, aimed at the thinnest objectives. Every objective now has at least 7.
+- **"Why not the others?"** explains every wrong option of every exam question. It appears after each battle answer (open by default when you miss), in Quick Checks, and in the exam review.
+- **Exam objectives screen** (Library): all 29 XK0-006 objectives with their lessons, question counts and recent accuracy, plus Study and Practice buttons. There is also a **Practice objective** button on every exam lesson.
+- The readiness estimate, the mock exam breakdown and the CertForge export now use the real exam domains, not the game regions.
+
+### 6.2: 20 more exam lessons
+Each one has an XK0-006 objective, a full deep dive and three linked questions with every wrong option explained.
+- **System Management:**
+  - GPU drivers
+  - ext4, XFS, Btrfs and tmpfs tools
+  - NFS, SMB and autofs
+  - IPv6 in practice
+  - VM disks, cloning, snapshots and templates
+- **Services and Users:**
+  - file operations and file types
+  - finding and comparing files
+  - Flatpak, Snap, AppImage and language package managers
+  - systemd analysis
+- **Security:**
+  - PAM stacks and control flags
+  - SSH keys, config, tunnels and SFTP jails
+  - certificates and PKI
+- **Automation and Scripting:**
+  - Ansible roles, handlers and vault
+  - OpenTofu and Terraform
+  - advanced Bash
+  - Python admin scripts
+  - Git for teams
+- **Troubleshooting:**
+  - failed package installs and updates
+  - memory, OOM and leaks
+  - storage latency and I/O
+
+### 6.3: more good to know in Tinker's Wilds
+20 new Wilds lessons, each with a deep dive:
+- **Self-hosting:**
+  - Podman Quadlet
+  - restic and Borg
+  - dnsmasq, Pi-hole and unbound
+  - Caddy
+  - Prometheus and Grafana
+  - Syncthing
+  - Tailscale and mesh VPNs
+- **Security:**
+  - systemd service sandboxing
+  - FIDO2 security keys
+  - firmware updates with fwupd
+- **Desktop and hardware:**
+  - laptop power
+  - PipeWire
+  - CUPS printing
+  - UEFI boot entries and dual boot
+  - immutable distros
+- **Developer workflow:**
+  - Make
+  - Git hooks and pre-commit
+  - eBPF tools
+  - Distrobox and Toolbx
+  - community repositories (AUR, COPR, PPA, OBS)
+
+Wilds questions:
+- 60 new questions.
+- "Why not the others?" notes for all 106 older ones.
+
+### Since 6.0, in numbers
+| | 6.0 | 7.0 |
+|---|---|---|
+| Lessons | 105 | 159 (+ 8 RHCSA starters) |
+| Lessons with a deep dive | 0 | all of them |
+| Questions | 369 | 690 |
+| Labs | 50 | 62 |
+| Hands-on tasks | 15 | 40 |
 
 ## Downloads
 
