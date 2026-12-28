@@ -1,0 +1,22 @@
+{
+  "name": "linux-plus-quest-mobile",
+  "version": "7.0.0",
+  "private": true,
+  "description": "Android app for Linux+ Quest, built with Capacitor from the web build.",
+  "scripts": {
+    "copy-web": "node copy-web.js",
+    "sync": "npm run copy-web && npx cap sync android",
+    "build:android": "npm run sync && cd android && ./gradlew assembleDebug",
+    "build:android:release": "npm run sync && cd android && ./gradlew assembleRelease bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.0",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.6.0",
+    "@capacitor/filesystem": "^7.1.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.0"
+  }
+}

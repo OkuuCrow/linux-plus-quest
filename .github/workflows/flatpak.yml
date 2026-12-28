@@ -1,0 +1,25 @@
+# Builds a Flatpak bundle of the desktop app and uploads it as a workflow artifact (tags and manual runs).
+name: Flatpak
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: bilelmoussaoui/flatpak-github-actions:freedesktop-24.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run vm && node scripts/build.js
+      - name: Unpacked Linux build
+        working-directory: desktop
+        run: npm ci && npx electron-builder --linux dir --x64
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: linux-plus-quest.flatpak
+          manifest-path: packaging/flatpak/io.github.okuucrow.LinuxPlusQuest.yml
+          cache-key: flatpak-builder-${{ github.sha }}

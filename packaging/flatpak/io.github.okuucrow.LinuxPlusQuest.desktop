@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Linux+ Quest
+GenericName=Linux+ exam practice
+Comment=Study for CompTIA Linux+ with lessons, battles, labs and an exam simulator
+Exec=linux-plus-quest %U
+Icon=io.github.okuucrow.LinuxPlusQuest
+Terminal=false
+Categories=Education;ComputerScience;
+Keywords=linux;comptia;exam;study;rhcsa;
+StartupWMClass=Linux+ Quest

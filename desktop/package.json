@@ -29,7 +29,9 @@
     "linux": {
       "target": [
         "deb",
-        "rpm"
+        "rpm",
+        "pacman",
+        "AppImage"
       ],
       "category": "Education",
       "icon": "build/icons",
@@ -88,6 +90,9 @@
         "mesa"
       ],
       "artifactName": "${name}-${version}-x86_64.pkg.tar.xz"
+    },
+    "appImage": {
+      "artifactName": "Linux-Plus-Quest-${version}-x86_64.AppImage"
     }
   },
   "devDependencies": {

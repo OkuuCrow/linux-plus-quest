@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.okuucrow.linuxplusquest",
+  "appName": "Linux+ Quest",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#10161d",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.okuucrow.LinuxPlusQuest</id>
+  <name>Linux+ Quest</name>
+  <summary>Study for CompTIA Linux+ as a calm, game-like adventure</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.okuucrow"><name>Jacob Holby</name></developer>
+  <description>
+    <p>Linux+ Quest teaches the CompTIA Linux+ (XK0-006) exam with short lessons and deep dives, quiz battles,
+    hands-on labs in a simulated terminal, a real Linux VM, performance-based tasks and a full exam-day simulator.
+    It is designed to be calm and predictable for people with ADHD and autism.</p>
+  </description>
+  <launchable type="desktop-id">io.github.okuucrow.LinuxPlusQuest.desktop</launchable>
+  <url type="homepage">https://github.com/OkuuCrow/linux-plus-quest</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="7.0.0" date="2026-12-28"><description><p>Exam day simulator, output drills, 40 hands-on tasks, 12 new labs, Real Linux mode, deep dives for every lesson, comfort settings, classroom mode, phone support.</p></description></release>
+  </releases>
+</component>

@@ -1,0 +1,45 @@
+# Flatpak manifest for Linux+ Quest (Electron).
+# Build after electron-builder has made the unpacked Linux app (desktop/dist/linux-unpacked):
+#   flatpak-builder --user --install --force-clean build-dir packaging/flatpak/io.github.okuucrow.LinuxPlusQuest.yml
+# CI does this in .github/workflows/flatpak.yml and uploads the .flatpak bundle as an artifact.
+app-id: io.github.okuucrow.LinuxPlusQuest
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: linux-plus-quest
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  # no network, no home folder: the app works fully offline and saves through the file chooser portal
+modules:
+  - name: linux-plus-quest
+    buildsystem: simple
+    build-commands:
+      - cp -a linux-unpacked /app/main
+      - install -Dm755 linux-plus-quest.sh /app/bin/linux-plus-quest
+      - install -Dm644 io.github.okuucrow.LinuxPlusQuest.desktop -t /app/share/applications
+      - install -Dm644 io.github.okuucrow.LinuxPlusQuest.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 icon-512.png /app/share/icons/hicolor/512x512/apps/io.github.okuucrow.LinuxPlusQuest.png
+      - install -Dm644 icon-256.png /app/share/icons/hicolor/256x256/apps/io.github.okuucrow.LinuxPlusQuest.png
+    sources:
+      - type: dir
+        path: ../../desktop/dist/linux-unpacked
+        dest: linux-unpacked
+      - type: file
+        path: linux-plus-quest.sh
+      - type: file
+        path: io.github.okuucrow.LinuxPlusQuest.desktop
+      - type: file
+        path: io.github.okuucrow.LinuxPlusQuest.metainfo.xml
+      - type: file
+        path: ../../desktop/build/icons/512x512.png
+        dest-filename: icon-512.png
+      - type: file
+        path: ../../desktop/build/icons/256x256.png
+        dest-filename: icon-256.png

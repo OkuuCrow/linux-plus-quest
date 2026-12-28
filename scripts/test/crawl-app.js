@@ -1,7 +1,7 @@
 // Electron main script: clicks every button on a list of start states. Run it through crawl.js.
 const {app,BrowserWindow}=require('electron');const EXTRA=(process.env.CRAWL_EXTRA||'').split('|||').filter(Boolean);app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 process.on('unhandledRejection',e=>console.log('ERR',e));
-app.whenReady().then(async()=>{const w=new BrowserWindow({width:1280,height:860,show:true});
+app.whenReady().then(async()=>{const w=new BrowserWindow({width:+process.env.W||1280,height:+process.env.H||860,show:true});
 w.webContents.on('console-message',(e,l,m)=>{if(l>=2&&!/GPU stall|Driver|WebGL/.test(m))console.log('CONSOLE',m.slice(0,400))});
 await w.loadFile(require('path').join(__dirname,'..','..','desktop','app','index.html'));const sl=ms=>new Promise(r=>setTimeout(r,ms));await sl(500);
 const js=c=>w.webContents.executeJavaScript(c).catch(e=>console.log('ERR',String(e).slice(0,300)));await js('localStorage.clear()');await w.reload();await sl(1000);

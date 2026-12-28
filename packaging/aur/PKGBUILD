@@ -1,0 +1,21 @@
+# Maintainer: Jacob Holby
+# AUR "-bin" package: repackages the prebuilt release .pacman file from GitHub Releases.
+# Needs the release assets to be publicly downloadable (a public repository, or releases published elsewhere).
+pkgname=linux-plus-quest-bin
+_pkgname=linux-plus-quest
+pkgver=7.0.0
+pkgrel=1
+pkgdesc="Study for CompTIA Linux+ with lessons, battles, labs and an exam simulator"
+arch=('x86_64')
+url="https://github.com/OkuuCrow/linux-plus-quest"
+license=('MIT')
+depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'libnotify' 'xdg-utils' 'at-spi2-core' 'mesa')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=('!strip' '!debug')
+source=("$_pkgname-$pkgver-x86_64.pkg.tar.xz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.pkg.tar.xz")
+noextract=("$_pkgname-$pkgver-x86_64.pkg.tar.xz")
+sha256sums=('SKIP') # replace with the real checksum when publishing: updpkgsums
+package() {
+  bsdtar -xf "$srcdir/$_pkgname-$pkgver-x86_64.pkg.tar.xz" -C "$pkgdir" --exclude='.PKGINFO' --exclude='.MTREE' --exclude='.BUILDINFO' --exclude='.INSTALL'
+}

@@ -1,1 +1,82 @@
-[]
+[
+ {
+  "name": "50-exam-day",
+  "js": "V.ex7view=null;S6().ex7=null;P.set.examAccom=1.5;go('examday');scrollTo(0,0)",
+  "wait": 900
+ },
+ {
+  "name": "51-exam-day-task",
+  "js": "ex7Start('A');go('examday');scrollTo(0,0)",
+  "wait": 1200
+ },
+ {
+  "name": "52-exam-day-navigator",
+  "js": "(()=>{const E=ex7();E.items.forEach((it,i)=>{if(it.t==='q'&&i%3){it.pick=ex7Q(it.k).a}if(i%11===5)it.f=true});E.i=7;E.nav=true;ex7Enter();go('examday');scrollTo(0,0)})()",
+  "wait": 1000
+ },
+ {
+  "name": "53-exam-day-result",
+  "js": "(()=>{const ax=addXP;addXP=()=>{};V.ex7confirm=false;ex7Submit();addXP=ax;go('examday');scrollTo(0,0)})()",
+  "wait": 1200
+ },
+ {
+  "name": "54-read-the-signs",
+  "js": "(()=>{startQuiz('drills','5.2',5);go('practice',1);const it=V.quiz.list[0];pick(it.q.a)})()",
+  "wait": 1400,
+  "el": ".odterm",
+  "off": 90
+ },
+ {
+  "name": "55-fix-the-file",
+  "js": "(()=>{pbqStart('sshd2');V.pbq.st[0].sel=2;render()})()",
+  "wait": 1200,
+  "el": ".p7file",
+  "off": 160
+ },
+ {
+  "name": "56-build-the-rule",
+  "js": "(()=>{pbqStart('selinux2');const s=V.pbq.st[0];s.v=['-a','http_port_t','tcp',''];render()})()",
+  "wait": 1200,
+  "el": ".p7build",
+  "off": 160
+ },
+ {
+  "name": "57-deep-cards",
+  "js": "(()=>{V.dc=null;go('deepcards');setTimeout(()=>{if(V.dc){V.dc.flip=true;render()}},400)})()",
+  "wait": 1000
+ },
+ {
+  "name": "58-cheat-sheet",
+  "js": "V.cheat=3;go('cheat');scrollTo(0,0)",
+  "wait": 1000
+ },
+ {
+  "name": "59-real-linux",
+  "js": "go('realvm');rvmStart().then(()=>render())",
+  "wait": 30000
+ },
+ {
+  "name": "60-new-labs",
+  "js": "go('labs','kargs')",
+  "wait": 1500
+ },
+ {
+  "name": "61-classroom",
+  "js": "(()=>{const C=clsS();const c=clsMake();C.teach={};C.teach[c]={name:'Period 3 Linux',made:'2026-12-28',students:{}};const mk=(n,a)=>{const p=clsProgress();p.student=n;p.cls=c;p.domains[1].acc=a;p.domains[3].acc=a-12;p.domains[5].acc=a+5;p.domains[1].answered=40;p.domains[3].answered=30;p.domains[5].answered=35;p.exams=[{at:'2026-12-20',form:'A',score:a*9}];p.labs=Math.round(a/3);delete p.check;C.teach[c].students[n]=Object.assign(p,{edited:false})};mk('Avery',82);mk('Blake',64);mk('Casey',71);mk('Devon',90);V.clsSel=c;V.clsTab='teacher';go('classroom')})()",
+  "wait": 1000,
+  "el": ".clstable",
+  "off": 200
+ },
+ {
+  "name": "62-comfort-settings",
+  "js": "go('settings')",
+  "wait": 900,
+  "el": "[data-k=lh]",
+  "off": 140
+ },
+ {
+  "name": "63-install",
+  "js": "go('install')",
+  "wait": 900
+ }
+]
