@@ -46,6 +46,18 @@ setTimeout(() => {
     click('[data-act=set][data-k=hc][data-v=true]'); if (!w.document.documentElement.classList.contains('hc')) fail('high contrast class missing');
     click('[data-act=set][data-k=one][data-v=true]'); if (!w.document.documentElement.classList.contains('onething')) fail('one-thing class missing');
     click('[data-act=set][data-k=lh][data-v="2.1"]'); if (w.document.documentElement.style.getPropertyValue('--lh') !== '2.1') fail('line spacing not applied');
+    // deep-dive cards: finish two lessons, review, check scheduling and the daily cap
+    w.eval("P.set.cap=5;P.lessons.lvm=1;P.lessons.tmux=1;V.dc=null;go('deepcards')");
+    const n0 = w.eval('dcCount()'); if (n0 !== 5) fail(`expected 5 new deep cards under a cap of 5, got ${n0}`);
+    click('[data-act=px-dcflip]'); click('[data-act=px-dcr][data-g=good]');
+    const k = w.eval('Object.keys(S6().dc)[0]'), due = w.eval(`S6().dc[${JSON.stringify(k)}].due-Date.now()`);
+    if (!/^deep:(lvm|tmux):\d+$/.test(k)) fail('deep card key has the wrong form: ' + k);
+    if (!(due > 80000000 && due < 90000000)) fail('a Good first review should come back in about a day');
+    // cheat sheets
+    for (const d of ['1', '5', '6', '7', 'rh']) { w.eval("go('cheat')"); click(`[data-act=px-cheat][data-d="${d}"]`); if ($$('.cheatsheet section').length < 5) fail(`cheat sheet ${d} is nearly empty`); }
+    if (!/<!DOCTYPE html>/.test(w.eval('cheatHTML(2,true)'))) fail('downloadable cheat sheet is not a full page');
+    // RHCSA modal shows its deep dive
+    w.eval("rhRead('rh-boot')"); if (!$('#modal .deep')) fail('RHCSA lesson modal has no deep dive'); w.eval('closeModal()');
     console.log(`  drills, evidence, Just one card, confidence and ${keys.length} option buttons checked`);
   } catch (e) { fail(e.message); }
   errs.forEach(e => fail(e)); w.close(); done('features');

@@ -36,5 +36,5 @@ ${say(5,'This is the official CompTIA Linux+ XK0-006 outline: 29 objectives in 5
 const _sixActD=sixAct;sixAct=function(a,d,b){switch(a){
   case 'px-dpobj':V.lastK='obj';V.lastQ=d.id;startQuiz('obj',d.id,10);go('practice',1);return;
   case 'px-dflip':{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);return}
-  case 'px-dspeak':{const l=LESSONS.find(x=>x.id===d.id),D=l&&deepOf(l);if(D)speak(l.t+'. How it works. '+D.how.join(' ')+(D.real?' In the real world. '+D.real:''));return}
+  case 'px-dspeak':{const l=LESSONS.find(x=>x.id===d.id)||RH_LESSONS.find(x=>x.id===d.id),D=l&&deepOf(l);if(D)speak(l.t+'. How it works. '+D.how.join(' ')+(D.real?' In the real world. '+D.real:''));return}
 }return _sixActD(a,d,b)};

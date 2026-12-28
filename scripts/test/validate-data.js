@@ -3,7 +3,7 @@
 // that would show up as wrong or broken content in the app.
 const C = require('./common');
 const { fail, done } = C;
-const X = C.loadContext(C.DATA_FILES, ['LESSONS', 'QS', 'DEEP', 'OBJ', 'WHY_BASE', 'WHY_WILDS', 'PBQS', 'OUTDRILLS', 'EXAM_FORMS', 'TICKETS', 'RH_QS'], C.objResolver());
+const X = C.loadContext(C.DATA_FILES, ['LESSONS', 'QS', 'DEEP', 'OBJ', 'WHY_BASE', 'WHY_WILDS', 'PBQS', 'OUTDRILLS', 'EXAM_FORMS', 'TICKETS', 'RH_QS', 'RH_LESSONS'], C.objResolver());
 const { LESSONS, QS, DEEP, OBJ } = X;
 const objIds = new Set(OBJ.map(o => o[0]));
 const lessonIds = new Set();
@@ -18,15 +18,17 @@ for (const l of LESSONS) {
   if (l.o && !objIds.has(l.o)) fail(`lesson ${l.id} has unknown objective ${l.o}`);
 }
 /* deep dives */
+const rhIds = new Set((X.RH_LESSONS || []).map(l => l.id));
 for (const [id, D] of Object.entries(DEEP)) {
-  if (!lessonIds.has(id)) fail('deep dive for missing lesson ' + id);
+  if (!lessonIds.has(id) && !rhIds.has(id)) fail('deep dive for missing lesson ' + id);
   if (D.o && !objIds.has(D.o)) fail(`deep dive ${id} has unknown objective ${D.o}`);
   for (const f of ['how', 'ex', 'tbl', 'traps', 'real', 'check']) if (!D[f]) fail(`deep dive ${id} is missing ${f}`);
   if (D.ex && (!D.ex.t || !Array.isArray(D.ex.s) || D.ex.s.length < 3)) fail(`deep dive ${id}: worked example needs a title and at least 3 steps`);
   if (D.tbl) for (const r of D.tbl.r) if (r.length !== D.tbl.h.length) fail(`deep dive ${id}: table row width ${r.length} != header ${D.tbl.h.length}: ${r[0]}`);
   if (D.check && D.check.length < 3) fail(`deep dive ${id}: fewer than 3 check cards`);
 }
-for (const l of LESSONS) if (l.d <= 5 && !DEEP[l.id]) fail('exam lesson without a deep dive: ' + l.id);
+for (const l of LESSONS) if (!DEEP[l.id]) fail('lesson without a deep dive: ' + l.id);
+for (const id of rhIds) if (!DEEP[id]) fail('RHCSA lesson without a deep dive: ' + id);
 
 /* questions */
 const checkQ = (q, where) => {

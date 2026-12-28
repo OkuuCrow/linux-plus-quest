@@ -50,3 +50,9 @@ html.onething .arena,html.onething .dlg .portrait,html.onething .st-art,html.one
 html.onething #app{max-width:820px;margin-inline:auto}
 .conf{gap:6px;align-items:center;margin:8px 0}.conf.small{margin:6px 0}
 html.onething .dlg{padding-left:14px}
+/* cheat sheets and deep cards */
+.cheatsheet h1{font-size:1.5em;margin:0}.cheatsheet .sub{opacity:.7;margin:2px 0 10px}.cheatsheet .cols{columns:2 320px;column-gap:24px}
+.cheatsheet section{break-inside:avoid;margin:0 0 10px;border-top:2px solid var(--ink,#222);padding-top:4px}.cheatsheet h2{font-size:1em;margin:0 0 4px}.cheatsheet h2 span{font-weight:400;opacity:.65;font-size:.85em}
+.cheatsheet table{border-collapse:collapse;width:100%}.cheatsheet td{vertical-align:top;padding:1px 6px 1px 0;font-size:.88em}.cheatsheet td:first-child{white-space:nowrap}.cheatsheet .trap{margin:3px 0 0;font-size:.85em;color:var(--bad,#8e2a2a)}
+.dcard h2{font-family:var(--body);font-weight:700}
+@media print{.sidebar,.noprint,.toasts,#focusbtn{display:none!important}.shell{display:block!important}#app{padding:0!important;max-width:none!important}.cheatsheet{border:0!important;box-shadow:none!important;background:#fff!important;color:#000}body{background:#fff!important}}
