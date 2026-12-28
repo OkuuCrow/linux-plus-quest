@@ -49,7 +49,7 @@ function vSettings(){const S=P.set;const rb=(k,v,l)=>`<button class="btn ${Strin
   return `<h1>Options</h1><div class="card titled"><span class="wtitle">Adventurer</span>
 ${row('Your name',`<input class="txt" id="pname" value="${esc(P.name)}" maxlength="30" aria-label="Your name"><button class="btn alt" data-act="save-name">Save name</button>`,'Pip uses it to greet you. Optional.')}
 ${row('Text size',rb('size',.9,'Smaller')+rb('size',1,'Normal')+rb('size',1.15,'Larger')+rb('size',1.3,'Largest'))}
-${row('Font',rb('font','book','Book serif')+rb('font','atk','Easy-to-read font')+rb('font','sys','Your system font'),'Easy-to-read uses Atkinson Hyperlegible, made by the Braille Institute for low vision readers.')}
+${row('Font',rb('font','book','Book serif')+rb('font','atk','Easy-to-read font')+rb('font','sys','Your system font')+rb('font','odf','OpenDyslexic'),'Easy-to-read uses Atkinson Hyperlegible, made by the Braille Institute for low vision readers. OpenDyslexic has heavier letter bottoms that some dyslexic readers find steadier.')}
 ${row('Colors',rb('theme','auto','Match my device')+rb('theme','light','Parchment')+rb('theme','dark','Night'))}
 ${row('Motion',rb('fx','full','Full')+rb('fx','simple','Calm'),'Full: the 3D party moves, blinks and talks, battles animate, dialog types out. Calm: everything stays still and text appears at once.')}
 ${row('Sounds',rb('sound',true,'On')+rb('sound',false,'Off'))}

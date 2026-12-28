@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// Exercises the 7.0 features in the built app: an output drill with the evidence step, Just one card,
+// the confidence rating, the drills setting in region battles, and every new Options button.
+const C = require('./common');
+const { fail, done } = C;
+const { JSDOM } = C.req('jsdom');
+const html = C.builtHtml('web').replace(/<link[^>]*>/g, '');
+const errs = [];
+const dom = new JSDOM(html, { runScripts: 'dangerously', url: 'https://lpq.test/', pretendToBeVisual: true,
+  beforeParse(w) { w.scrollTo = () => {}; w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+    w.HTMLCanvasElement.prototype.getContext = () => null; w.addEventListener('error', e => errs.push(e.message)); } });
+const w = dom.window, $ = s => w.document.querySelector(s), $$ = s => [...w.document.querySelectorAll(s)];
+const click = s => { const b = $(s); if (!b) throw new Error('missing ' + s); b.click(); };
+setTimeout(() => {
+  try {
+    // drills
+    w.eval("go('drills')"); click('[data-act=px-drill][data-d="0"]');
+    if (!$('.odterm')) fail('drill battle shows no terminal');
+    const ev = w.eval('V.quiz.list[0].q.ev');
+    w.eval('(()=>{const it=V.quiz.list[0];pick(it.q.a)})()');
+    if (!$('[data-act=px-evl]')) fail('no evidence step after answering a drill');
+    for (const i of ev) click(`[data-act=px-evl][data-i="${i}"]`);
+    click('[data-act=px-ev]');
+    if (!w.eval('V.quiz.list[0].evOk')) fail('picking the right evidence lines was not accepted');
+    if ($$('.odl.ev').length !== ev.length) fail('evidence lines are not highlighted');
+    // wrong evidence
+    w.eval("startQuiz('drills','0',3);go('practice',1)"); w.eval('(()=>{const it=V.quiz.list[0];pick(it.q.a)})()');
+    const bad = w.eval('(()=>{const q=V.quiz.list[0].q;return q.out.split("\\n").findIndex((_,i)=>!q.ev.includes(i))})()');
+    if (bad >= 0) { click(`[data-act=px-evl][data-i="${bad}"]`); click('[data-act=px-ev]'); if (w.eval('V.quiz.list[0].evOk')) fail('a wrong evidence line was accepted'); }
+    // mixDrills off keeps drills out of region battles
+    w.eval("P.set.mixDrills=false"); let leaks = 0;
+    for (let i = 0; i < 30; i++) { w.eval("startQuiz('quiz',1,5)"); leaks += w.eval('V.quiz.list.filter(x=>x.q.drill).length'); }
+    if (leaks) fail(`${leaks} drills showed up in battles with drills turned off`);
+    w.eval("P.set.mixDrills=true");
+    // Just one card + confidence
+    w.eval("P.set.conf=true;go('practice')"); click('[data-act=px-one]');
+    if (w.eval('V.quiz.list.length') !== 1) fail('Just one card did not make a one-question battle');
+    w.eval('(()=>{const it=V.quiz.list[0];pick(it.q.a)})()'); click('[data-act=px-conf][data-c=guess]');
+    const sr = w.eval('(()=>{const k=V.quiz.list[0].q.q;return P.sr[k]&&P.sr[k].due-Date.now()})()');
+    if (!(sr > 80000000 && sr < 90000000)) fail('a lucky guess was not scheduled for tomorrow');
+    if (w.eval('S6().conf.guess.n') !== 1) fail('confidence was not recorded');
+    // every Options button
+    w.eval("go('settings')"); const keys = $$('[data-act=set]').map(b => [b.dataset.k, b.dataset.v]);
+    for (const [k, v] of keys) { w.eval(`go('settings')`); const b = $(`[data-act=set][data-k="${k}"][data-v="${v}"]`); b.click(); if (String(w.eval(`P.set[${JSON.stringify(k)}]`)) !== v) fail(`setting ${k}=${v} did not stick`); }
+    w.eval("go('settings')"); click('[data-act=set][data-k=font][data-v=odf]'); if (!/OpenDyslexic/.test(w.document.documentElement.style.getPropertyValue('--body'))) fail('OpenDyslexic was not applied');
+    click('[data-act=set][data-k=hc][data-v=true]'); if (!w.document.documentElement.classList.contains('hc')) fail('high contrast class missing');
+    click('[data-act=set][data-k=one][data-v=true]'); if (!w.document.documentElement.classList.contains('onething')) fail('one-thing class missing');
+    click('[data-act=set][data-k=lh][data-v="2.1"]'); if (w.document.documentElement.style.getPropertyValue('--lh') !== '2.1') fail('line spacing not applied');
+    console.log(`  drills, evidence, Just one card, confidence and ${keys.length} option buttons checked`);
+  } catch (e) { fail(e.message); }
+  errs.forEach(e => fail(e)); w.close(); done('features');
+}, 600);

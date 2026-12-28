@@ -12,8 +12,12 @@ const FONTS=[['Cinzel',400,'cinzel-400','cinzel/files/cinzel-latin-400-normal'],
  ['Alegreya SC',500,'alesc-500','alegreya-sc/files/alegreya-sc-latin-500-normal'],['Alegreya SC',700,'alesc-700','alegreya-sc/files/alegreya-sc-latin-700-normal'],
  ['Atkinson Hyperlegible',400,'atk-400','atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal'],['Atkinson Hyperlegible',700,'atk-700','atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal'],
  ['Pixelify Sans','400 500','pix-400','pixelify-sans/files/pixelify-sans-latin-400-normal'],['Pixelify Sans',600,'pix-600','pixelify-sans/files/pixelify-sans-latin-600-normal'],
- ['JetBrains Mono',400,'jb-400','jetbrains-mono/files/jetbrains-mono-latin-400-normal'],['JetBrains Mono',700,'jb-700','jetbrains-mono/files/jetbrains-mono-latin-700-normal']];
+ ['JetBrains Mono',400,'jb-400','jetbrains-mono/files/jetbrains-mono-latin-400-normal'],['JetBrains Mono',700,'jb-700','jetbrains-mono/files/jetbrains-mono-latin-700-normal'],
+ ['OpenDyslexic',400,'odf-400','opendyslexic/files/opendyslexic-latin-400-normal'],['OpenDyslexic',700,'odf-700','opendyslexic/files/opendyslexic-latin-700-normal']];
 const WEB='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+SC:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">';
+// OpenDyslexic is not on Google Fonts, so the web build carries it inline (about 38 KB).
+const ODF=[400,700].map(w=>`@font-face{font-family:"OpenDyslexic";font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(root,'vendor','fonts',`odf-${w}.woff2`)).toString('base64')}) format("woff2")}`).join('');
+const WEBF=WEB+`<style>${ODF}</style>`;
 const META=rd('meta.html');
 const VENDOR=fs.readFileSync(path.join(root,'vendor','three.min.js'),'utf8');
 const JS=JS_ORDER.map(f=>rd(f).split('\n').filter(l=>!l.startsWith('if(typeof module')).join('\n')).join('\n');
@@ -22,5 +26,5 @@ const DESK=`<meta http-equiv="Content-Security-Policy" content="default-src 'sel
  FONTS.map(([f,w,file])=>`@font-face{font-family:"${f}";${String(w).endsWith('i')?`font-style:italic;font-weight:${parseInt(w)}`:`font-weight:${w}`};font-display:swap;src:url(fonts/${file}.woff2) format("woff2")}`).join('')+'</style>';
 const page=head=>`<!DOCTYPE html><html lang="en"><head>\n${META}\n${head}\n<style>${CSS}</style></head>\n${BODY}\n<script>${VENDOR}</script>\n<script>${JS}</script></body></html>\n`;
 const out=(p,h)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,page(h));console.log(path.relative(root,p),fs.statSync(p).size,'bytes')};
-out(path.join(root,'dist','web','index.html'),WEB);
+out(path.join(root,'dist','web','index.html'),WEBF);
 out(path.join(root,'desktop','app','index.html'),DESK);
