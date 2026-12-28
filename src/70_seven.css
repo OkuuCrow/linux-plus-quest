@@ -56,3 +56,10 @@ html.onething .dlg{padding-left:14px}
 .cheatsheet table{border-collapse:collapse;width:100%}.cheatsheet td{vertical-align:top;padding:1px 6px 1px 0;font-size:.88em}.cheatsheet td:first-child{white-space:nowrap}.cheatsheet .trap{margin:3px 0 0;font-size:.85em;color:var(--bad,#8e2a2a)}
 .dcard h2{font-family:var(--body);font-weight:700}
 @media print{.sidebar,.noprint,.toasts,#focusbtn{display:none!important}.shell{display:block!important}#app{padding:0!important;max-width:none!important}.cheatsheet{border:0!important;box-shadow:none!important;background:#fff!important;color:#000}body{background:#fff!important}}
+/* real Linux */
+.rvmslot{margin-top:10px;background:#11131a;border-radius:10px;border:2px solid #000;min-height:120px;overflow:hidden}
+.rvmhost{padding:6px}.rvmhost .xterm{height:auto}
+.rvmcmds{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rvmcmd{border:2px solid var(--line,#8886);border-radius:8px;background:var(--card,#fff);color:inherit;padding:4px 8px;cursor:pointer;text-align:left;font:inherit}
+.rvmcmd:hover,.rvmcmd:focus-visible{border-color:#6fa8dc}.rvmcmd code{background:none;white-space:pre-wrap;word-break:break-all}
+.rvmad{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rvmhost,.rvmhost *{letter-spacing:0!important;line-height:normal;word-spacing:0!important}

@@ -22,7 +22,7 @@ const META=rd('meta.html');
 const VENDOR=fs.readFileSync(path.join(root,'vendor','three.min.js'),'utf8');
 const JS=JS_ORDER.map(f=>rd(f).split('\n').filter(l=>!l.startsWith('if(typeof module')).join('\n')).join('\n');
 const CSS=CSS_ORDER.map(rd).join('\n');const BODY=rd('45_body.html');
-const DESK=`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:"><style>`+
+const DESK=`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; worker-src blob:; connect-src 'self'"><style>`+
  FONTS.map(([f,w,file])=>`@font-face{font-family:"${f}";${String(w).endsWith('i')?`font-style:italic;font-weight:${parseInt(w)}`:`font-weight:${w}`};font-display:swap;src:url(fonts/${file}.woff2) format("woff2")}`).join('')+'</style>';
 const page=head=>`<!DOCTYPE html><html lang="en"><head>\n${META}\n${head}\n<style>${CSS}</style></head>\n${BODY}\n<script>${VENDOR}</script>\n<script>${JS}</script></body></html>\n`;
 const out=(p,h)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,page(h));console.log(path.relative(root,p),fs.statSync(p).size,'bytes')};

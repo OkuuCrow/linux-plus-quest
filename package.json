@@ -6,7 +6,8 @@
     "build": "node scripts/build.js",
     "test": "node scripts/test/run-all.js",
     "test:fast": "node scripts/test/run-all.js --fast",
-    "screens": "node scripts/test/screens.js"
+    "screens": "node scripts/test/screens.js",
+    "vm": "node scripts/vm/fetch.js"
   },
   "devDependencies": {
     "jsdom": "^24.1.0"
