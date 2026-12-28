@@ -1,4 +1,4 @@
-const VIEWS={syllabus:()=>vSyllabus(),plan:()=>vPlan(),journal:()=>vJournal(),spellbook:()=>vSpellbook(),report:()=>vReport(),packs:()=>vPacks(),buddy:()=>vBuddy(),museum:()=>vMuseum(),jobs:()=>vJobs(),campaign:()=>vCampaign(),helpdesk:()=>vHelpdesk(),kits:()=>vKits(),rhcsa:()=>vRhcsa(),library:()=>vLibrary(),flags:()=>vFlags(),builder:()=>vBuilder(),certforge:()=>vCertforge(),pbq:()=>vPbq(),sandbox:()=>vSandbox(),arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
+const VIEWS={drills:()=>vDrills(),syllabus:()=>vSyllabus(),plan:()=>vPlan(),journal:()=>vJournal(),spellbook:()=>vSpellbook(),report:()=>vReport(),packs:()=>vPacks(),buddy:()=>vBuddy(),museum:()=>vMuseum(),jobs:()=>vJobs(),campaign:()=>vCampaign(),helpdesk:()=>vHelpdesk(),kits:()=>vKits(),rhcsa:()=>vRhcsa(),library:()=>vLibrary(),flags:()=>vFlags(),builder:()=>vBuilder(),certforge:()=>vCertforge(),pbq:()=>vPbq(),sandbox:()=>vSandbox(),arcade:()=>vArcade(),home:vHome,map:vMap,learn:vLearn,practice:vPractice,labs:vLabs,trophies:vTrophies,settings:vSettings,capsules:vCapsules,collection:vCollection};
 let lastKey=null;
 /* typewriter for dialog boxes: reveals text node by node; click or any key finishes it */
 const TW={running:false,timer:null,nodes:[]};
@@ -47,7 +47,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.dlg')&&TW.running){f
   case 'lab-next':{const i=LABS.findIndex(l=>l.id===V.lab.def.id);const n=LABS.slice(i+1).find(l=>!(P.labs[l.id]&&P.labs[l.id].done))||LABS[i+1];go('labs',n?n.id:null);break}
   case 'ed-save':edSave();break;
   case 'close-modal':closeModal();if(V.view==='capsules'||V.view==='collection'||V.view==='home')render();{const c=document.getElementById('cmd');c&&c.focus()}break;
-  case 'set':P.set[d.k]=d.v==='true'?true:d.v==='false'?false:(['size','focusMin','breakMin'].includes(d.k)?+d.v:d.v);save();applySet();render();break;
+  case 'set':P.set[d.k]=d.v==='true'?true:d.v==='false'?false:(['size','focusMin','breakMin','lh','ls','cap'].includes(d.k)?+d.v:d.v);save();applySet();render();break;
   case 'save-name':P.name=document.getElementById('pname').value.trim().slice(0,30);save();toast('Name saved');break;
   case 'backup':{const code=btoa(unescape(encodeURIComponent(JSON.stringify(P))));const box=document.getElementById('bk');
     box.innerHTML=`<textarea class="txt" style="max-width:100%;height:90px;margin-top:10px" readonly aria-label="Backup code">${code}</textarea>`;

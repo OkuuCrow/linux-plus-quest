@@ -6,7 +6,7 @@ LABS.push(
  {t:'Lock it down: only root may read or write it.',h1:'Owner read+write, nobody else.',h2:'Type: sudo chmod 600 /swapfile',ans:'sudo chmod 600 /swapfile',ok:s=>get(s,'/swapfile')&&(get(s,'/swapfile').m&0o777)===0o600},
  {t:'Format it as swap.',h1:'mkswap FILE',h2:'Type: sudo mkswap /swapfile',ans:'sudo mkswap /swapfile',ok:s=>!!(get(s,'/swapfile')||{}).swap},
  {t:'Turn it on.',h1:'swapon FILE',h2:'Type: sudo swapon /swapfile',ans:'sudo swapon /swapfile',ok:s=>(s.swaps||[]).length>0},
- {t:'Confirm it is active.',h1:'swapon has a --show option. free -h also works.',h2:'Type: swapon --show',ans:'swapon --show',ok:s=>ran(s,/swapon\s+--show|^free/)&&(s.swaps||[]).length>0&&s.hist.length>5},
+ {t:'Confirm it is active.',h1:'swapon has a --show option. free -h also works.',h2:'Type: swapon --show',ans:'swapon --show',ok:s=>(s.swaps||[]).length>0&&/swapon\s+--show|^free|^cat\s+\/proc\/swaps/.test(s.hist[s.hist.length-1]||'')},
  {t:'Make it permanent: append "/swapfile none swap defaults 0 0" to /etc/fstab.',h1:'echo "LINE" | sudo tee -a /etc/fstab',h2:'Type: echo "/swapfile none swap defaults 0 0" | sudo tee -a /etc/fstab',ans:'echo "/swapfile none swap defaults 0 0" | sudo tee -a /etc/fstab',ok:s=>/^\/swapfile\s+none\s+swap/m.test(get(s,'/etc/fstab').c)}],
  learned:'fallocate, chmod 600, mkswap, swapon, then fstab. swapon --show and free -h confirm it.'},
 {id:'awk',t:'Slice text with awk and cut',d:4,m:9,story:'Your manager wants quick answers from two files: who the real users are, and which regions sold the most.',

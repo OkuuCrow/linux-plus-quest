@@ -1,0 +1,21 @@
+/* ==== 7.0: drills, new task types, exam day, comfort settings ==== */
+.odterm{background:#11131a;color:#d9e1ea;border-radius:10px;border:2px solid #000;margin:0 0 12px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:.86em;overflow:hidden}
+.odbar{display:flex;gap:5px;align-items:center;padding:5px 8px;background:#232733}.odbar i{width:9px;height:9px;border-radius:50%;background:#e05a4f}.odbar i:nth-child(2){background:#e2b340}.odbar i:nth-child(3){background:#5bb659}.odbar span{margin-left:8px;color:#9aa4b2;font-size:.85em}
+.odcmd{padding:6px 10px 2px;color:#8fd18c;white-space:pre-wrap;word-break:break-all}.odcmd .pr{color:#6fa8dc}
+.odout{padding:2px 0 8px;overflow-x:auto}
+.odl{display:flex;gap:10px;width:100%;padding:1px 10px;text-align:left;background:none;border:0;color:inherit;font:inherit;white-space:pre;min-height:1.45em;border-left:3px solid transparent}
+.odterm.wrap .odl{white-space:pre-wrap;word-break:break-word}
+.odl .ln{color:#5d6778;min-width:2ch;text-align:right;user-select:none;flex:none}.odl .tx{flex:1}
+button.odl{cursor:pointer}button.odl:hover,button.odl:focus-visible{background:#262c3a;outline:none}
+.odl.pick{background:#24365a;border-left-color:#6fa8dc}.odl.ev{background:#1f3d26;border-left-color:#5bb659}.odl.miss{background:#4a2323;border-left-color:#e05a4f}
+.odask{margin:-4px 0 12px;padding:8px 10px;border-radius:8px;background:var(--paper2,rgba(0,0,0,.05));border:1px dashed var(--line,#8888)}
+.p7file{border:2px solid var(--ink,#222);border-radius:10px;overflow:hidden;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--card,#fff)}
+.p7name{padding:4px 10px;background:var(--ink,#222);color:var(--paper,#fff);font-size:.85em}
+.p7line{display:flex;align-items:center;gap:10px;width:100%;padding:4px 10px;background:none;border:0;border-bottom:1px solid var(--line,#8883);text-align:left;font:inherit;color:inherit;min-height:2.2em;cursor:pointer}
+.p7line .ln{opacity:.55;min-width:2ch;text-align:right;flex:none}.p7line code{white-space:pre-wrap;word-break:break-all;flex:1;background:none}
+.p7line:hover,.p7line:focus-visible{background:rgba(111,168,220,.15);outline:none}.p7line.sel{background:rgba(111,168,220,.2)}
+.p7line.changed{border-left:4px solid #6fa8dc}.p7line.right{background:rgba(91,182,89,.18)}.p7line.wrong{background:rgba(224,90,79,.2)}
+.p7tag{color:#3d7ec0;flex:none}.p7in{flex:1;font:inherit;padding:4px 6px;border:2px solid #6fa8dc;border-radius:6px;min-width:0;background:var(--card,#fff);color:inherit}.p7btns{display:flex;gap:4px;flex:none}
+.p7build{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.p7field{display:flex;flex-direction:column;gap:4px}.p7field select{font:inherit;padding:6px;border-radius:8px;border:2px solid var(--line,#888);background:var(--card,#fff);color:inherit}
+.p7field.right select{border-color:var(--good,#3a8a3a)}.p7field.wrong select{border-color:var(--bad,#b33)}
+.p7prev{margin-top:10px}.p7prev pre{white-space:pre-wrap;word-break:break-all;margin:4px 0 0}.p7gap{opacity:.6;border-bottom:2px dashed currentColor}.p7v{color:#3d7ec0}

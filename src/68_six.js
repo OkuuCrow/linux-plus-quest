@@ -7,12 +7,12 @@ function ensureSix(){const S6=P.six=P.six||{};for(const [k,v] of Object.entries(
 ensureSix();const S6=()=>P.six&&P.six.log&&P.six.pet?P.six:ensureSix();
 
 /* ---------- objectives ---------- */
-const OBJC=new Map();
+/*OBJ-RESOLVE-START*/const OBJC=new Map();
 function objOf(text,d){const k=d+'|'+text;if(OBJC.has(k))return OBJC.get(k);let best=null,bs=0;
   for(const [id,,re] of OBJ){const m=text.match(new RegExp(re.source,'gi'));let sc=m?m.length:0;if(d>=1&&d<=5){if(id[0]===String(d))sc+=sc?1:0;else if(sc<2)sc=0}if(sc>bs){bs=sc;best=id}}
   if(!best&&d>=1&&d<=5)best=OBJ.find(o=>o[0][0]===String(d))[0];if(d>5&&bs<1)best=null;OBJC.set(k,best);return best}
 const qObj=q=>q.ob||objOf(q.q+' '+q.o[q.a]+' '+(q.e||''),q.d);
-const lObj=l=>l.o||(typeof DEEP!=='undefined'&&DEEP[l.id]&&DEEP[l.id].o)||objOf(l.t+' '+l.what+' '+(l.pts||[]).join(' ')+' '+(l.cmds||[]).map(c=>c.join(' ')).join(' '),l.d);
+const lObj=l=>l.o||(typeof DEEP!=='undefined'&&DEEP[l.id]&&DEEP[l.id].o)||objOf(l.t+' '+l.what+' '+(l.pts||[]).join(' ')+' '+(l.cmds||[]).map(c=>c.join(' ')).join(' '),l.d);/*OBJ-RESOLVE-END*/
 
 /* ---------- every answer: daily log, objective stats, domain accuracy ---------- */
 function dayLog(){const k=dayKey(),L=S6().log;return L[k]=L[k]||{q:0,ok:0,les:0,lab:0,tk:0,pbq:0}}

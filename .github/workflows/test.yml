@@ -1,0 +1,34 @@
+# Runs the full test suite on every push and pull request:
+# syntax and duplicate-name checks, content validation, every lab and ticket,
+# a jsdom smoke test with an old save file, and the Electron crawler that clicks every button.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Install desktop dependencies (Electron for the crawler)
+        working-directory: desktop
+        run: npm ci
+
+      - name: Install a virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - name: Build
+        run: node scripts/build.js
+
+      - name: Test
+        run: npm test

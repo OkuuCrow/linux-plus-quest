@@ -72,39 +72,60 @@ const _addAff0=addAff;addAff=function(d,n){const before=d?affLvl(d):0;_addAff0(d
 const _emit0=emit;emit=function(ev,a={}){_emit0(ev,a);if(ev==='lesson')rtMark('lesson');if(ev==='card'){const r=rtDay();r.cards=(r.cards||0)+1;if(r.cards>=5)rtMark('warm');save()}};
 
 /* ---------- hands-on tasks (PBQs) ---------- */
-function pbqStart(id){const T=PBQS.find(x=>x.id===id);V.pbq={id,T,pi:0,res:[],st:T.parts.map(p=>p.k==='order'?{ord:shufNot(p.s.map((_,i)=>i))}:p.k==='match'?{pool:shuf(p.pairs.map((_,i)=>i)),slot:p.pairs.map(()=>null),sel:null}:p.k==='fill'?{v:p.a.map(()=>'')}:{pick:[]})};go('pbq')}
+function pbqStart(id){const T=PBQS.find(x=>x.id===id);V.pbq=pbqNewState(T);go('pbq')}
+function pbqStartFor(T,i){V.pbq=pbqNewState(T);V.pbq.pi=i;return V.pbq}
+function pbqNewState(T){return {id:T.id,T,pi:0,res:[],st:T.parts.map(pbqInit)}}
+function pbqInit(p){if(typeof pbq7Init==='function'){const x=pbq7Init(p);if(x)return x}return p.k==='order'?{ord:shufNot(p.s.map((_,i)=>i))}:(p.k==='match'||p.k==='pair')?{pool:shuf(p.pairs.map((_,i)=>i)),slot:p.pairs.map(()=>null),sel:null}:p.k==='fill'?{v:p.a.map(()=>'')}:{pick:[]}}
 function shufNot(a){let b;do{b=shuf(a)}while(a.length>1&&b.every((x,i)=>x===i));return b}
 const pxNorm=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();
-function pbqCheck(){const W=V.pbq,p=W.T.parts[W.pi],s=W.st[W.pi];let ok;
-  if(p.k==='order')ok=s.ord.every((x,i)=>x===i);
-  else if(p.k==='match')ok=s.slot.every((x,i)=>x===i);
-  else if(p.k==='fill'){document.querySelectorAll('.pbqin').forEach(el=>s.v[+el.dataset.i]=el.value);s.okk=p.a.map((acc,i)=>acc.some(x=>pxNorm(x)===pxNorm(s.v[i])));ok=s.okk.every(Boolean)}
-  else ok=s.pick.length===p.a.length&&p.a.every(i=>s.pick.includes(i));
-  s.done=true;s.ok=ok;W.res[W.pi]=ok;if(ok){addXP(15,'hands-on task');addBits(10);beep(880,.08)}else beep(220,.1);save();render()}
+function pbqGrade(p,s){
+  if(typeof pbq7Grade==='function'){const g=pbq7Grade(p,s);if(g!==undefined)return g}
+  if(p.k==='order')return s.ord.every((x,i)=>x===i);
+  if(p.k==='match'||p.k==='pair')return s.slot.every((x,i)=>x===i);
+  if(p.k==='fill'){s.okk=p.a.map((acc,i)=>acc.some(x=>pxNorm(x)===pxNorm(s.v[i])));return s.okk.every(Boolean)}
+  return s.pick.length===p.a.length&&p.a.every(i=>s.pick.includes(i))}
+/* partial credit (0..1), used by the exam simulator and shown after each part */
+function pbqScore(p,s){const ok=pbqGrade(p,s);if(ok)return 1;const fr=(a,b)=>b?Math.max(0,a)/b:0;
+  if(p.k==='order')return fr(s.ord.filter((x,i)=>x===i).length,s.ord.length);
+  if(p.k==='match'||p.k==='pair')return fr(s.slot.filter((x,i)=>x===i).length,s.slot.length);
+  if(p.k==='fill')return fr((s.okk||[]).filter(Boolean).length,p.a.length);
+  if(p.k==='build')return fr((s.okk||[]).filter(Boolean).length,p.fields.length);
+  if(p.k==='fix'){const st=s.fst||pbq7FixState(p,s);const broken=st.some(x=>!x.bad&&!x.ok);if(broken)return 0;return fr(st.filter(x=>x.bad&&x.ok).length,p.fix.length)}
+  return fr(s.pick.filter(i=>p.a.includes(i)).length-s.pick.filter(i=>!p.a.includes(i)).length,p.a.length)}
+function pbqCheck(){const W=V.pbq,p=W.T.parts[W.pi],s=W.st[W.pi];
+  if(p.k==='fill')document.querySelectorAll('.pbqin').forEach(el=>s.v[+el.dataset.i]=el.value);
+  if(typeof pbq7Collect==='function')pbq7Collect(p,s);
+  const ok=pbqGrade(p,s);
+  s.done=true;s.ok=ok;s.part=pbqScore(p,s);W.res[W.pi]=ok;if(ok){addXP(15,'hands-on task');addBits(10);beep(880,.08)}else beep(220,.1);save();render()}
 function pbqFinish(){const W=V.pbq,n=W.res.filter(Boolean).length,all=n===W.T.parts.length;const r=P.pbq[W.id]=P.pbq[W.id]||{best:0};r.best=Math.max(r.best,n);r.full=r.full||all;
   if(all){confetti();addBits(30,'task cleared')}if(PBQS.every(t=>P.pbq[t.id]&&P.pbq[t.id].full))badge('pbq-all');W.end=true;save();render()}
-function vPbq(){const W=V.pbq;
-  if(!W){const done=PBQS.filter(t=>P.pbq[t.id]&&P.pbq[t.id].full).length;let k=0;
-    return `<div class="row between rise"><button class="btn alt" data-go="practice">${px('back',16)} Battle</button><span class="tag">${done} / ${PBQS.length} cleared</span></div><h1 class="rise">Hands-on tasks</h1>
-${pip("The real exam starts with a few hands-on tasks: putting steps in order, dragging commands onto jobs, and filling in config lines. These practice tasks work the same way. Take your time: there is no timer here.",'idle')}
-${Object.keys(DOMAINS).map(d=>{const ts=PBQS.filter(t=>t.d==d);return `<div class="banner pat pat${d} rise" style="--rc:${RC(d)};--i:${k++}">${mon(+d,'idle',64)}<div style="flex:1"><h2>${REGION_NAME[d]}</h2><span class="small">${ts.length} tasks</span></div></div>
-<div class="lablist list rise" style="--rc:${RC(d)};--i:${k++}">${ts.map(t=>{const r=P.pbq[t.id];return `<button class="trow" data-act="px-pbq" data-id="${t.id}">${r&&r.full?px('check',22):px('scroll',22)}<b>${esc(t.t)}<br><span class="small muted" style="font-weight:400">${t.parts.map(p=>({order:'Put in order',match:'Drag and drop',fill:'Fill in',multi:'Select all'})[p.k]).join(' + ')}${r?` · best ${r.best} of ${t.parts.length}`:''}</span></b></button>`}).join('')}</div>`}).join('')}`}
-  const T=W.T;
-  if(W.end){const n=W.res.filter(Boolean).length,all=n===T.parts.length;return `<div style="--rc:${RC(T.d)}"><div class="victory">${all?'TASK CLEARED!':'TASK DONE'}</div>${say(T.host,all?'Every part right. That is exactly how the exam wants it done.':`${n} of ${T.parts.length} parts right. Read the explanations, then give it another go. You can retry as often as you like.`,all?'happy':'think')}
-<div class="row"><button class="btn" data-act="px-pbq" data-id="${T.id}">Try again</button>${(()=>{const i=PBQS.indexOf(T),nx=PBQS[i+1];return nx?`<button class="btn alt" data-act="px-pbq" data-id="${nx.id}">Next task: ${esc(nx.t)}</button>`:''})()}<button class="btn alt" data-act="px-pbq-menu">All tasks</button></div></div>`}
-  const p=T.parts[W.pi],s=W.st[W.pi],dis=s.done?'disabled':'';let body='';
+const PBQ_KIND={order:'Put in order',match:'Drag and drop',fill:'Fill in',multi:'Select all',fix:'Fix the file',build:'Build the rule',pair:'Match symptom to cause'};
+const PBQ_TITLE={order:'Put in order',match:'Drag and drop',fill:'Fill in the blanks',multi:'Select all that apply',fix:'Fix the file',build:'Build the rule',pair:'Match each symptom to its cause'};
+function pbqBody(W,p,s){const dis=s.done?'disabled':'';let body='';
   if(p.k==='order')body=`<ol class="pbqorder" data-drop="order">${s.ord.map((x,i)=>`<li draggable="${!s.done}" data-i="${i}" class="${s.done?(x===i?'right':'wrong'):''}"><span class="grip" aria-hidden="true"></span><span class="t">${esc(p.s[x])}</span>${s.done?'':`<span class="mv"><button class="btn alt small" data-act="px-mv" data-i="${i}" data-dir="-1" aria-label="Move up" ${i?'':'disabled'}>Up</button><button class="btn alt small" data-act="px-mv" data-i="${i}" data-dir="1" aria-label="Move down" ${i<s.ord.length-1?'':'disabled'}>Down</button></span>`}</li>`).join('')}</ol>
 ${s.done&&!s.ok?`<div class="box"><b class="l">Correct order</b><ol style="margin:0;padding-left:1.3em">${p.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}`;
-  if(p.k==='match')body=`<div class="pbqmatch"><div class="slots">${p.pairs.map((pr,i)=>{const c=s.slot[i];return `<div class="mrow"><span class="task">${esc(pr[0])}</span><button class="mslot ${c!==null?'full':''} ${s.done?(c===i?'right':'wrong'):''}" data-act="px-slot" data-i="${i}" data-drop="slot" ${dis}>${c!==null?`<code>${esc(p.pairs[c][1])}</code>`:'<span class="small muted">Drop a command here</span>'}</button>${s.done&&c!==i?`<span class="small fix">${px('check',12)} <code>${esc(pr[1])}</code></span>`:''}</div>`}).join('')}</div>
-${s.done?'':`<div class="chips"><span class="lab small muted">Commands: click one, then click its task, or drag it.</span>${s.pool.filter(i=>!s.slot.includes(i)).map(i=>`<button class="chip ${s.sel===i?'sel':''}" draggable="true" data-act="px-chip" data-i="${i}"><code>${esc(p.pairs[i][1])}</code></button>`).join('')||'<span class="small">All placed. Check your answer when ready.</span>'}</div>`}</div>`;
+  if(p.k==='match'||p.k==='pair')body=`<div class="pbqmatch"><div class="slots">${p.pairs.map((pr,i)=>{const c=s.slot[i];return `<div class="mrow"><span class="task">${esc(pr[0])}</span><button class="mslot ${c!==null?'full':''} ${s.done?(c===i?'right':'wrong'):''}" data-act="px-slot" data-i="${i}" data-drop="slot" ${dis}>${c!==null?`<code>${esc(p.pairs[c][1])}</code>`:`<span class="small muted">${p.k==='pair'?'Drop a cause here':'Drop a command here'}</span>`}</button>${s.done&&c!==i?`<span class="small fix">${px('check',12)} <code>${esc(pr[1])}</code></span>`:''}</div>`}).join('')}</div>
+${s.done?'':`<div class="chips"><span class="lab small muted">${p.k==='pair'?'Causes':'Commands'}: click one, then click its ${p.k==='pair'?'symptom':'task'}, or drag it.</span>${s.pool.filter(i=>!s.slot.includes(i)).map(i=>`<button class="chip ${s.sel===i?'sel':''}" draggable="true" data-act="px-chip" data-i="${i}"><code>${esc(p.pairs[i][1])}</code></button>`).join('')||'<span class="small">All placed. Check your answer when ready.</span>'}</div>`}</div>`;
   if(p.k==='fill'){let i=0;const code=esc(p.code).replace(/\{(\d)\}/g,(m,n)=>{n=+n;const cls=s.done?(s.okk[n]?'right':'wrong'):'';return `<input class="pbqin ${cls}" data-i="${n}" value="${esc(s.v[n])}" placeholder="${esc(p.ph[n]||'')}" size="${Math.max(6,(p.ph[n]||'').length,String(s.v[n]).length)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(p.ph[n]||'blank')}" ${dis}>`});
     body=`<pre class="pbqcode">${code}</pre>${s.done&&!s.ok?`<div class="box"><b class="l">Accepted answers</b>${p.a.map((acc,i)=>`<div><span class="small muted">${esc(p.ph[i]||'blank '+(i+1))}:</span> <code>${acc.map(esc).join('</code> or <code>')}</code></div>`).join('')}</div>`:''}`}
   if(p.k==='multi')body=`<div class="menu">${p.o.map((o,i)=>{const on=s.pick.includes(i);let c='opt multi'+(on?' chosen':'');if(s.done){if(p.a.includes(i))c+=' right';else if(on)c+=' wrong'}return `<button class="${c}" data-act="px-multi" data-i="${i}" aria-pressed="${on}" ${dis}><span class="key">${on||(s.done&&p.a.includes(i))?px('check',16):''}</span><span>${esc(o)}</span></button>`}).join('')}</div>`;
+  if(typeof pbq7Body==='function'){const b=pbq7Body(W,p,s,dis);if(b)body=b}
+  return body}
+function vPbq(){const W=V.pbq;
+  if(!W){const done=PBQS.filter(t=>P.pbq[t.id]&&P.pbq[t.id].full).length;let k=0;
+    return `<div class="row between rise"><button class="btn alt" data-go="practice">${px('back',16)} Battle</button><span class="tag">${done} / ${PBQS.length} cleared</span></div><h1 class="rise">Hands-on tasks</h1>
+${pip("The real exam starts with a few hands-on tasks: putting steps in order, dragging commands onto jobs, and filling in config lines. These practice tasks work the same way, plus fixing broken config files, building commands from parts, and matching symptoms to causes. Take your time: there is no timer here.",'idle')}
+${Object.keys(DOMAINS).map(d=>{const ts=PBQS.filter(t=>t.d==d);return `<div class="banner pat pat${d} rise" style="--rc:${RC(d)};--i:${k++}">${mon(+d,'idle',64)}<div style="flex:1"><h2>${REGION_NAME[d]}</h2><span class="small">${ts.length} tasks</span></div></div>
+<div class="lablist list rise" style="--rc:${RC(d)};--i:${k++}">${ts.map(t=>{const r=P.pbq[t.id];return `<button class="trow" data-act="px-pbq" data-id="${t.id}">${r&&r.full?px('check',22):px('scroll',22)}<b>${esc(t.t)}<br><span class="small muted" style="font-weight:400">${t.parts.map(p=>(PBQ_KIND[p.k]||p.k)).join(' + ')}${r?` · best ${r.best} of ${t.parts.length}`:''}</span></b></button>`}).join('')}</div>`}).join('')}`}
+  const T=W.T;
+  if(W.end){const n=W.res.filter(Boolean).length,all=n===T.parts.length;return `<div style="--rc:${RC(T.d)}"><div class="victory">${all?'TASK CLEARED!':'TASK DONE'}</div>${say(T.host,all?'Every part right. That is exactly how the exam wants it done.':`${n} of ${T.parts.length} parts right. Read the explanations, then give it another go. You can retry as often as you like.`,all?'happy':'think')}
+<div class="row"><button class="btn" data-act="px-pbq" data-id="${T.id}">Try again</button>${(()=>{const i=PBQS.indexOf(T),nx=PBQS[i+1];return nx?`<button class="btn alt" data-act="px-pbq" data-id="${nx.id}">Next task: ${esc(nx.t)}</button>`:''})()}<button class="btn alt" data-act="px-pbq-menu">All tasks</button></div></div>`}
+  const p=T.parts[W.pi],s=W.st[W.pi];const body=pbqBody(W,p,s);
   const last=W.pi===T.parts.length-1;
   return `<div style="--rc:${RC(T.d)}"><div class="row between rise"><button class="btn alt" data-act="px-pbq-menu">${px('back',16)} All tasks</button><span class="tag">${REGION_NAME[T.d]} · Part ${W.pi+1} of ${T.parts.length}</span></div>
 <h1 class="rise">${esc(T.t)}</h1><div class="row rise" style="flex-wrap:nowrap;align-items:flex-end;gap:10px">${spr(T.host,s.done?(s.ok?'cheer':'think'):'idle',110)}<div style="flex:1">${say(T.host,esc(T.scene),'idle')}</div></div>
-<div class="card titled pbq rise"><span class="wtitle">${({order:'Put in order',match:'Drag and drop',fill:'Fill in the blanks',multi:'Select all that apply'})[p.k]}</span><h2 style="margin-top:0">${esc(p.p)}</h2>${body}
-${s.done?`<div class="box ${s.ok?'why':'trap'}"><b class="l">${s.ok?'Correct!':'Not quite. Here is why'}</b>${esc(p.e)}</div><button class="btn" data-act="${last?'px-pbq-end':'px-pbq-next'}">${last?'See results':'Next part'}</button>`:`<button class="btn" data-act="px-pbq-check">Check my answer</button>`}</div></div>`}
+<div class="card titled pbq rise"><span class="wtitle">${(PBQ_TITLE[p.k]||p.k)}</span><h2 style="margin-top:0">${esc(p.p)}</h2>${body}
+${s.done?`<div class="box ${s.ok?'why':'trap'}"><b class="l">${s.ok?'Correct!':'Not quite. Here is why'}</b>${!s.ok&&s.part>0?`<p class="small" style="margin:0 0 4px">Partial credit: ${Math.round(s.part*100)}% of this part was right. On the real exam, partly right tasks can still earn some points.</p>`:''}${esc(p.e)}</div><button class="btn" data-act="${last?'px-pbq-end':'px-pbq-next'}">${last?'See results':'Next part'}</button>`:`<button class="btn" data-act="px-pbq-check">Check my answer</button>`}</div></div>`}
 /* drag and drop for PBQs (buttons do the same job for keyboard users) */
 let DRG=null;
 document.addEventListener('dragstart',e=>{const li=e.target.closest&&e.target.closest('.pbqorder li[draggable=true]'),ch=e.target.closest&&e.target.closest('.chip');if(li)DRG={k:'o',i:+li.dataset.i};else if(ch)DRG={k:'c',i:+ch.dataset.i};else return;try{e.dataTransfer.setData('text/plain','x');e.dataTransfer.effectAllowed='move'}catch(err){}});

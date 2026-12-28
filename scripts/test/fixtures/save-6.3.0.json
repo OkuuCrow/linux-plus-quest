@@ -1,0 +1,3196 @@
+{
+ "v": 2,
+ "name": "Fixture",
+ "xp": 3060,
+ "lessons": {
+  "fs": 1,
+  "boot": 1,
+  "storage": 1,
+  "proc": 1,
+  "perm": 1,
+  "users": 1,
+  "systemd": 1,
+  "net": 1,
+  "pkg": 1,
+  "sec": 1,
+  "selinux": 1,
+  "script": 1,
+  "auto": 1,
+  "trouble": 1,
+  "logs": 1,
+  "hw": 1,
+  "edit": 1,
+  "arch": 1,
+  "links": 1,
+  "lvm": 1,
+  "virt": 1,
+  "shellenv": 1,
+  "time": 1,
+  "services2": 1,
+  "crypto": 1,
+  "acl": 1,
+  "harden": 1,
+  "git": 1,
+  "iac": 1,
+  "containers": 1,
+  "perf": 1,
+  "nettrouble": 1,
+  "boottrouble": 1,
+  "swap": 1,
+  "raid": 1,
+  "kernel": 1,
+  "devices": 1,
+  "gui": 1,
+  "netcfg": 1,
+  "dns2": 1,
+  "logging": 1,
+  "repos": 1,
+  "auth": 1,
+  "integrity": 1,
+  "bootsec": 1,
+  "collab": 1,
+  "bash2": 1,
+  "text": 1,
+  "k8s": 1,
+  "cicd": 1,
+  "diskfull": 1,
+  "logintrouble": 1,
+  "nettrouble2": 1,
+  "history": 1,
+  "shellpro": 1,
+  "tmux": 1,
+  "sshpro": 1,
+  "regex": 1,
+  "vimpro": 1,
+  "compose": 1
+ },
+ "labs": {
+  "look": {
+   "done": 1
+  },
+  "files": {
+   "done": 1
+  },
+  "perms": {
+   "done": 1
+  },
+  "users": {
+   "done": 1
+  },
+  "pipes": {
+   "done": 1
+  },
+  "svc": {
+   "done": 1
+  },
+  "broken": {
+   "done": 1
+  },
+  "proc": {
+   "done": 1
+  },
+  "storage": {
+   "done": 1
+  },
+  "cron": {
+   "done": 1
+  },
+  "dns": {
+   "done": 1
+  },
+  "links": {
+   "done": 1
+  },
+  "backup": {
+   "done": 1
+  },
+  "env": {
+   "done": 1
+  },
+  "script": {
+   "done": 1
+  },
+  "ssh": {
+   "done": 1
+  },
+  "fw": {
+   "done": 1
+  },
+  "selinux": {
+   "done": 1
+  }
+ },
+ "q": {
+  "Which folder holds most system settings files?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Where are log files usually stored?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is the first process started by the kernel on a systemd system?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You edited /etc/default/grub. What must you do for the change to take effect?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows all block devices, including unmounted ones, as a tree?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which file controls what filesystems mount at boot?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In LVM, what is a Volume Group (VG)?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command sends a polite request for a process to stop?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which package command is for Red Hat family systems?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "A nice value of -20 means the process has...": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A file has permissions 640. What does the group get?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does chmod 755 file set?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Add user alice to the group docker WITHOUT removing her other groups.": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Which file stores the password hashes?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command should you use to edit the sudoers file safely?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You want nginx to start now AND at every boot. Which command?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You edited a systemd unit file. What do you run next?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which command shows which program is listening on which port?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is the default port for SSH?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which setting in /etc/hosts or DNS maps a name to an IP?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "The sticky bit on a shared folder like /tmp does what?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "You added a firewalld rule with --permanent. It is not active yet. Why?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which SSH setting is a good hardening step?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Your SSH private key is rejected for being \"too open\". Fix?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "SELinux blocks a web server from reading files you moved into /var/www. Best fix?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which SELinux mode logs violations but does NOT block them?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool blocks repeated failed logins by banning IPs?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command checks the sshd config for errors without restarting?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does the SUID bit on an executable do?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What must the first line of a bash script be?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does $? hold?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which cron time runs a job at 02:30 every Monday?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which is an agentless automation tool using YAML playbooks?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What is a container image?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which git command saves your staged changes as a snapshot?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which redirect appends to a file instead of overwriting?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool provisions cloud infrastructure from declarative files?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "df -h shows free space, but you can not create files. What else could be full?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A service failed. Which command shows its recent logs?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You can ping an IP but not a name. Likely cause?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows memory use?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "A process uses 100% CPU and will not respond to kill. What next?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is the first step of good troubleshooting?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Boot drops to emergency mode after you edited /etc/fstab. Most likely cause?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "Which command loads a kernel module AND the modules it depends on?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Where do you put a file to stop a module from ever loading?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command lists PCI devices like network and graphics cards?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In vim, how do you quit WITHOUT saving changes?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In vim, which key starts Insert mode so you can type?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Which command creates a gzip-compressed tar archive of /etc?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tar option lists the contents without extracting?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool copies only changed files, making it good for repeated backups?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You delete the original file. What happens to a SOFT link that pointed to it?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which is TRUE about hard links?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command makes a symbolic link called web.conf pointing to /etc/nginx/nginx.conf?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is the correct LVM order?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You ran lvextend but df still shows the old size. What was missed?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Which filesystem can grow but can NOT shrink?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which is a Type 1 (bare-metal) hypervisor?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool configures a cloud VM on its first boot?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which disk image format supports snapshots and is native to QEMU?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which file system is special and shows live kernel and process information?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows how much space each folder uses?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which package tool belongs to openSUSE?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You need to query which installed rpm package owns /etc/ssh/sshd_config. Which command?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "You set NAME=bob in your shell, but a script you run cannot see it. Why?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows where the executable for \"python3\" lives?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You added an alias to ~/.bashrc. How do you use it in the current shell right away?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command sets the time zone on a systemd system?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which port does NTP use?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command permanently changes the system hostname?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which file lists NFS shares a server offers?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What port does HTTPS use by default?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which port does MySQL/MariaDB use by default?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "On Red Hat, the Apache web server service is named...": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "Which tool configures NetworkManager from the command line?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does \"systemctl mask\" do?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which target is the usual default for a server with no graphical desktop?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which systemd feature is the modern alternative to cron?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows when a user's password expires?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which file holds default settings for new users, like password age rules?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What does umask 022 mean for a new file?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Give user bob read and write on report.txt without changing its group. Best tool?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "ls -l shows -rw-rw-r--+ . What does the + mean?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command makes a file so even root cannot change it until undone?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "On Red Hat, which group usually grants sudo rights?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Where are PAM configuration files kept?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which uses ONE shared key for both encrypting and decrypting?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You want to confirm a downloaded ISO was not changed. What do you use?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Which tool encrypts an entire disk partition on Linux?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command checks when a TLS certificate expires?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which daemon records detailed security audit events?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command lists files with the SUID bit set?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "You want SSH to accept keys only. Which setting?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which firewalld command opens port 8080/tcp permanently?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool is the modern replacement for iptables in the kernel?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "An SELinux file label is wrong because the file was MOVED with mv. What is a quick, correct fix?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which command shows SELinux labels on files?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which SELinux setting allows a common change, like letting Apache connect to the network?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which permission should the ~/.ssh folder have?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does \"idempotent\" mean for an Ansible playbook?": {
+   "s": 1,
+   "m": 2,
+   "ok": 0,
+   "fix": 0
+  },
+  "Which file format do Ansible playbooks use?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In podman run -p 8080:80, which port is on the HOST?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "How do you keep a container's data after the container is removed?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which Containerfile/Dockerfile instruction sets the base image?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which command gives you a shell inside a running container named web?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is a big difference between podman and docker?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool orchestrates containers across many hosts?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which git command creates and switches to a new branch named fix?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Which file tells git not to track certain files?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which git command downloads remote changes AND merges them?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In a bash script, what is $#?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which test checks that a FILE exists and is a regular file?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What does this print? for n in 1 2 3; do echo $n; done": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does 2>/dev/null do?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool is used to search and replace text in a stream or file?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command prints only the first field of each line, split on \":\"?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What does && do between two commands?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is a CI/CD pipeline?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A 2-CPU server shows load average 8.0, 7.9, 7.5. What does that suggest?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "top shows high \"wa\". What is the bottleneck?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "A process vanished and dmesg mentions \"Out of memory: Killed process\". What happened?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool shows where along the path packets stop?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "A web app runs, but other machines can not reach it. ss shows 127.0.0.1:8080. Why?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command tests whether TCP port 443 is open on a host?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which tool captures network packets for inspection?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "How do you boot once into rescue mode from GRUB?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "When is it safe to run fsck on a filesystem?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "After resetting the root password with rd.break on RHEL, what must you do?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "A new kernel panics on boot. Fastest way to get running?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Users can log in with SSH but sudo says \"user is not in the sudoers file\". Fix?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "\"Permission denied\" running ./deploy.sh, which you own. Most likely fix?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A service fails after you edited its unit file, and status warns the file changed on disk. Do what?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "A file in /var/www/html gives 403 Forbidden, permissions look correct, SELinux is enforcing. Check next?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows the last 50 lines of the journal and explains errors?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Time on a server is hours wrong and TLS logins fail. What do you check?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command turns on a swap file that is already prepared with mkswap?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What permission should a swap file have?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A lower vm.swappiness value means the kernel will...": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which RAID level gives speed but NO protection against disk failure?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which RAID level is a simple mirror of two disks?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "You have 4 disks and must survive ANY two disks failing. Which level?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Where do you check software RAID health and rebuild progress?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows only the running kernel version?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "You set net.ipv4.ip_forward=1 with sysctl -w. After reboot it is 0 again. Why?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which tool rebuilds third-party kernel modules automatically after a kernel update?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "ls -l /dev/sda starts with b. What does that mean?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Why use UUID= in /etc/fstab instead of /dev/sdb1?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Where do custom udev rules go?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "Which file throws away anything written to it?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which display system is the modern replacement for X11?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which license requires that modified versions you distribute stay open source?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command makes the system boot to a text console by default?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "How many usable host addresses does a /24 network have?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which range is a private IPv4 range?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A server has the address 169.254.12.7. What most likely happened?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is the IPv6 loopback address?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "How many usable hosts does a /30 network give?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which file decides whether /etc/hosts is checked before DNS?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which DNS record maps a name to an IPv6 address?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "Which DNS record type is an alias to another name?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which command resolves a name the same way normal programs do, including /etc/hosts?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "/etc/resolv.conf shows nameserver 127.0.0.53. What is that?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "How do you make the systemd journal keep logs across reboots?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In rsyslog, what does *.* @@logserver:514 mean?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which command shows only error-level messages from the current boot?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Where do dnf repository definition files live?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command undoes a previous dnf transaction?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "The classic order to build software from source is...": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which command stops a Debian package from being upgraded?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "Which protocol is a directory of users and groups, often on port 389?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command gets a Kerberos ticket?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Kerberos logins fail on one server only. A good first check is...": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which service lets Linux use Active Directory or LDAP users and caches logins?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which counts as multi-factor authentication?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool alerts you when system files change compared to a saved baseline?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is a CVE?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which auditctl option watches a file for writes and attribute changes?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool audits a system and suggests hardening steps?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "What does UEFI Secure Boot do?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which chip can store disk encryption keys and unlock LUKS automatically?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Safer way than SUID root to let a program bind to port 80?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "chmod 2770 /srv/team. What does the leading 2 do?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "Which command sets a DEFAULT ACL so new files in /srv/team give the devs group rwx?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "ls -ld shows drwxrws---. What is special?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Which test checks that a string is EMPTY?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which compares two NUMBERS for equality in [ ]?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does set -e do in a bash script?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which keyword ends a case block?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Why write \"$file\" with quotes?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which reads a file line by line in bash?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does awk -F: '{print $1}' /etc/passwd print?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In awk, what is $0?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What does this print? sort names.txt | uniq -c | sort -rn | head -1": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does xargs do?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 0
+  },
+  "In Kubernetes, what keeps a set number of pod copies running?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command creates or updates Kubernetes objects from a file?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Where should a database password for a pod be stored?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What is GitOps?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool reads and filters JSON on the command line?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which is valid YAML for a key with a list?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "df shows /var at 100%. You deleted a huge log, but df still shows 100%. Why?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command empties a log file safely while a service still writes to it?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command finds files bigger than 100 MB on the root filesystem only?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shrinks old journal files to 200 MB in total?": {
+   "s": 1,
+   "m": 1,
+   "ok": 1,
+   "fix": 1
+  },
+  "passwd -S alice shows \"L\". What does that mean?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A user exists but sees \"This account is currently not available.\" Likely cause?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command removes an account expiry date?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command resets failed login counts locked by pam_faillock?": {
+   "s": 1,
+   "m": 2,
+   "ok": 0,
+   "fix": 0
+  },
+  "Small pings work, but large file transfers hang. Suspect...": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Local hosts respond but nothing outside the network does. Suspect...": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "A connection works, then drops, then works again, and another machine has the same address. Problem?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "ip link shows eth0 state DOWN. Fix?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "Who started the Linux kernel, and in what year?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which distro is part of the Red Hat family?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which shortcut searches your command history as you type?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "What does sudo !! do?": {
+   "s": 1,
+   "m": 1,
+   "ok": 0
+  },
+  "What does mkdir -p app/{src,docs} create?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "In tmux, how do you detach and leave the session running?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which file lets you type ssh web instead of ssh -p 2222 admin@10.0.0.5?": {
+   "s": 1,
+   "m": 0,
+   "ok": 1
+  },
+  "Which operator feeds several literal lines into a command as stdin?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "In vim, how do you replace every 'http' with 'https' in the whole file?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "A busy web server logs 'Too many open files'. The service runs under systemd. What do you change?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which instruction should come BEFORE copying your application code in a Containerfile to make rebuilds faster?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which rule lets replies to your own outgoing connections back in through a default-drop firewall?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command safely undoes a commit that has already been pushed to a shared branch?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows which kernel driver each PCI device is using?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "Which command verifies installed RPM files against the package database and reports changes?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which SNMP version adds authentication and encryption?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "A service works with setenforce 0 but fails when SELinux is enforcing. What is the correct next step?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool shows interface errors, drops and overruns?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "What is a 'synthetic' health check?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "f=archive.tar.gz. What does ${f%%.*} print?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "What is the correct OpenTofu workflow for a new project?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "What must the unit file for a systemd mount at /srv/data be named?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "In a plan, what does '-/+' next to a resource mean?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which nmcli command gives connection ens192 the static address 10.0.0.5/24?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Where do you place a private CA certificate on RHEL before running update-ca-trust?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "On RHEL, how should you enable pam_faillock for the system authentication stacks?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command grows a mounted XFS filesystem at /data to fill its enlarged volume?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "What does 'cmd > out.log 2>&1' do?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which statement about ext4 inodes is true?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which standard applies to systems that store or process payment card data?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "In iostat -x output, which column shows the average time each read request takes?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "Which is a GOOD use of AI in Linux administration?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "ls -l shows 's' as the first character. What kind of file is it?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool measures the bandwidth between two Linux hosts?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which tool checks a Linux host against a CIS or STIG profile and produces a report?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which runtime does Kubernetes commonly use under the hood instead of the Docker daemon?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Why does 'sudo echo hi > /root/test' fail with Permission denied?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "What defines a code block, such as the body of an if or a function, in Python?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "A snap update broke an app. Which command goes back to the previous version?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "What is the main security benefit of rootless containers?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "A server gets the address 169.254.33.10 at boot. What do you check first?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "On an Ubuntu server you edited a Netplan file. Which command applies it but rolls back automatically if you lose access?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "A user cannot read /data/team/report.txt even though the file is 644. Which command shows the permissions of every folder in the path?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows the line-by-line differences between two config files, in the format patches use?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "Two containers must reach each other by name. What is the simplest way?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Why is shred unreliable for wiping data on an SSD?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "You need to capture DNS traffic on every interface without slow reverse lookups. Which command?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "A PAM module marked 'requisite' fails. What happens?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command reads the server's firmware tables to show the BIOS version and memory slots?": {
+   "s": 0,
+   "m": 1,
+   "fix": 0
+  },
+  "Why should the state file not be committed to git?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Clients get 'unable to get local issuer certificate' after a certificate renewal. Likely cause?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  },
+  "Which command shows the chain of units that actually delayed reaching the default target at boot?": {
+   "s": 0,
+   "m": 0,
+   "ok": 1
+  }
+ },
+ "cards": {},
+ "badges": {
+  "lvl5": 1798466844151,
+  "final": 1798466844154
+ },
+ "boss": {},
+ "exams": [
+  {
+   "s": 740,
+   "t": 1798466844030
+  }
+ ],
+ "stats": {
+  "cmds": 0,
+  "hints": 0,
+  "cards": 0,
+  "focus": 0,
+  "best": 0
+ },
+ "sr": {
+  "Which folder holds most system settings files?": {
+   "b": 0,
+   "due": 1798467444012
+  },
+  "Where are log files usually stored?": {
+   "b": 1,
+   "due": 1798553244016
+  },
+  "What is the first process started by the kernel on a systemd system?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "You edited /etc/default/grub. What must you do for the change to take effect?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "Which command shows all block devices, including unmounted ones, as a tree?": {
+   "b": 0,
+   "due": 1798467444018
+  },
+  "Which file controls what filesystems mount at boot?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "In LVM, what is a Volume Group (VG)?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "Which command sends a polite request for a process to stop?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "Which package command is for Red Hat family systems?": {
+   "b": 0,
+   "due": 1798467444018
+  },
+  "A nice value of -20 means the process has...": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "A file has permissions 640. What does the group get?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "What does chmod 755 file set?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "Add user alice to the group docker WITHOUT removing her other groups.": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which file stores the password hashes?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "Which command should you use to edit the sudoers file safely?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "You want nginx to start now AND at every boot. Which command?": {
+   "b": 1,
+   "due": 1798553244018
+  },
+  "You edited a systemd unit file. What do you run next?": {
+   "b": 0,
+   "due": 1798467444018
+  },
+  "Which command shows which program is listening on which port?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "What is the default port for SSH?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which setting in /etc/hosts or DNS maps a name to an IP?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "The sticky bit on a shared folder like /tmp does what?": {
+   "b": 0,
+   "due": 1798467444019
+  },
+  "You added a firewalld rule with --permanent. It is not active yet. Why?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which SSH setting is a good hardening step?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Your SSH private key is rejected for being \"too open\". Fix?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "SELinux blocks a web server from reading files you moved into /var/www. Best fix?": {
+   "b": 0,
+   "due": 1798467444019
+  },
+  "Which SELinux mode logs violations but does NOT block them?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which tool blocks repeated failed logins by banning IPs?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which command checks the sshd config for errors without restarting?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "What does the SUID bit on an executable do?": {
+   "b": 0,
+   "due": 1798467444019
+  },
+  "What must the first line of a bash script be?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "What does $? hold?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which cron time runs a job at 02:30 every Monday?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which is an agentless automation tool using YAML playbooks?": {
+   "b": 0,
+   "due": 1798467444019
+  },
+  "What is a container image?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which git command saves your staged changes as a snapshot?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which redirect appends to a file instead of overwriting?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Which tool provisions cloud infrastructure from declarative files?": {
+   "b": 0,
+   "due": 1798467444019
+  },
+  "df -h shows free space, but you can not create files. What else could be full?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "A service failed. Which command shows its recent logs?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "You can ping an IP but not a name. Likely cause?": {
+   "b": 1,
+   "due": 1798553244019
+  },
+  "Which command shows memory use?": {
+   "b": 0,
+   "due": 1798467444020
+  },
+  "A process uses 100% CPU and will not respond to kill. What next?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "What is the first step of good troubleshooting?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Boot drops to emergency mode after you edited /etc/fstab. Most likely cause?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "Which command loads a kernel module AND the modules it depends on?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Where do you put a file to stop a module from ever loading?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Which command lists PCI devices like network and graphics cards?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "In vim, how do you quit WITHOUT saving changes?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "In vim, which key starts Insert mode so you can type?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which command creates a gzip-compressed tar archive of /etc?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Which tar option lists the contents without extracting?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Which tool copies only changed files, making it good for repeated backups?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "You delete the original file. What happens to a SOFT link that pointed to it?": {
+   "b": 0,
+   "due": 1798467444020
+  },
+  "Which is TRUE about hard links?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Which command makes a symbolic link called web.conf pointing to /etc/nginx/nginx.conf?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "What is the correct LVM order?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "You ran lvextend but df still shows the old size. What was missed?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which filesystem can grow but can NOT shrink?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Which is a Type 1 (bare-metal) hypervisor?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Which tool configures a cloud VM on its first boot?": {
+   "b": 1,
+   "due": 1798553244020
+  },
+  "Which disk image format supports snapshots and is native to QEMU?": {
+   "b": 0,
+   "due": 1798467444020
+  },
+  "Which file system is special and shows live kernel and process information?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "Which command shows how much space each folder uses?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which package tool belongs to openSUSE?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "You need to query which installed rpm package owns /etc/ssh/sshd_config. Which command?": {
+   "b": 0,
+   "due": 1798467444021
+  },
+  "You set NAME=bob in your shell, but a script you run cannot see it. Why?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "Which command shows where the executable for \"python3\" lives?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "You added an alias to ~/.bashrc. How do you use it in the current shell right away?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "Which command sets the time zone on a systemd system?": {
+   "b": 0,
+   "due": 1798467444021
+  },
+  "Which port does NTP use?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which command permanently changes the system hostname?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "Which file lists NFS shares a server offers?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "What port does HTTPS use by default?": {
+   "b": 0,
+   "due": 1798467444021
+  },
+  "Which port does MySQL/MariaDB use by default?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "On Red Hat, the Apache web server service is named...": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "Which tool configures NetworkManager from the command line?": {
+   "b": 1,
+   "due": 1798553244021
+  },
+  "What does \"systemctl mask\" do?": {
+   "b": 0,
+   "due": 1798467444021
+  },
+  "Which target is the usual default for a server with no graphical desktop?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which systemd feature is the modern alternative to cron?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which command shows when a user's password expires?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which file holds default settings for new users, like password age rules?": {
+   "b": 0,
+   "due": 1798467444022
+  },
+  "What does umask 022 mean for a new file?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Give user bob read and write on report.txt without changing its group. Best tool?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "ls -l shows -rw-rw-r--+ . What does the + mean?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which command makes a file so even root cannot change it until undone?": {
+   "b": 0,
+   "due": 1798467444022
+  },
+  "On Red Hat, which group usually grants sudo rights?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Where are PAM configuration files kept?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which uses ONE shared key for both encrypting and decrypting?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "You want to confirm a downloaded ISO was not changed. What do you use?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which tool encrypts an entire disk partition on Linux?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which command checks when a TLS certificate expires?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which daemon records detailed security audit events?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which command lists files with the SUID bit set?": {
+   "b": 0,
+   "due": 1798467444022
+  },
+  "You want SSH to accept keys only. Which setting?": {
+   "b": 1,
+   "due": 1798553244022
+  },
+  "Which firewalld command opens port 8080/tcp permanently?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Which tool is the modern replacement for iptables in the kernel?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "An SELinux file label is wrong because the file was MOVED with mv. What is a quick, correct fix?": {
+   "b": 0,
+   "due": 1798467444023
+  },
+  "Which command shows SELinux labels on files?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which SELinux setting allows a common change, like letting Apache connect to the network?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which permission should the ~/.ssh folder have?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "What does \"idempotent\" mean for an Ansible playbook?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "Which file format do Ansible playbooks use?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "In podman run -p 8080:80, which port is on the HOST?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "How do you keep a container's data after the container is removed?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which Containerfile/Dockerfile instruction sets the base image?": {
+   "b": 0,
+   "due": 1798467444023
+  },
+  "Which command gives you a shell inside a running container named web?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "What is a big difference between podman and docker?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which tool orchestrates containers across many hosts?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which git command creates and switches to a new branch named fix?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which file tells git not to track certain files?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which git command downloads remote changes AND merges them?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "In a bash script, what is $#?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which test checks that a FILE exists and is a regular file?": {
+   "b": 0,
+   "due": 1798467444023
+  },
+  "What does this print? for n in 1 2 3; do echo $n; done": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "What does 2>/dev/null do?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which tool is used to search and replace text in a stream or file?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "Which command prints only the first field of each line, split on \":\"?": {
+   "b": 0,
+   "due": 1798467444023
+  },
+  "What does && do between two commands?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "What is a CI/CD pipeline?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "A 2-CPU server shows load average 8.0, 7.9, 7.5. What does that suggest?": {
+   "b": 1,
+   "due": 1798553244023
+  },
+  "top shows high \"wa\". What is the bottleneck?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "A process vanished and dmesg mentions \"Out of memory: Killed process\". What happened?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which tool shows where along the path packets stop?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "A web app runs, but other machines can not reach it. ss shows 127.0.0.1:8080. Why?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which command tests whether TCP port 443 is open on a host?": {
+   "b": 0,
+   "due": 1798467444024
+  },
+  "Which tool captures network packets for inspection?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "How do you boot once into rescue mode from GRUB?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "When is it safe to run fsck on a filesystem?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "After resetting the root password with rd.break on RHEL, what must you do?": {
+   "b": 0,
+   "due": 1798467444024
+  },
+  "A new kernel panics on boot. Fastest way to get running?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Users can log in with SSH but sudo says \"user is not in the sudoers file\". Fix?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "\"Permission denied\" running ./deploy.sh, which you own. Most likely fix?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "A service fails after you edited its unit file, and status warns the file changed on disk. Do what?": {
+   "b": 0,
+   "due": 1798467444024
+  },
+  "A file in /var/www/html gives 403 Forbidden, permissions look correct, SELinux is enforcing. Check next?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which command shows the last 50 lines of the journal and explains errors?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Time on a server is hours wrong and TLS logins fail. What do you check?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which command turns on a swap file that is already prepared with mkswap?": {
+   "b": 0,
+   "due": 1798467444024
+  },
+  "What permission should a swap file have?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "A lower vm.swappiness value means the kernel will...": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which RAID level gives speed but NO protection against disk failure?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which RAID level is a simple mirror of two disks?": {
+   "b": 0,
+   "due": 1798467444024
+  },
+  "You have 4 disks and must survive ANY two disks failing. Which level?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Where do you check software RAID health and rebuild progress?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "Which command shows only the running kernel version?": {
+   "b": 1,
+   "due": 1798553244024
+  },
+  "You set net.ipv4.ip_forward=1 with sysctl -w. After reboot it is 0 again. Why?": {
+   "b": 0,
+   "due": 1798467444025
+  },
+  "Which tool rebuilds third-party kernel modules automatically after a kernel update?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "ls -l /dev/sda starts with b. What does that mean?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Why use UUID= in /etc/fstab instead of /dev/sdb1?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Where do custom udev rules go?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which file throws away anything written to it?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Which display system is the modern replacement for X11?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Which license requires that modified versions you distribute stay open source?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Which command makes the system boot to a text console by default?": {
+   "b": 0,
+   "due": 1798467444025
+  },
+  "How many usable host addresses does a /24 network have?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Which range is a private IPv4 range?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "A server has the address 169.254.12.7. What most likely happened?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "What is the IPv6 loopback address?": {
+   "b": 0,
+   "due": 1798467444025
+  },
+  "How many usable hosts does a /30 network give?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Which file decides whether /etc/hosts is checked before DNS?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Which DNS record maps a name to an IPv6 address?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "Which DNS record type is an alias to another name?": {
+   "b": 0,
+   "due": 1798467444025
+  },
+  "Which command resolves a name the same way normal programs do, including /etc/hosts?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "/etc/resolv.conf shows nameserver 127.0.0.53. What is that?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "How do you make the systemd journal keep logs across reboots?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "In rsyslog, what does *.* @@logserver:514 mean?": {
+   "b": 0,
+   "due": 1798467444025
+  },
+  "Which command shows only error-level messages from the current boot?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Where do dnf repository definition files live?": {
+   "b": 1,
+   "due": 1798553244025
+  },
+  "Which command undoes a previous dnf transaction?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "The classic order to build software from source is...": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "Which command stops a Debian package from being upgraded?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "Which protocol is a directory of users and groups, often on port 389?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Which command gets a Kerberos ticket?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Kerberos logins fail on one server only. A good first check is...": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "Which service lets Linux use Active Directory or LDAP users and caches logins?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Which counts as multi-factor authentication?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Which tool alerts you when system files change compared to a saved baseline?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "What is a CVE?": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "Which auditctl option watches a file for writes and attribute changes?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Which tool audits a system and suggests hardening steps?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "What does UEFI Secure Boot do?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Which chip can store disk encryption keys and unlock LUKS automatically?": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "Safer way than SUID root to let a program bind to port 80?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "chmod 2770 /srv/team. What does the leading 2 do?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "Which command sets a DEFAULT ACL so new files in /srv/team give the devs group rwx?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "ls -ld shows drwxrws---. What is special?": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "Which test checks that a string is EMPTY?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "Which compares two NUMBERS for equality in [ ]?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "What does set -e do in a bash script?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which keyword ends a case block?": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "Why write \"$file\" with quotes?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "Which reads a file line by line in bash?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "What does awk -F: '{print $1}' /etc/passwd print?": {
+   "b": 1,
+   "due": 1798553244026
+  },
+  "In awk, what is $0?": {
+   "b": 0,
+   "due": 1798467444026
+  },
+  "What does this print? sort names.txt | uniq -c | sort -rn | head -1": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "What does xargs do?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "In Kubernetes, what keeps a set number of pod copies running?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which command creates or updates Kubernetes objects from a file?": {
+   "b": 0,
+   "due": 1798467444027
+  },
+  "Where should a database password for a pod be stored?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "What is GitOps?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which tool reads and filters JSON on the command line?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which is valid YAML for a key with a list?": {
+   "b": 0,
+   "due": 1798467444027
+  },
+  "df shows /var at 100%. You deleted a huge log, but df still shows 100%. Why?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Which command empties a log file safely while a service still writes to it?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which command finds files bigger than 100 MB on the root filesystem only?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which command shrinks old journal files to 200 MB in total?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "passwd -S alice shows \"L\". What does that mean?": {
+   "b": 2,
+   "due": 1798639644030
+  },
+  "A user exists but sees \"This account is currently not available.\" Likely cause?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which command removes an account expiry date?": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "Which command resets failed login counts locked by pam_faillock?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "Small pings work, but large file transfers hang. Suspect...": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Local hosts respond but nothing outside the network does. Suspect...": {
+   "b": 2,
+   "due": 1798639644029
+  },
+  "A connection works, then drops, then works again, and another machine has the same address. Problem?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "ip link shows eth0 state DOWN. Fix?": {
+   "b": 0,
+   "due": 1798467444027
+  },
+  "Who started the Linux kernel, and in what year?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which distro is part of the Red Hat family?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which shortcut searches your command history as you type?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "What does sudo !! do?": {
+   "b": 0,
+   "due": 1798467444027
+  },
+  "What does mkdir -p app/{src,docs} create?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "In tmux, how do you detach and leave the session running?": {
+   "b": 1,
+   "due": 1798553244027
+  },
+  "Which file lets you type ssh web instead of ssh -p 2222 admin@10.0.0.5?": {
+   "b": 1,
+   "due": 1798553244028
+  },
+  "Which operator feeds several literal lines into a command as stdin?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "In vim, how do you replace every 'http' with 'https' in the whole file?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "A busy web server logs 'Too many open files'. The service runs under systemd. What do you change?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which instruction should come BEFORE copying your application code in a Containerfile to make rebuilds faster?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which rule lets replies to your own outgoing connections back in through a default-drop firewall?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which command safely undoes a commit that has already been pushed to a shared branch?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which command shows which kernel driver each PCI device is using?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "Which command verifies installed RPM files against the package database and reports changes?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which SNMP version adds authentication and encryption?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "A service works with setenforce 0 but fails when SELinux is enforcing. What is the correct next step?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which tool shows interface errors, drops and overruns?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "What is a 'synthetic' health check?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "f=archive.tar.gz. What does ${f%%.*} print?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "What is the correct OpenTofu workflow for a new project?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "What must the unit file for a systemd mount at /srv/data be named?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "In a plan, what does '-/+' next to a resource mean?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which nmcli command gives connection ens192 the static address 10.0.0.5/24?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Where do you place a private CA certificate on RHEL before running update-ca-trust?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "On RHEL, how should you enable pam_faillock for the system authentication stacks?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which command grows a mounted XFS filesystem at /data to fill its enlarged volume?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "What does 'cmd > out.log 2>&1' do?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which statement about ext4 inodes is true?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which standard applies to systems that store or process payment card data?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "In iostat -x output, which column shows the average time each read request takes?": {
+   "b": 0,
+   "due": 1798467444029
+  },
+  "Which is a GOOD use of AI in Linux administration?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "ls -l shows 's' as the first character. What kind of file is it?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which tool measures the bandwidth between two Linux hosts?": {
+   "b": 1,
+   "due": 1798553244029
+  },
+  "Which tool checks a Linux host against a CIS or STIG profile and produces a report?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which runtime does Kubernetes commonly use under the hood instead of the Docker daemon?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Why does 'sudo echo hi > /root/test' fail with Permission denied?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "What defines a code block, such as the body of an if or a function, in Python?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "A snap update broke an app. Which command goes back to the previous version?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "What is the main security benefit of rootless containers?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "A server gets the address 169.254.33.10 at boot. What do you check first?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "On an Ubuntu server you edited a Netplan file. Which command applies it but rolls back automatically if you lose access?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "A user cannot read /data/team/report.txt even though the file is 644. Which command shows the permissions of every folder in the path?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which command shows the line-by-line differences between two config files, in the format patches use?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "Two containers must reach each other by name. What is the simplest way?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Why is shred unreliable for wiping data on an SSD?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "You need to capture DNS traffic on every interface without slow reverse lookups. Which command?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "A PAM module marked 'requisite' fails. What happens?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which command reads the server's firmware tables to show the BIOS version and memory slots?": {
+   "b": 0,
+   "due": 1798467444030
+  },
+  "Why should the state file not be committed to git?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Clients get 'unable to get local issuer certificate' after a certificate renewal. Likely cause?": {
+   "b": 1,
+   "due": 1798553244030
+  },
+  "Which command shows the chain of units that actually delayed reaching the default target at boot?": {
+   "b": 1,
+   "due": 1798553244030
+  }
+ },
+ "pbq": {
+  "disk": {
+   "best": 2,
+   "full": true
+  },
+  "fw": {
+   "best": 1
+  }
+ },
+ "rush": {
+  "best": 0,
+  "clears": 0
+ },
+ "rt": {
+  "day": "2026-12-28",
+  "done": {},
+  "cards": 0
+ },
+ "story": {},
+ "ev": {
+  "winter": {
+   "n": 237,
+   "got": 1
+  }
+ },
+ "runes": {},
+ "set": {
+  "size": 1,
+  "font": "book",
+  "theme": "auto",
+  "fx": "full",
+  "sound": false,
+  "focusMin": 25,
+  "breakMin": 5,
+  "quiet": true,
+  "routine": false,
+  "nudge": false,
+  "voice": false,
+  "adaptive": true,
+  "lab3d": true,
+  "fontV": 2
+ },
+ "bits": 838,
+ "tix": 4,
+ "shards": 0,
+ "own": {
+  "frostcrown": 1
+ },
+ "wear": {},
+ "face": {},
+ "title": null,
+ "term": "def",
+ "pity": {
+  "e": 0,
+  "l": 0
+ },
+ "pulls": 0,
+ "daily": {
+  "date": "2026-12-28",
+  "qs": [
+   {
+    "k": "steps",
+    "t": "Finish 6 lab steps",
+    "n": 6,
+    "p": 0,
+    "done": 0
+   },
+   {
+    "k": "arcade",
+    "t": "Win 2 Training Hall drills",
+    "n": 2,
+    "p": 0,
+    "done": 0
+   },
+   {
+    "k": "bonus",
+    "t": "Do anything in Tinker's Wilds",
+    "n": 1,
+    "p": 0,
+    "done": 0
+   }
+  ],
+  "all": 0
+ },
+ "streak": {
+  "n": 1,
+  "last": "2026-12-28",
+  "best": 1,
+  "shields": 2
+ },
+ "aff": {},
+ "affL": {},
+ "sets": {},
+ "lucky": 0,
+ "ach": {},
+ "six": {
+  "log": {
+   "2026-12-28": {
+    "q": 310,
+    "ok": 237,
+    "les": 0,
+    "lab": 0,
+    "tk": 0,
+    "pbq": 0
+   }
+  },
+  "obj": {
+   "1.1": {
+    "r": 18,
+    "w": 5,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "2.3": {
+    "r": 12,
+    "w": 2,
+    "recent": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "1.3": {
+    "r": 19,
+    "w": 7,
+    "recent": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "2.4": {
+    "r": 6,
+    "w": 5,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "2.1": {
+    "r": 18,
+    "w": 7,
+    "recent": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "2.2": {
+    "r": 8,
+    "w": 5,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "3.3": {
+    "r": 16,
+    "w": 5,
+    "recent": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   },
+   "2.5": {
+    "r": 6,
+    "w": 4,
+    "recent": [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "1.4": {
+    "r": 22,
+    "w": 2,
+    "recent": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "3.2": {
+    "r": 7,
+    "w": 0,
+    "recent": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "4.2": {
+    "r": 13,
+    "w": 3,
+    "recent": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   },
+   "4.1": {
+    "r": 11,
+    "w": 7,
+    "recent": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "2.6": {
+    "r": 11,
+    "w": 1,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "4.4": {
+    "r": 6,
+    "w": 1,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "5.1": {
+    "r": 6,
+    "w": 2,
+    "recent": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "1.2": {
+    "r": 3,
+    "w": 3,
+    "recent": [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   "1.5": {
+    "r": 14,
+    "w": 6,
+    "recent": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "1.6": {
+    "r": 3,
+    "w": 0,
+    "recent": [
+     1,
+     1,
+     1
+    ]
+   },
+   "1.7": {
+    "r": 1,
+    "w": 1,
+    "recent": [
+     1,
+     0
+    ]
+   },
+   "3.1": {
+    "r": 12,
+    "w": 2,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "3.5": {
+    "r": 6,
+    "w": 2,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "5.4": {
+    "r": 3,
+    "w": 2,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   },
+   "3.6": {
+    "r": 5,
+    "w": 1,
+    "recent": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "5.5": {
+    "r": 2,
+    "w": 0,
+    "recent": [
+     1,
+     1
+    ]
+   },
+   "5.3": {
+    "r": 3,
+    "w": 0,
+    "recent": [
+     1,
+     1,
+     1
+    ]
+   },
+   "5.2": {
+    "r": 2,
+    "w": 0,
+    "recent": [
+     1,
+     1
+    ]
+   },
+   "4.5": {
+    "r": 1,
+    "w": 0,
+    "recent": [
+     1
+    ]
+   },
+   "4.3": {
+    "r": 1,
+    "w": 0,
+    "recent": [
+     1
+    ]
+   }
+  },
+  "ldate": {},
+  "journal": [],
+  "packs": [],
+  "friends": [],
+  "plan": null,
+  "pet": {
+   "credit": 1,
+   "name": "Pebble",
+   "lastDay": "2026-12-28"
+  },
+  "tk": {},
+  "camp": {},
+  "kits": {},
+  "rh": {},
+  "exams": [
+   {
+    "at": "2026-12-28",
+    "total": 90,
+    "correct": 72,
+    "scaled": 740,
+    "byDomain": {
+     "1": [
+      21,
+      29
+     ],
+     "2": [
+      16,
+      22
+     ],
+     "3": [
+      14,
+      15
+     ],
+     "4": [
+      11,
+      13
+     ],
+     "5": [
+      10,
+      11
+     ]
+    },
+    "seconds": 0
+   }
+  ],
+  "dacc": {
+   "1": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "2": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "3": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "4": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "5": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "6": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "dev": "5ad12c8d-7a13-43cb-bf78-973c2fc1a481",
+  "since": "2026-12-28"
+ }
+}
