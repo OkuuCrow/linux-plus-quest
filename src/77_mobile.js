@@ -1,3 +1,4 @@
+const APPVER='7.0.0';
 /* ==== 7.0 Phase 6: phones ====
    One download helper for every file the app makes (save files, cheat sheets, progress files, CSV), which picks
    the right way for each place the app runs: the Android app (Capacitor Filesystem + Share), the claude.ai viewer

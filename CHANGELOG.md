@@ -1,5 +1,42 @@
 # Changelog
 
+## 7.0.0 — 2026-12-28
+
+The roadmap release: exam realism, real Linux, deep study everywhere, comfort settings, classroom mode and phones.
+
+### Exam realism
+- **Exam day simulator**: 3 hands-on tasks first, then 87 multiple-choice questions; navigator grid, flag for review, cross-out, review screen, autosave and resume; standard, 1.5x, 2x or untimed; results with an estimated scaled score, domain breakdown, weakest objectives and every missed question explained. Settings in `EXAM_CFG`, checked against CompTIA's published numbers (up to 90 questions, 90 minutes, 720 on 100 to 900).
+- **Forms A, B and C**: three fixed 90-item exams weighted by domain, with no overlap (`scripts/make-forms.js`).
+- **Read the Signs**: 79 output drills across all 29 objectives, with an optional evidence step; a Training Hall station and a screen by objective.
+- **Hands-on tasks**: 25 new (40 in total) with three new kinds: Fix the file, Build the rule, Match symptom to cause. Partial credit everywhere.
+
+### Labs
+- **Real Linux (beta)**: a real Alpine Linux kernel and shell boot inside the app in the v86 emulator, with an xterm.js terminal. Falls back to the simulator where WebAssembly or the files are not available.
+- **12 new labs** (62 in total): sysctl, SELinux booleans, nice/renice, XFS data disk, offboarding, sudo drop-in, chrony, gpasswd, logrotate, umask, at, grubby. The simulator learned the commands they need.
+
+### Deep study
+- Deep dives for the remaining 60 lessons (38 Wilds, 14 Enterprise, 8 RHCSA starter). Every lesson has one now.
+- Deep-dive "Check yourself" cards join spaced review (Again, Good, Easy) with a daily cap for new cards.
+- Printable cheat sheets for every domain, Good to know, Enterprise and RHCSA.
+
+### Comfort
+- Line spacing, letter spacing, OpenDyslexic, high contrast, One thing on screen.
+- "How sure were you?" confidence rating; lucky guesses return tomorrow.
+- Just one card.
+
+### Classroom and distribution
+- Classroom mode with no server: class codes, student progress files, a teacher dashboard and CSV export.
+- Installable web app for GitHub Pages (manifest, service worker, iOS Home Screen tags), with a Pages workflow.
+- Android app with Capacitor (back button, saving through the Share sheet) and a workflow that builds a debug APK on every push and a signed release on tags when the signing secrets exist.
+- AppImage target, Flatpak manifest and workflow, AUR `-bin` PKGBUILD, docs/PACKAGING.md and docs/MOBILE.md.
+- Mobile layout pass.
+
+### Tests
+- `npm test`: syntax and duplicate names, content validation (now including drills, forms and every lesson's deep dive), every lab step, every hands-on task played, a full Exam day sitting with a restart, the 7.0 features, the Android bridge, a jsdom smoke test with a 6.3.0 save, the Electron crawler, a Real Linux boot, and the offline web app. Runs in GitHub Actions.
+
+### Fixes
+- The swap lab's last step passed too early (found by the new lab test).
+
 ## 6.3.0 — 2026-12-26
 
 More good-to-know content in Tinker's Wilds.

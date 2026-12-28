@@ -12,8 +12,8 @@ setups.push(...EXTRA);if(process.env.CRAWL_ONLY)setups.splice(0,setups.length,..
 const SKIP=/reset-yes|backup|restore|ar-dstart|focus|px-savefile|px-loadfile|px-kitdl|px-cfsolo|px-cfmerge|px-reportimg|px-pkexport|px-pkimport|px-speak|px-cheatprint|px-cheatdl|px-rvmstart/;let total=0;
 for(const s of setups){await js(s);await sl(250);const n=await js(`document.querySelectorAll('#app [data-act],#app [data-go]').length`);
   for(let i=0;i<Math.min(n,60);i++){await js(`try{closeModal()}catch(e){};${s}`);await sl(60);
-    const r=await js(`(()=>{const b=[...document.querySelectorAll('#app [data-act],#app [data-go]')][${i}];if(!b)return 'none';const a=b.dataset.act||('go:'+b.dataset.go);if(${SKIP}.test(a))return 'skip '+a;try{b.click()}catch(e){__errs.push(a+': '+e.message)}return a})()`);total++;
+    const r=await js(`(()=>{const b=[...document.querySelectorAll('#app [data-act],#app [data-go]')][${i}];if(!b)return 'none';const a=b.dataset.act||('go:'+b.dataset.go);if(${SKIP}.test(a))return 'skip '+a;try{if(typeof b.click==='function')b.click();else b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}catch(e){__errs.push(a+': '+e.message)}return a})()`);total++;
     await sl(40);const errs=await js(`__errs.splice(0)`);if(errs&&errs.length)console.log('BUG',s,'->',r,JSON.stringify(errs).slice(0,300))}}
 // modal buttons too
-await js(`doPull(10)`);await sl(500);await js(`[...document.querySelectorAll('.modal [data-act]')].forEach(b=>{if(!/reset/.test(b.dataset.act))try{b.click()}catch(e){__errs.push(e.message)}})`);await sl(300);
+await js(`doPull(10)`);await sl(500);await js(`[...document.querySelectorAll('.modal [data-act]')].forEach(b=>{if(!/reset/.test(b.dataset.act))try{if(typeof b.click==='function')b.click();else b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}catch(e){__errs.push(e.message)}})`);await sl(300);
 console.log('LOG clicked',total,'remaining errors',JSON.stringify(await js('__errs')));app.quit()});

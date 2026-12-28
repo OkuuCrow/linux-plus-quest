@@ -5,9 +5,9 @@
 **A traditional fantasy RPG for passing the CompTIA Linux+ (XK0-006) exam.**
 Read short lessons, fight tactical quiz battles, clear terminal dungeons, sharpen up in the Training Hall and open treasure chests, guided by a party of animated 3D heroes.
 
-![Version](https://img.shields.io/badge/version-6.3.0-c9a44c?style=flat-square)
+![Version](https://img.shields.io/badge/version-7.0.0-c9a44c?style=flat-square)
 ![Exam](https://img.shields.io/badge/CompTIA-Linux%2B%20XK0--006-6e1f26?style=flat-square)
-![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Web-35543a?style=flat-square)
+![Platforms](https://img.shields.io/badge/platforms-Debian%20%7C%20Fedora%20%7C%20Arch%20%7C%20Windows%20%7C%20Android%20%7C%20iOS%20%7C%20Web-35543a?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-4f331f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-555?style=flat-square)
 
@@ -29,6 +29,59 @@ Most certification prep is a wall of text and a timer. Linux+ Quest is built for
 - **Rewards that bring you back.** EXP, levels, daily bounties, streaks with shields, combo fever and treasure chests full of collectibles.
 - **No shame mechanics.** Missed a day? A streak shield covers it. Wrong answer? You get the explanation, not a penalty.
 - **Calm mode.** One switch stops all motion. Text size, font and colors are adjustable too.
+
+---
+
+## New in 7.0: exam realism, real Linux, comfort and phones
+
+7.0 follows the roadmap in six phases. Totals: **159 lessons, every one with a deep dive** (plus the 8 RHCSA starter lessons), **690 questions** (474 in the exam domains, 79 of them output drills), **62 labs**, **40 hands-on tasks** and three fixed practice exam forms.
+
+### Exam day simulator
+- A full practice exam that looks and feels like the real one: **3 hands-on tasks first, then 87 multiple-choice questions**, a clock, a navigator grid, **flag for review**, **cross out options**, and a review screen before you submit.
+- **Standard time, time and a half, double time, or untimed**, for anyone with exam accommodations.
+- **Forms A, B and C**: three fixed 90-item exams weighted like XK0-006, with no question in two forms, so your scores are comparable. Or take a freshly shuffled mixed exam.
+- Results with an estimated score on the 100 to 900 scale (720 passes), a breakdown by domain, the weakest objectives with a Practice button, and every missed question with its explanation and "Why not the others?".
+- **Autosave and resume**: close the app mid-exam and carry on later from the same item, with the same answers. The clock pauses while it is closed.
+- The exam settings live in one place (`EXAM_CFG`) and match CompTIA's published numbers (checked December 2026).
+
+### Read the Signs: output drills
+- **79 drills** across all 29 objectives: real-looking command output (journalctl, ss, df, lsblk, ip, sestatus, top, dmesg and more) with one question.
+- After answering, an optional **evidence step** asks you to tap the lines that prove the answer, the way you would on a real server.
+- A Training Hall station, a Read the Signs screen by objective, and drills mixed into region battles (both can be switched off).
+
+### 40 hands-on tasks, with partial credit
+- 25 new tasks with three new kinds: **Fix the file** (rewrite the broken lines of fstab, a unit file, sshd_config, a cron file, a script), **Build the rule** (pick each part of a command and watch it assemble) and **Match symptom to cause**.
+- Every task now shows **partial credit**, and the Exam day simulator scores tasks the same way.
+- Everything works with a keyboard and a screen reader, as well as with drag and drop.
+
+### Real Linux (beta)
+- **A real Linux kernel boots inside the app** (Alpine Linux 32-bit with BusyBox and Bash, in the v86 emulator), with a proper terminal. No network, nothing can touch your computer, and a reload gives you a fresh machine. It boots in about 15 seconds on a normal laptop.
+- Tap-to-type practice commands for files, users, text tools, processes and archives. The simulator labs stay for systemd, firewalld, SELinux and LVM.
+
+### 12 new labs (62 in total)
+Kernel tuning with sysctl, SELinux booleans, nice and renice, a new XFS data disk, offboarding a contractor, limited sudo with a checked drop-in, time sync with chrony, delegated group admins with gpasswd, logrotate, umask, one-off jobs with at, and kernel boot options with grubby.
+
+### Deep study everywhere
+- **Deep dives for the last 60 lessons**: 38 Tinker's Wilds lessons, 14 Enterprise lessons and the 8 RHCSA starter lessons. Every lesson in the game now has one.
+- **Deep-dive cards**: the "Check yourself" cards of lessons you finish join spaced review (again, good, easy), with a daily limit for new cards.
+- **Cheat sheets**: one printable page per domain with the key commands and the biggest trap of every lesson. Print or save as PDF on desktop, or download it.
+
+### Comfort
+- **Line spacing**, **letter spacing**, the **OpenDyslexic** font, **high contrast**, and **One thing on screen** (hides the menu, characters and decorations).
+- **How sure were you?** After a battle answer, tap Sure, Think so or Guessed: lucky guesses come back tomorrow, and confident misses are noted.
+- **Just one card**: one question and you are done, for days when a battle is too much.
+
+### Classroom, with no server
+- Teachers make a class code, students join it and send a small progress file, and the teacher loads the files into a dashboard (by domain, exams, labs, weakest area) and exports a CSV. Nothing leaves a device unless someone sends a file. The CertForge export is unchanged.
+
+### Phones and more ways to install
+- **iPhone and iPad**: the GitHub Pages build is an installable web app. Add it to your Home Screen from Safari; it works offline after the first visit.
+- **Android**: an APK built with Capacitor, with the Android back button and saving through the Share sheet.
+- **AppImage**, a **Flatpak** manifest and an **AUR** `-bin` package join the .deb, .rpm, Arch, Windows and web builds.
+- A mobile layout pass: wide terminals and tables scroll inside their cards instead of stretching the page.
+
+### Under the hood
+- A permanent test suite (`npm test`): content validation, every lab, every hands-on task played, a full Exam day sitting with a mid-exam restart, the 7.0 features, the Android bridge, a jsdom smoke test with an old save, the Electron crawler, a Real Linux boot and the offline web app. It runs in GitHub Actions on every push.
 
 ---
 
@@ -273,6 +326,36 @@ The whole interface was redesigned in the spirit of classic Final Fantasy, Drago
 
 ## Screenshots
 
+### New in 7.0
+
+| Exam day | A hands-on task in the exam |
+|:---:|:---:|
+| ![The Exam day screen with time options and the three exam forms](docs/screenshots/50-exam-day.png) | ![Item 1 of 90: a hands-on task to put disk steps in order, with the clock and navigator buttons](docs/screenshots/51-exam-day-task.png) |
+| **A realistic practice exam** with extra-time options and three fixed forms. | **Hands-on tasks first**, like the real exam, with partial credit. |
+
+| Navigator and flags | Exam results |
+|:---:|:---:|
+| ![The 90-item navigator grid with answered and flagged items above a multiple-choice question with cross-out buttons](docs/screenshots/52-exam-day-navigator.png) | ![An estimated score of 583 with bars by domain and the objectives to study next](docs/screenshots/53-exam-day-result.png) |
+| **Jump anywhere, flag, cross out.** | **Score, domains and what to study next.** |
+
+| Read the Signs | Fix the file |
+|:---:|:---:|
+| ![A drill showing ping output with an evidence step asking which lines prove the answer](docs/screenshots/54-read-the-signs.png) | ![A broken SSH drop-in file with one line open for editing](docs/screenshots/55-fix-the-file.png) |
+| **Output drills** with an evidence step. | **Rewrite the broken lines** of a real config file. |
+
+| Real Linux | Classroom |
+|:---:|:---:|
+| ![A real Linux kernel booted inside the app, with a terminal](docs/screenshots/59-real-linux.png) | ![A teacher dashboard with four students and their results by domain](docs/screenshots/61-classroom.png) |
+| **A real kernel and shell** inside the app. | **A class dashboard** from progress files, with CSV export. |
+
+| Build the rule | On a phone |
+|:---:|:---:|
+| ![Dropdowns that assemble a semanage port command](docs/screenshots/56-build-the-rule.png) | ![Exam day navigator on a phone](docs/screenshots/m-52-exam-day-navigator.png) ![A drill on a phone](docs/screenshots/m-54-read-the-signs.png) |
+
+More 7.0 screens: [deep-dive cards](docs/screenshots/57-deep-cards.png), [cheat sheets](docs/screenshots/58-cheat-sheet.png), [a new lab](docs/screenshots/60-new-labs.png), [comfort settings](docs/screenshots/62-comfort-settings.png), [install on your phone](docs/screenshots/63-install.png).
+
+### The game
+
 | Camp | Your party on stage |
 |:---:|:---:|
 | ![Camp: Pip's dialog window, a wooden quest board with pinned notices, and the adventurer ledger](docs/screenshots/01-camp.png) | ![The seven guardians standing on a red carpet stage with name plates and readiness bars](docs/screenshots/02-party-stage.png) |
@@ -397,13 +480,16 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_6.3.0_amd64.deb` | `sudo apt install ./linux-plus-quest_6.3.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-6.3.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-6.3.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-6.3.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-6.3.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-6.3.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-6.3.0-x86_64.pkg.tar.xz` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-6.3.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-6.3.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser | `linux-plus-quest-web-6.3.0.html` | Open the file in a browser. |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_7.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_7.0.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-7.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-7.0.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-7.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-7.0.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-7.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-7.0.0-x86_64.pkg.tar.xz` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-7.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-7.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any Linux (AppImage) | `Linux-Plus-Quest-7.0.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-7.0.0-x86_64.AppImage && ./Linux-Plus-Quest-7.0.0-x86_64.AppImage` (if it was built for the release; see the release notes) |
+| Android | `linux-plus-quest-7.0.0.apk` | Built by the Android workflow. Open the file and allow your browser to install apps. |
+| iPhone, iPad | (website) | Open the GitHub Pages site in Safari, tap Share, then Add to Home Screen. See [docs/MOBILE.md](docs/MOBILE.md). |
+| Any browser | `linux-plus-quest-web-7.0.0.html` | Open the file in a browser. Real Linux needs the `vm/` folder next to it, so it is not available in this single file. |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. The repo includes a ready-made signing workflow; see [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -412,7 +498,7 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 The release includes a native pacman package. Install it with:
 
 ```bash
-sudo pacman -U ./linux-plus-quest-6.3.0-x86_64.pkg.tar.xz
+sudo pacman -U ./linux-plus-quest-7.0.0-x86_64.pkg.tar.xz
 linux-plus-quest        # or find "Linux+ Quest" in your app menu
 ```
 
@@ -428,6 +514,8 @@ makepkg -si
 
 Your progress is saved on your device. Use **Options, Save crystal** to copy a backup code you can restore on another computer.
 
+Other packages: a [Flatpak manifest](packaging/flatpak/) and an [AUR `-bin` PKGBUILD](packaging/aur/PKGBUILD). See [docs/PACKAGING.md](docs/PACKAGING.md) for how every format is built and what each one needs.
+
 ---
 
 ## Controls
@@ -442,13 +530,21 @@ Your progress is saved on your device. Use **Options, Save crystal** to copy a b
 | `Tab` | Complete a command or path in the terminal |
 | `Tab` (Quick Draw) | Pass on a task |
 | `Esc` | Close a pop-up |
+| `1` – `4`, `F`, `←` `→` (Exam day) | Answer, flag, previous and next item |
+| `Space`, `1` `2` `3` (deep-dive cards) | Show the answer; Again, Good, Easy |
 
 The **Focus** button under the menu starts a quiet study timer. Finishing a session earns 30 EXP.
 
 ### Comfort options
 
 - **Text size:** Smaller, Normal, Larger, Largest
-- **Font:** Book serif (Alegreya), Easy-to-read (Atkinson Hyperlegible, designed for low vision readers) or your system font
+- **Font:** Book serif (Alegreya), Easy-to-read (Atkinson Hyperlegible, designed for low vision readers), OpenDyslexic, or your system font
+- **Line and letter spacing:** Normal, roomy or extra roomy lines; normal, wider or widest letters
+- **High contrast** and **One thing on screen** (only the task in front of you)
+- **How sure were you?** confidence rating after battle answers
+- **Exam day time:** standard, time and a half, double time or untimed
+- **Read the Signs:** evidence step on or off, and drills in region battles on or off
+- **Daily deep-dive cards:** 5, 15 or 30 new cards a day
 - **Colors:** Match my device, Parchment, Night
 - **Motion:** Full, or Calm (nothing moves and text appears at once)
 - **Sounds:** off by default
@@ -461,19 +557,22 @@ The **Focus** button under the menu starts a quiet study timer. Finishing a sess
 
 ## Build from source
 
-You need **Node.js 18+**.
+You need **Node.js 22+** (and Python 3 for the Real Linux image).
 
 ```bash
 git clone https://github.com/OkuuCrow/linux-plus-quest.git
 cd linux-plus-quest
 
+npm ci                       # test tools (jsdom, sharp)
+npm run vm                   # optional: fetch v86, xterm.js and the Alpine guest, build the Real Linux files
 node scripts/build.js        # builds dist/web/index.html and desktop/app/index.html
-node scripts/test-labs.js    # runs every lab's model answers through the terminal simulator
+npm test                     # the full test suite (npm run test:fast skips the Electron tests)
+npm run pages                # the installable web app (PWA) for GitHub Pages, in dist/pages/
 
 cd desktop
 npm install
 npm start                    # run the desktop app
-npm run dist:linux           # .deb, .rpm and Arch .pkg.tar.xz into desktop/dist/
+npm run dist:linux           # .deb, .rpm, Arch .pkg.tar.xz and AppImage into desktop/dist/
 npm run dist:arch            # just the Arch package
 npm run dist:win             # unpacked Windows build into desktop/dist/win-unpacked/
 ```
@@ -486,6 +585,8 @@ makensis installer/windows/installer.nsi   # writes release/Linux-Plus-Quest-Set
 ```
 
 Building the Arch package on a non-Arch system needs `bsdtar` (Debian/Ubuntu: `libarchive-tools`).
+
+The Android app is in `mobile/` (Capacitor); see [docs/MOBILE.md](docs/MOBILE.md). Flatpak, AUR and GitHub Pages are covered in [docs/PACKAGING.md](docs/PACKAGING.md).
 
 ### Project layout
 
@@ -528,6 +629,21 @@ src/                 app source, concatenated in a fixed order into one HTML fil
   68_six.js          readiness, study plan, journal, spellbook, voice, adaptive battles, report, packs,
                      buddy codes, museum, pet, drills, jobs, CertForge export
   69_deep.js         6.1 Deep Study: lesson deep dives, "why not the others", objective practice, the Exam objectives screen
+  19p_output_drills.js  7.0 Read the Signs drills (OUTDRILLS), also added to QS with out, cmd and ev fields
+  19q_pbq_more.js    the 25 hands-on tasks added in 7.0 (fix, build and pair parts)
+  19r_exam_forms.js  Exam day forms A, B and C (generated by scripts/make-forms.js)
+  19s-19u_deep_*.js  deep dives for the Wilds, Enterprise and RHCSA lessons
+  29_engine_seven.js sysctl, SELinux booleans, nice/renice, mkfs.xfs, visudo -c, chrony, gpasswd, logrotate, umask, at, grubby
+  36_labs_seven.js   the 12 labs added in 7.0
+  70_drills.js       Read the Signs: terminal panel, evidence step, drill battles, Training Hall station
+  71_examday.js      Exam day simulator (EXAM_CFG), forms, autosave, review and results
+  72_pbq7.js         Fix the file and Build the rule task types
+  73_review7.js      deep-dive cards in spaced review, cheat sheets
+  74_comfort.js      spacing, OpenDyslexic, high contrast, one thing on screen, confidence, Just one card
+  75_realvm.js       Real Linux mode (v86 + xterm.js)
+  76_teacher.js      Classroom: class codes, progress files, teacher dashboard, CSV
+  77_mobile.js       download helper for every platform, Android back button, Install page
+  70_seven.css       styles for everything new in 7.0
   59_icons.js        16x16 pixel icon set
   64_arcade.js       Training Hall drills with their puzzle data, plus the riddle of the day
   66_plus.js         review deck, mock exam extras, hands-on tasks, boss rush, routine, quiet mode,
@@ -548,7 +664,13 @@ vendor/three.min.js  Three.js r158 (MIT), inlined by the build
 desktop/             Electron wrapper (sandboxed, no Node in the page), icons and bundled fonts
 installer/windows/   NSIS installer script
 packaging/arch/      PKGBUILD for building the Arch package with makepkg
-scripts/             build.js and test-labs.js
+packaging/flatpak/   Flatpak manifest, launcher, desktop file and AppStream metainfo
+packaging/aur/       PKGBUILD and .SRCINFO for the linux-plus-quest-bin AUR package
+mobile/              Capacitor project for the Android app (android/ is the Gradle project)
+scripts/             build.js, order.js (file order), build-pages.js (PWA), make-forms.js (exam forms)
+scripts/vm/          fetch.js and build-image.py: build the Real Linux files (not kept in git)
+scripts/test/        the test suite: run-all.js runs everything; fixtures/ holds an old save
+.github/workflows/   tests, GitHub Pages, Android and Flatpak builds
 docs/screenshots/    images used in this README
 ```
 
@@ -566,7 +688,7 @@ Labs live in `src/3x_labs_*.js`. Each one is an object like this:
  ]}
 ```
 
-`node scripts/test-labs.js` must still report `0 failing`. For each step it checks that the step doesn't already pass, runs the model answer, and checks that it passes afterwards. Set `V=mylab` to print the full transcript.
+`npm test` (or just `node scripts/test/labs.js`) must still pass. For each step it checks that the step doesn't already pass, runs the model answer, and checks that it passes afterwards. Set `V=mylab` to print the full transcript.
 
 ---
 
@@ -575,6 +697,8 @@ Labs live in `src/3x_labs_*.js`. Each one is an object like this:
 - No accounts, no analytics, and nothing is sent anywhere.
 - The desktop app loads only its own bundled files, under a strict Content Security Policy.
 - The web version loads its fonts from Google Fonts.
+- Real Linux runs entirely on your device, with no network inside the VM.
+- Classroom progress files are made only when you press the button, and go only where you send them.
 
 ## Disclaimer
 
@@ -584,4 +708,4 @@ This is an independent study aid. It is not affiliated with or endorsed by CompT
 
 [MIT](LICENSE) © 2026 Jacob Holby.
 
-Credits: [Three.js](https://threejs.org/) (MIT, see `vendor/THREE-LICENSE.txt`). Fonts under the SIL Open Font License: Cinzel, Alegreya and Alegreya SC, Atkinson Hyperlegible, Pixelify Sans, JetBrains Mono.
+Credits: [Three.js](https://threejs.org/) (MIT, see `vendor/THREE-LICENSE.txt`). Fonts under the SIL Open Font License: Cinzel, Alegreya and Alegreya SC, Atkinson Hyperlegible, Pixelify Sans, JetBrains Mono, OpenDyslexic (see `vendor/fonts/OpenDyslexic-LICENSE.txt`). Real Linux: [v86](https://github.com/copy/v86) (BSD-2-Clause), [xterm.js](https://xtermjs.org/) (MIT), and the Alpine Linux guest from [external-sandbox-v86](https://github.com/prime-radiant-inc/external-sandbox-v86) (Apache-2.0 package; Linux, BusyBox, Bash and Alpine keep their own free licences, listed in `vm/NOTICE.txt`). See [THIRD_PARTY.md](THIRD_PARTY.md).
