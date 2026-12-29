@@ -103,3 +103,4 @@ html.native .sidebar .focus{display:none}
 .room.on .rmseat{animation:rmbob 6s ease-in-out infinite;animation-delay:calc(var(--d)*1.1s)}@keyframes rmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 html.calm .room.on .rmseat,html.quiet .room.on .rmseat{animation:none}
 .rmclock{font-family:var(--pix);font-size:3.4em;margin:8px 0 0}.rmmode{margin-bottom:10px}
+.asgcard.done{opacity:.85}.asgcard.over{border-color:#a33}.cpcard p{line-height:1.4}.cpprev{margin:6px 0 0}.ankiopts{border:0;padding:0;margin:8px 0}.ankiopts label{gap:6px;margin:3px 0}

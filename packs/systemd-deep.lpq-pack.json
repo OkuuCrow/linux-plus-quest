@@ -1,0 +1,133 @@
+{
+ "app": "linux-plus-quest-pack",
+ "v": 1,
+ "id": "systemd-deep",
+ "by": "Linux+ Quest",
+ "about": "Units, drop-ins, targets and timers, from the System management and Troubleshooting domains.",
+ "obj": "2.6",
+ "pack": {
+  "t": "systemd beyond start and stop",
+  "qs": [
+   {
+    "q": "Where should you put a change to a vendor unit so updates do not overwrite it?",
+    "o": [
+     "A drop-in: /etc/systemd/system/NAME.service.d/override.conf",
+     "/usr/lib/systemd/system/NAME.service",
+     "/lib/systemd/NAME.override",
+     "/var/lib/systemd/NAME"
+    ],
+    "e": "systemctl edit NAME makes it for you."
+   },
+   {
+    "q": "After editing a unit file by hand, what must you run?",
+    "o": [
+     "systemctl daemon-reload",
+     "systemctl reload-all",
+     "systemd --refresh",
+     "journalctl --rotate"
+    ],
+    "e": "Then restart the service."
+   },
+   {
+    "q": "Which line makes a service restart automatically when it crashes?",
+    "o": [
+     "Restart=on-failure",
+     "AutoStart=yes",
+     "RestartSec=crash",
+     "OnFailure=restart"
+    ],
+    "e": "RestartSec= sets the delay."
+   },
+   {
+    "q": "What does WantedBy=multi-user.target in [Install] mean?",
+    "o": [
+     "systemctl enable links the unit into multi-user.target, so it starts at boot",
+     "The service needs a user logged in",
+     "It only runs for many users",
+     "It starts before networking"
+    ],
+    "e": "graphical.target pulls in multi-user.target."
+   },
+   {
+    "q": "Which command shows what a unit depends on?",
+    "o": [
+     "systemctl list-dependencies NAME",
+     "systemctl needs NAME",
+     "systemd-analyze deps",
+     "journalctl -u NAME --deps"
+    ],
+    "e": "Add --reverse to see what depends on it."
+   },
+   {
+    "q": "A timer has OnCalendar=*-*-* 02:00:00. When does it run?",
+    "o": [
+     "Every day at 02:00",
+     "Every 2 hours",
+     "On the 2nd of each month",
+     "Once, at the next 2am only"
+    ],
+    "e": "Check with systemd-analyze calendar \"*-*-* 02:00:00\"."
+   },
+   {
+    "q": "What does Persistent=true do in a timer?",
+    "o": [
+     "Runs a missed job at the next boot if the machine was off",
+     "Keeps the timer after reboot",
+     "Stops the timer being disabled",
+     "Keeps the log"
+    ],
+    "e": "Like anacron for timers."
+   },
+   {
+    "q": "Which command shows how long each unit took at boot?",
+    "o": [
+     "systemd-analyze blame",
+     "systemctl boot-time",
+     "journalctl --boot-speed",
+     "uptime -b"
+    ],
+    "e": "systemd-analyze critical-chain shows the slow path."
+   },
+   {
+    "q": "What is the difference between mask and disable?",
+    "o": [
+     "mask makes a unit impossible to start at all; disable only stops it starting at boot",
+     "They are the same",
+     "disable deletes the unit",
+     "mask hides it from systemctl list-units only"
+    ],
+    "e": "unmask undoes mask."
+   },
+   {
+    "q": "Which unit type keeps a filesystem mounted?",
+    "o": [
+     ".mount",
+     ".disk",
+     ".fs",
+     ".volume"
+    ],
+    "e": "systemd also makes .mount units from /etc/fstab."
+   },
+   {
+    "q": "How do you switch to rescue mode now?",
+    "o": [
+     "systemctl isolate rescue.target",
+     "systemctl rescue --boot",
+     "init 9",
+     "telinit R"
+    ],
+    "e": "systemctl rescue is the short form."
+   },
+   {
+    "q": "Which directive limits the memory a service can use?",
+    "o": [
+     "MemoryMax=",
+     "RAMLimit=",
+     "ulimit -m in ExecStart",
+     "MaxMem="
+    ],
+    "e": "Resource controls come from cgroups v2."
+   }
+  ]
+ }
+}

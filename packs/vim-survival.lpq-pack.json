@@ -1,0 +1,133 @@
+{
+ "app": "linux-plus-quest-pack",
+ "v": 1,
+ "id": "vim-survival",
+ "by": "Linux+ Quest",
+ "about": "Getting in, editing and getting out of vi/vim, which every exam and server assumes you can do.",
+ "obj": "1.1",
+ "pack": {
+  "t": "Vim survival",
+  "qs": [
+   {
+    "q": "In vim normal mode, which keys save the file and quit?",
+    "o": [
+     ":wq",
+     "ZQ",
+     ":q!",
+     "Ctrl+S"
+    ],
+    "e": "Shift+ZZ does the same. :q! quits without saving."
+   },
+   {
+    "q": "You opened a read-only file in vim as a normal user. What saves it with root rights?",
+    "o": [
+     ":w !sudo tee %",
+     ":w!",
+     ":x!",
+     ":sudo w"
+    ],
+    "e": "The buffer is piped to sudo tee, which writes the file named by %."
+   },
+   {
+    "q": "Which command replaces every \"http\" with \"https\" on all lines?",
+    "o": [
+     ":%s/http/https/g",
+     ":s/http/https/",
+     ":g/http/https/",
+     ":%r/http/https/"
+    ],
+    "e": "% means every line, g means every match on a line."
+   },
+   {
+    "q": "How do you jump to line 42?",
+    "o": [
+     ":42",
+     "/42",
+     "42/",
+     "#42"
+    ],
+    "e": "42G in normal mode also works."
+   },
+   {
+    "q": "Which key starts insert mode on a new line below the cursor?",
+    "o": [
+     "o",
+     "i",
+     "a",
+     "I"
+    ],
+    "e": "O (capital) opens a line above."
+   },
+   {
+    "q": "What does dd do in normal mode?",
+    "o": [
+     "Deletes (cuts) the current line",
+     "Duplicates the line",
+     "Deletes to the end of the word",
+     "Deletes the whole file"
+    ],
+    "e": "p pastes it back below the cursor."
+   },
+   {
+    "q": "How do you undo the last change?",
+    "o": [
+     "u",
+     "Ctrl+Z",
+     ":undo!",
+     "U only"
+    ],
+    "e": "Ctrl+R redoes."
+   },
+   {
+    "q": "Which setting shows line numbers?",
+    "o": [
+     ":set number",
+     ":set lines",
+     ":show numbers",
+     ":nu off"
+    ],
+    "e": ":set nonumber turns them off."
+   },
+   {
+    "q": "You see \"E325: ATTENTION, Found a swap file\". What is the most likely cause?",
+    "o": [
+     "Another vim has the file open, or an earlier vim crashed",
+     "The disk is full",
+     "The file is binary",
+     "You lack read permission"
+    ],
+    "e": "Choose (R)ecover after a crash, or (Q)uit if someone else is editing."
+   },
+   {
+    "q": "Which command searches backward for \"error\"?",
+    "o": [
+     "?error",
+     "/error",
+     "*error",
+     "n error"
+    ],
+    "e": "n repeats the search, N repeats it the other way."
+   },
+   {
+    "q": "What does :e! do?",
+    "o": [
+     "Throws away unsaved changes and reloads the file",
+     "Exits vim",
+     "Edits a new empty file",
+     "Saves and reloads"
+    ],
+    "e": "Handy after a messy edit."
+   },
+   {
+    "q": "Which environment variable does sudoedit and crontab -e use to pick your editor?",
+    "o": [
+     "EDITOR (or VISUAL)",
+     "SHELL",
+     "PAGER",
+     "TERM"
+    ],
+    "e": "export EDITOR=vim in ~/.bashrc."
+   }
+  ]
+ }
+}

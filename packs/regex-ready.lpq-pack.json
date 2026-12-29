@@ -1,0 +1,133 @@
+{
+ "app": "linux-plus-quest-pack",
+ "v": 1,
+ "id": "regex-ready",
+ "by": "Linux+ Quest",
+ "about": "Patterns for grep, sed and awk, which turn up in troubleshooting and scripting questions.",
+ "obj": "3.1",
+ "pack": {
+  "t": "Regex ready",
+  "qs": [
+   {
+    "q": "Which grep pattern matches lines that start with \"Error\"?",
+    "o": [
+     "^Error",
+     "Error$",
+     "<Error",
+     "\\bError\\b only"
+    ],
+    "e": "^ anchors to the start of the line, $ to the end."
+   },
+   {
+    "q": "What does grep -E \"a|b\" do that grep \"a|b\" does not?",
+    "o": [
+     "Treats | as \"or\" (extended regex)",
+     "Ignores case",
+     "Counts matches",
+     "Searches recursively"
+    ],
+    "e": "In basic regex you would need a\\|b."
+   },
+   {
+    "q": "Which pattern matches an empty line?",
+    "o": [
+     "^$",
+     "$^",
+     "\\n\\n",
+     "^ $"
+    ],
+    "e": "grep -v \"^$\" removes empty lines."
+   },
+   {
+    "q": "What does [0-9]{3} match with grep -E?",
+    "o": [
+     "Exactly three digits in a row",
+     "A digit three times anywhere in the line, apart",
+     "The number 3",
+     "Zero to nine, three lines"
+    ],
+    "e": "Combine with -o to print just the match."
+   },
+   {
+    "q": "Which sed command deletes lines containing \"#\"?",
+    "o": [
+     "sed '/#/d'",
+     "sed 's/#//'",
+     "sed '#d'",
+     "sed -d '#'"
+    ],
+    "e": "Add -i to change the file in place."
+   },
+   {
+    "q": "In sed, what does & mean in the replacement?",
+    "o": [
+     "The whole text that matched",
+     "A literal ampersand",
+     "Run in the background",
+     "The line number"
+    ],
+    "e": "sed 's/[0-9]*/(&)/' wraps the number in brackets."
+   },
+   {
+    "q": "What does .* match?",
+    "o": [
+     "Any characters, any number of times (including none)",
+     "A literal dot and star",
+     "Only one character",
+     "Only spaces"
+    ],
+    "e": ". is any character, * means zero or more."
+   },
+   {
+    "q": "Which awk prints the first field of /etc/passwd?",
+    "o": [
+     "awk -F: '{print $1}' /etc/passwd",
+     "awk '{print $1}' -d: /etc/passwd",
+     "awk -F, '{print $0}'",
+     "awk ':print 1'"
+    ],
+    "e": "-F sets the field separator."
+   },
+   {
+    "q": "How do you match a literal dot in a basic regex?",
+    "o": [
+     "\\.",
+     ".",
+     "[.]* only",
+     "\\d"
+    ],
+    "e": "[.] also works: inside brackets a dot is literal."
+   },
+   {
+    "q": "What does grep -w \"log\" do?",
+    "o": [
+     "Matches log as a whole word, not inside \"login\"",
+     "Matches words that start with log",
+     "Writes matches to a log",
+     "Matches the word \"w\""
+    ],
+    "e": "Word boundaries are letters, digits and underscore."
+   },
+   {
+    "q": "Which pattern matches an IPv4-looking address (roughly) with grep -E?",
+    "o": [
+     "([0-9]{1,3}\\.){3}[0-9]{1,3}",
+     "[0-9].[0-9].[0-9].[0-9]",
+     "\\d+\\.\\d+",
+     "[ip]{4}"
+    ],
+    "e": "It also matches 999.999.999.999, so check ranges in code if it matters."
+   },
+   {
+    "q": "Which tool would you use to replace text in many files at once?",
+    "o": [
+     "sed -i 's/old/new/g' FILES",
+     "grep -r old",
+     "tr old new",
+     "cut -d old -f new"
+    ],
+    "e": "Make a backup first, or use sed -i.bak."
+   }
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "app": "linux-plus-quest-pack",
+ "v": 1,
+ "id": "shell-traps",
+ "by": "Linux+ Quest",
+ "about": "Small Bash details that change what a command does, often used as exam distractors.",
+ "obj": "3.1",
+ "pack": {
+  "t": "Shell traps",
+  "qs": [
+   {
+    "q": "What is the difference between \"$var\" and $var?",
+    "o": [
+     "Quotes keep spaces and stop wildcard expansion",
+     "No difference",
+     "Quotes make it a number",
+     "Without quotes it is a constant"
+    ],
+    "e": "Always quote variables unless you want word splitting."
+   },
+   {
+    "q": "What does echo '$HOME' print?",
+    "o": [
+     "$HOME",
+     "/home/you",
+     "Nothing",
+     "An error"
+    ],
+    "e": "Single quotes stop all expansion."
+   },
+   {
+    "q": "What does cmd > out.txt 2>&1 do?",
+    "o": [
+     "Sends output and errors to out.txt",
+     "Sends errors to the screen and output to the file",
+     "Sends output to file 2",
+     "Appends errors only"
+    ],
+    "e": "Order matters: 2>&1 > out.txt sends errors to the screen."
+   },
+   {
+    "q": "What is $? right after a command?",
+    "o": [
+     "Its exit status: 0 means success",
+     "The process ID",
+     "The number of arguments",
+     "The last argument"
+    ],
+    "e": "$$ is the shell PID, $# the number of arguments."
+   },
+   {
+    "q": "What does set -e do in a script?",
+    "o": [
+     "Exit as soon as a command fails",
+     "Print each command",
+     "Treat unset variables as errors",
+     "Export every variable"
+    ],
+    "e": "set -u catches unset variables, set -x traces."
+   },
+   {
+    "q": "Why might rm -rf $DIR/* be dangerous?",
+    "o": [
+     "If DIR is empty it becomes rm -rf /*",
+     "rm cannot take wildcards",
+     "It only deletes hidden files",
+     "It asks for confirmation"
+    ],
+    "e": "Use ${DIR:?} so the script stops when DIR is empty."
+   },
+   {
+    "q": "What does && mean between two commands?",
+    "o": [
+     "Run the second only if the first succeeded",
+     "Run both at the same time",
+     "Run the second only if the first failed",
+     "Pipe output"
+    ],
+    "e": "|| runs the second only on failure."
+   },
+   {
+    "q": "Which loop reads a file line by line safely?",
+    "o": [
+     "while IFS= read -r line; do ...; done < file",
+     "for line in $(cat file)",
+     "read file | while",
+     "foreach line file"
+    ],
+    "e": "for over $(cat) splits on spaces, not lines."
+   },
+   {
+    "q": "What does export do?",
+    "o": [
+     "Makes a variable visible to child processes",
+     "Saves it to ~/.bashrc",
+     "Makes it read-only",
+     "Sends it to another user"
+    ],
+    "e": "Without export, programs you start do not see it."
+   },
+   {
+    "q": "What is the first line of a Bash script called, and what does it do?",
+    "o": [
+     "The shebang: it tells the kernel which interpreter runs the file",
+     "A comment that is ignored",
+     "The script name",
+     "A license line"
+    ],
+    "e": "#!/bin/bash or #!/usr/bin/env bash."
+   },
+   {
+    "q": "What does $(command) do?",
+    "o": [
+     "Replaces itself with the output of command",
+     "Runs command in the background",
+     "Defines a function",
+     "Checks if command exists"
+    ],
+    "e": "Backticks do the same but nest badly."
+   },
+   {
+    "q": "Which test checks that a file exists and is a regular file?",
+    "o": [
+     "[ -f file ]",
+     "[ -e -r file ]",
+     "[ -d file ]",
+     "[ file ]"
+    ],
+    "e": "-d is a directory, -e any kind of file."
+   }
+  ]
+ }
+}

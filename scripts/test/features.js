@@ -70,6 +70,37 @@ setTimeout(() => {
     const edited = w.eval(`clsReadFile(${JSON.stringify(file.replace('"xp":', '"xp":1'))}).edited`); if (!edited) fail('an edited progress file was not flagged');
     const csv = w.eval(`clsCSV(${JSON.stringify(code)})`); if (!/^"Student"/.test(csv) || !/"Robin"/.test(csv)) fail('CSV export is missing the student');
     w.eval("V.clsTab='teacher';go('classroom')"); if (!/Robin/.test(w.document.querySelector('.clstable').textContent)) fail('dashboard does not show the student');
+    // assignments
+    w.eval("V.clsTab='teacher';go('classroom')");
+    const lid = w.eval("LESSONS.find(l=>l.d===2&&!P.lessons[l.id]).id");
+    w.eval(`V.asgDraft={t:'Week 1',due:'2099-01-01',note:'',k:'lesson',items:[{k:'lesson',id:${JSON.stringify(lid)}},{k:'case',id:'case-tls'}]};render()`);
+    w.document.getElementById('asgt').value = 'Week 1'; w.document.getElementById('asgdue').value = '2099-01-01';
+    w.eval('window.__dl=null;lpqDownload=async(fn,data)=>{window.__dl={fn,data}}');
+    click('[data-act=px-asgmake]'); const af = w.eval('window.__dl');
+    if (!af || !/assignment-week-1/.test(af.fn)) fail('assignment file was not made');
+    else {
+      const A = w.eval(`asgRead(${JSON.stringify(af.data)})`); if (A.items.length !== 2) fail('assignment file lost items');
+      let bad = false; try { w.eval(`asgRead(${JSON.stringify(af.data.replace('Week 1', 'Week 9'))})`) } catch (e) { bad = true } if (!bad) fail('a changed assignment file was accepted');
+      w.eval(`(()=>{const A=asgRead(${JSON.stringify(af.data)});A.loaded=dayKey();asgMine().push(A)})()`);
+      w.eval("V.clsTab='student';go('classroom')"); if (!/0\/2/.test(w.document.querySelector('.asgcard').textContent)) fail('assignment does not start at 0/2');
+      w.eval(`P.lessons[${JSON.stringify(lid)}]=1;S6().cases=S6().cases||{};S6().cases['case-tls']=S6().cases['case-tls']||{best:2,n:1};go('classroom')`);
+      if (!/2\/2/.test(w.document.querySelector('.asgcard').textContent)) fail('assignment did not tick off finished items');
+      const pf = JSON.parse(w.eval('JSON.stringify(clsProgress())')); const st = pf.assign && Object.values(pf.assign)[0];
+      if (!st || st.n !== 2 || !st.at) fail('progress file does not carry the assignment status');
+      if (w.eval(`clsReadFile(${JSON.stringify(JSON.stringify(pf))}).edited`)) fail('progress file with assignments reads as edited');
+      w.eval(`(()=>{const j=clsReadFile(${JSON.stringify(JSON.stringify(pf))});clsS().teach[${JSON.stringify(code)}].students[j.student]=j})();V.clsTab='teacher';go('classroom')`);
+      if (!/done/.test([...w.document.querySelectorAll('.dtable')].pop().textContent)) fail('teacher table does not show the finished assignment');
+    }
+    // community packs and Anki
+    w.eval("go('community')"); const ncp = w.eval('CPACKS().length'); if (ncp < 4) fail('community packs are not in the build');
+    click('[data-act=px-cpadd]'); if (!w.eval("S6().packs.some(p=>p.cp)")) fail('adding a community pack did not work');
+    const tsv = w.eval("ankiTSV('d2')"); const lines = tsv.trim().split('\n');
+    if (lines[0] !== '#separator:tab' || !lines.some(l => l.startsWith('#deck:'))) fail('Anki file headers are wrong');
+    const cards = lines.filter(l => !l.startsWith('#')); if (cards.length < 50 || cards.some(l => l.split('\t').length !== 3)) fail('Anki cards are not three tab-separated fields');
+    if (!cards.every(l => /domain2/.test(l.split('\t')[2]))) fail('Anki domain filter is wrong');
+    if (w.eval("ankiCards('cmds').length") < 30) fail('Anki command cards missing');
+    w.eval("go('anki')"); if (!w.document.querySelector('[data-act=px-anki]')) fail('Anki page missing');
+    console.log(`  classroom assignments, ${ncp} community packs and Anki export checked`);
     for (const v of ['install', 'library']) { w.eval(`go('${v}')`); }
     if (!$('[data-go=classroom]') || !$('[data-go=install]') || !$('[data-go=cheat]')) fail('Library is missing the new cards');
     // back-button logic
