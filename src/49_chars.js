@@ -100,6 +100,6 @@ const FACEWEAR={
 function wearSvg(d){if(typeof P==='undefined'||!P.wear)return '';let o='';const h=P.wear[d],f=(P.face||{})[d];
   if(f&&FACEWEAR[f]){const [x,y,k]=FACE[d];o+=`<g transform="translate(${x} ${y}) scale(${k})">${FACEWEAR[f]}</g>`}
   if(h&&WEAR[h]){const [x,y,k]=HEAD[d];o+=`<g transform="translate(${x} ${y}) scale(${k})">${WEAR[h]}</g>`}return o}
-function chr(d,mood='idle',sz=96,extra='',nowear){return `<svg class="chr ${mood==='boss'?'angry':''} ${extra}" width="${sz}" height="${sz}" viewBox="0 0 120 120" role="img" aria-label="${CREW[d].name}, the ${CREW[d].role}">${ART[d](mood).replace(/<\/g>$/,(nowear?"":wearSvg(d))+"</g>")}</svg>`}
+function chr(d,mood='idle',sz=96,extra='',nowear){return `<svg class="chr ${mood==='boss'?'angry':''} ${extra}" width="${sz}" height="${sz}" viewBox="0 0 120 120" role="img" aria-label="${CREW[d].name}, ${/^your /.test(CREW[d].role)?'':'the '}${CREW[d].role}">${ART[d](mood).replace(/<\/g>$/,(nowear?"":wearSvg(d))+"</g>")}</svg>`}
 function say(d,text,mood,sz){return `<div class="dlg rise" style="--rc:${d?`var(--r${d})`:'#3b4a9a'}"><div class="portrait">${chr(d,mood,sz&&sz<100?100:(sz||100))}</div><b class="nameplate">${CREW[d].name}</b><div class="txt tw">${text}</div><span class="nxt" aria-hidden="true">▼</span></div>`}
 function pip(text,mood){return say(0,text,mood)}
