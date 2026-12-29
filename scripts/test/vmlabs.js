@@ -2,7 +2,7 @@
 // Plays every graded Real Linux lab in a real booted VM: after setup at least one task must fail,
 // and after the model answer every task must pass. Also checks the data shape. Skipped without VM files.
 const C = require('./common'), { fail, done } = C, vm = require('./vm-node');
-const X = C.loadContext(C.DATA_FILES, ['VMLABS', 'WBENCH', 'wbScript', 'wbJudge']);
+const X = C.loadContext(C.DATA_FILES, ['VMLABS', 'WBENCH', 'wbScript', 'wbJudge', 'RHX_N1']);
 const ids = new Set();
 for (const L of X.VMLABS) { if (ids.has(L.id)) fail('duplicate vm lab ' + L.id); ids.add(L.id);
   for (const k of ['t', 'd', 'story', 'setup', 'solve', 'learned']) if (!L[k]) fail(`${L.id}: missing ${k}`);
@@ -24,6 +24,9 @@ if (!vm.available()) { console.log('  SKIP running: no VM files (npm run vm)'); 
     const st = X.wbJudge(W, (await V.run(X.wbScript(W, W.starter || '#!/bin/bash\n'))).out);
     if (st.every(r => r.ok)) fail(`workbench ${W.id}: the starter already passes every test`);
     for (const k of ['t', 'task', 'solve', 'tests']) if (!W[k]) fail(`workbench ${W.id}: missing ${k}`); }
-  console.log(`  ${X.VMLABS.length} graded labs and ${(X.WBENCH || []).length} workbench challenges played in a real VM (${Math.round((Date.now() - t0) / 1000)}s)`);
+  for (const T of (X.RHX_N1 || [])) { if (only && !only.includes(T.id)) continue;
+    await V.run(T.pre); if ((await V.run(T.check)).rc === 0) fail(`RHCSA ${T.id}: passes before any work`);
+    await V.run(T.solve); const r = await V.run(T.check); if (r.rc !== 0) fail(`RHCSA ${T.id}: fails after the model answer ${r.out.slice(0, 200)}`); }
+  console.log(`  ${X.VMLABS.length} graded labs and ${(X.WBENCH || []).length} workbench challenges and ${(X.RHX_N1 || []).length} RHCSA node1 tasks played in a real VM (${Math.round((Date.now() - t0) / 1000)}s)`);
   V.destroy(); done('vmlabs');
 })().catch(e => { fail(e.message); done('vmlabs'); });

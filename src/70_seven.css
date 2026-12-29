@@ -104,3 +104,4 @@ html.native .sidebar .focus{display:none}
 html.calm .room.on .rmseat,html.quiet .room.on .rmseat{animation:none}
 .rmclock{font-family:var(--pix);font-size:3.4em;margin:8px 0 0}.rmmode{margin-bottom:10px}
 .asgcard.done{opacity:.85}.asgcard.over{border-color:#a33}.cpcard p{line-height:1.4}.cpprev{margin:6px 0 0}.ankiopts{border:0;padding:0;margin:8px 0}.ankiopts label{gap:6px;margin:3px 0}
+.rhxlist{padding-left:1.2em}.rhxtask{margin:6px 0}.rhxtask.done>div{opacity:.7}.rhxres li{margin:6px 0}.rhxres li.good b{color:#2f6b4f}.rhxres li.bad b{color:#a33}.rhxbar{border-color:#7a1b1b}

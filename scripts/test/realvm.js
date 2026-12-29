@@ -11,6 +11,7 @@ else { if (!/6\.\d+\.\d+/.test(term) || !/SUM=42/.test(term) || !/index\.html/.t
   const gr = (out.match(/^GRADED (.*)$/m) || [])[1] || '', wb = (out.match(/^WORKBENCH (.*)$/m) || [])[1] || '';
   if (!/^\[true,true\]/.test(gr)) fail('the graded fstab lab did not pass through the app: ' + gr);
   if (!/^\[true,true,true\]/.test(wb)) fail('the workbench did not pass the getopts model answer through the app: ' + wb);
+  const rh = (out.match(/^RHCSA (.*)$/m) || [])[1] || ''; if (!/"n1":true,"first":true,"n":15/.test(rh)) fail('RHCSA exam node1 did not grade through the app: ' + rh);
   if (!/REMOUNT true/.test(out)) fail('the terminal was lost after leaving and returning to the view'); console.log('  ' + st.split('|')[0] + ' ' + (out.match(/after (\d+s)/) || [])[1] + ', commands ran in the guest'); }
 out.split('\n').filter(l => /^CONSOLE/.test(l)).forEach(l => fail(l));
 done('realvm');

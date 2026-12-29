@@ -48,7 +48,8 @@ C.curl=(s,a)=>{const head=a.some(x=>/^-\w*I/.test(x));const url=a.filter(x=>!x.s
   return res(200,'OK',n.c)};
 function findPart(s,dev){const d=(dev||'').replace(/^\/dev\/mapper\//,'').replace(/^\/dev\//,'');for(const v of Object.values(s.disks)){if(v.parts[d])return v.parts[d];
   const k=Object.keys(v.parts).find(x=>x.replace('/','-')===d);if(k)return v.parts[k]}return null}
-const gb=x=>parseFloat(x);
+const gb=x=>{const m=String(x).match(/^([\d.]+)\s*([KMGT])?i?B?$/i);if(!m)return parseFloat(x);const n=+m[1],u=(m[2]||'G').toUpperCase();return u==='M'?n/1024:u==='K'?n/1048576:u==='T'?n*1024:n};
+const fmtG=g=>g>=1||g===0?(Math.round(g*100)/100)+'G':Math.round(g*1024)+'M';
 C.pvcreate=(s,a,i,r)=>{const x=needRoot(r,'pvcreate');if(x)return x;let o='';for(const dv of a){const d=dv.replace('/dev/','');const D=s.disks[d];
   if(!D)return ERR(`  Cannot use ${dv}: device not found`,5);if(Object.values(D.parts).some(p=>p.fs||p.mp))return ERR(`  Cannot use ${dv}: device is partitioned or in use`,5);
   s.lvm.pv[dv]={size:D.size,vg:null};D.pv=true;o+=`  Physical volume "${dv}" successfully created.\n`}return {o}};
@@ -59,14 +60,14 @@ C.vgextend=(s,a,i,r)=>{const x=needRoot(r,'vgextend');if(x)return x;const [vg,..
   for(const p of pvs){if(!s.lvm.pv[p])return ERR(`  No device found for ${p}. Run pvcreate first.`,5);s.lvm.pv[p].vg=vg;V.pvs.push(p);V.size+=gb(s.lvm.pv[p].size)}return {o:`  Volume group "${vg}" successfully extended\n`}};
 C.lvcreate=(s,a,i,r)=>{const x=needRoot(r,'lvcreate');if(x)return x;const p=parseArgs(a,['-L','-n']);const vg=p.pos[0],V=s.lvm.vg[vg];if(!V)return ERR(`  Volume group "${vg}" not found`,5);
   const L=p.val['-L'],n=p.val['-n'];if(!L||!n)return ERR('  Usage: lvcreate -L SIZE -n NAME VGNAME   (example: lvcreate -L 5G -n lvweb vgdata)');const g=gb(L);
-  if(g+V.used>V.size)return ERR(`  Volume group "${vg}" has insufficient free space (${V.size-V.used}G free, ${g}G needed).`,5);V.used+=g;
-  s.disks['lvm-'+vg].parts[vg+'/'+n]={size:g+'G',fs:null,mp:null};mk(s,'/dev/'+vg,null);w(s,'/dev/'+vg+'/'+n,'');return {o:`  Logical volume "${n}" created.\n`}};
+  if(g+V.used>V.size)return ERR(`  Volume group "${vg}" has insufficient free space (${fmtG(V.size-V.used)} free, ${fmtG(g)} needed).`,5);V.used+=g;
+  s.disks['lvm-'+vg].parts[vg+'/'+n]={size:fmtG(g),fs:null,mp:null};mk(s,'/dev/'+vg,null);w(s,'/dev/'+vg+'/'+n,'');return {o:`  Logical volume "${n}" created.\n`}};
 C.lvextend=(s,a,i,r)=>{const x=needRoot(r,'lvextend');if(x)return x;const p=parseArgs(a,['-L']);const dev=p.pos[0];const pt=findPart(s,dev);if(!pt)return ERR(`  Failed to find logical volume "${dev}"`,5);
   const vg=dev.replace(/^\/dev\//,'').split('/')[0];const V=s.lvm.vg[vg];const L=p.val['-L']||'';const add=L.startsWith('+')?gb(L.slice(1)):gb(L)-gb(pt.size);
-  if(add<=0)return ERR('  New size is not larger than the current size.',5);if(V.used+add>V.size)return ERR(`  Insufficient free space in volume group "${vg}".`,5);V.used+=add;pt.size=(gb(pt.size)+add)+'G';
+  if(add<=0)return ERR('  New size is not larger than the current size.',5);if(V.used+add>V.size)return ERR(`  Insufficient free space in volume group "${vg}".`,5);V.used+=add;pt.size=fmtG(gb(pt.size)+add);
   let o=`  Size of logical volume ${dev} changed to ${pt.size}.\n`;if(p.f.has('r')&&pt.fs){pt.fsz=pt.size;o+=`resize2fs: The filesystem on ${dev} is now ${pt.size} long.\n`}else if(pt.fs)o+='  (The filesystem inside is still the old size. Grow it too.)\n';return {o}};
 C.resize2fs=(s,a,i,r)=>{const x=needRoot(r,'resize2fs');if(x)return x;const pt=findPart(s,a[0]);if(!pt||!pt.fs)return ERR(`resize2fs: No such file or directory while trying to open ${a[0]}`);pt.fsz=pt.size;return {o:`The filesystem on ${a[0]} is now ${pt.size} long.\n`}};
 C.xfs_growfs=C.resize2fs;
 C.pvs=(s,a,i,r)=>{const x=needRoot(r,'pvs');if(x)return x;return {o:'  PV         VG     PSize\n'+Object.entries(s.lvm.pv).map(([k,v])=>`  ${k.padEnd(10)} ${(v.vg||'').padEnd(6)} ${v.size}`).join('\n')+'\n'}};
-C.vgs=(s,a,i,r)=>{const x=needRoot(r,'vgs');if(x)return x;return {o:'  VG      #PV VSize VFree\n'+Object.entries(s.lvm.vg).map(([k,v])=>`  ${k.padEnd(7)} ${String(v.pvs.length).padStart(3)} ${(v.size+'G').padStart(5)} ${((v.size-v.used)+'G').padStart(5)}`).join('\n')+'\n'}};
+C.vgs=(s,a,i,r)=>{const x=needRoot(r,'vgs');if(x)return x;return {o:'  VG      #PV VSize VFree\n'+Object.entries(s.lvm.vg).map(([k,v])=>`  ${k.padEnd(7)} ${String(v.pvs.length).padStart(3)} ${fmtG(v.size).padStart(5)} ${fmtG(v.size-v.used).padStart(5)}`).join('\n')+'\n'}};
 C.lvs=(s,a,i,r)=>{const x=needRoot(r,'lvs');if(x)return x;let o='  LV      VG      LSize\n';for(const vg in s.lvm.vg)for(const k in s.disks['lvm-'+vg].parts)o+=`  ${k.split('/')[1].padEnd(7)} ${vg.padEnd(7)} ${s.disks['lvm-'+vg].parts[k].size}\n`;return {o}};

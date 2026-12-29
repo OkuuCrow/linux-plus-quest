@@ -16,6 +16,9 @@ app.whenReady().then(async()=>{const w=new BrowserWindow({width:1280,height:900,
     console.log('GRADED',g,await js('VMG.msg'));
     await js("go('workbench');sixAct('px-wb',{id:'wb-flags'},null)");await sl(300);await js("document.getElementById('wbcode').value=WBENCH.find(x=>x.id==='wb-flags').solve;sixAct('px-wbrun',{},null)");
     for(let i=0;i<60;i++){await sl(500);g=await js('WBG.busy?"busy":JSON.stringify((WBG.res||[]).map(r=>r.ok))');if(g!=='busy'&&g!=='[]')break}console.log('WORKBENCH',g,await js('WBG.msg'));
+    // RHCSA exam with node1: start, solve one node1 task in the VM, grade
+    await js("V.rhxN1=true;go('rhexam');rhxStart(60,true)");for(let i=0;i<60;i++){await sl(500);g=await js('RHX.on?"on":RHX.starting?"starting":"off"');if(g!=='starting')break}
+    await js("rvmRun(RHX.t1[0].solve,30000).then(()=>rhxGrade())");for(let i=0;i<60;i++){await sl(500);g=await js('RHX.res?JSON.stringify({n1:RHX.res.rec.n1,first:RHX.res.res.find(r=>r.node===1).ok,n:RHX.res.rec.n}):""');if(g)break}console.log('RHCSA',g);
     await js("go('realvm')");await sl(500);
     const img=await w.webContents.capturePage();require('fs').writeFileSync(process.env.SHOT||'/tmp/realvm.png',img.toPNG())}
   app.quit()});

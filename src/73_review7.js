@@ -28,7 +28,7 @@ document.addEventListener('keydown',e=>{if(V.view!=='deepcards'||!V.dc||/^(INPUT
 /* ---------- cheat sheets ---------- */
 function cheatData(d){const ls=(d==='rh'?RH_LESSONS:LESSONS.filter(l=>l.d===+d));
   return ls.map(l=>{const D=DEEP[l.id];return {t:l.t,o:l.d<=5?lObj(l):'',cmds:(l.cmds||[]).slice(0,8),trap:l.trap||(D&&D.traps?D.traps[0]:''),tbl:D&&D.tbl}})}
-function cheatTitle(d){return d==='rh'?'RHCSA starter':`${d<=5?'Domain '+d+'.0: ':''}${DOMAINS[d].n}`}
+function cheatTitle(d){return d==='rh'?'RHCSA':`${d<=5?'Domain '+d+'.0: ':''}${DOMAINS[d].n}`}
 function cheatHTML(d,full){const rows=cheatData(d),t=cheatTitle(d);
   const body=`<h1>${esc(t)}</h1><p class="sub">Linux+ Quest cheat sheet · ${rows.length} lessons${d<=5?' · '+DOMAINS[d].p+'% of the XK0-006 exam':''}</p><div class="cols">${rows.map(r=>`<section><h2>${esc(r.t)}${r.o?` <span>${r.o}</span>`:''}</h2><table>${r.cmds.map(c=>`<tr><td><code>${esc(c[0])}</code></td><td>${esc(c[1])}</td></tr>`).join('')}</table>${r.trap?`<p class="trap"><b>Trap:</b> ${esc(r.trap)}</p>`:''}</section>`).join('')}</div>`;
   if(!full)return body;

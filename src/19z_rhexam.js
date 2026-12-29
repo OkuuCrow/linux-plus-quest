@@ -1,0 +1,113 @@
+/* ==== 8.0: RHCSA practice exam tasks ====
+   node2 runs on the Rocky Linux simulator (RHEL tools: dnf, systemd, firewalld, SELinux, LVM, nmcli).
+   node1 runs on Real Linux, the small Alpine VM, for files, scripts, users and cron.
+   Each task: id, g (RHCSA objective group 1-10), t (the task as the exam would word it), pre (setup), check, how (one model answer).
+   node2 pre/check get the simulator system; node1 pre/check are shell scripts run as root in the VM. */
+const rhxF=(s,p)=>{const n=get(s,p);return n&&n.t==='f'?String(n.c||''):''};
+const rhxDir=(s,p)=>{const n=get(s,p);return n&&n.t==='d'?Object.keys(n.ch||{}):[]};
+const rhxFstab=(s,mp,type)=>rhxF(s,'/etc/fstab').split('\n').some(l=>{const f=l.trim().split(/\s+/);return !l.trim().startsWith('#')&&f[1]===mp&&(!type||f[2]===type)});
+const rhxLV=(s,vg,lv)=>{const d=s.disks['lvm-'+vg];return d&&d.parts[vg+'/'+lv]};
+const rhxRun=(s,cmds)=>{const u=s.user,c=s.cwd;s.user='root';for(const l of cmds.split('\n'))if(l.trim())runLine(s,l);s.user=u;s.cwd=c;s.hist=[]};
+const RHX_N2=[
+{id:'n2-users',g:9,t:'Create the group sysadmins. Create the users natasha and harry with sysadmins as a secondary group, and the user sarah, who has no interactive shell and is not a member of sysadmins.',
+ check:s=>{const G=s.groups.sysadmins;return !!G&&['natasha','harry'].every(u=>s.users[u]&&G.m.includes(u))&&!!s.users.sarah&&/nologin|\/false$/.test(s.users.sarah.shell||'')&&!G.m.includes('sarah')},
+ how:'groupadd sysadmins\nuseradd -G sysadmins natasha\nuseradd -G sysadmins harry\nuseradd -s /sbin/nologin sarah'},
+{id:'n2-aging',g:9,pre:s=>rhxRun(s,'useradd lena'),t:'The password of user lena must expire after 60 days, and lena must choose a new password the next time she logs in.',
+ check:s=>{const u=s.users.lena;return !!u&&u.maxd===60&&String(u.lastd)==='0'},how:'chage -M 60 lena\nchage -d 0 lena'},
+{id:'n2-sudo',g:9,pre:s=>rhxRun(s,'groupadd ops'),t:'Members of the group ops may run any command as root with sudo. Put the rule in a file in /etc/sudoers.d/ and make sure the syntax is valid.',
+ check:s=>rhxDir(s,'/etc/sudoers.d').some(f=>/^\s*%ops\s+ALL\s*=\s*\(ALL(\s*:\s*ALL)?\)\s+(NOPASSWD:\s*)?ALL\s*$/m.test(rhxF(s,'/etc/sudoers.d/'+f))),
+ how:"echo '%ops ALL=(ALL) ALL' > /etc/sudoers.d/ops\nvisudo -c"},
+{id:'n2-dir',g:6,pre:s=>rhxRun(s,'groupadd team'),t:'Create the folder /srv/team owned by the group team. Members of team can create files in it, other users have no access at all, and new files there automatically belong to the group team.',
+ check:s=>{const n=get(s,'/srv/team');return !!n&&n.t==='d'&&n.g==='team'&&(n.m&0o7070)===0o2070&&(n.m&7)===0},how:'mkdir -p /srv/team\nchgrp team /srv/team\nchmod 2770 /srv/team'},
+{id:'n2-lvm',g:5,t:'On /dev/sdc, create the volume group vgdata with 8 MiB extents, and in it a 1 GiB logical volume called lvdata. Format it with XFS and mount it at /data, now and at every boot.',
+ check:s=>{const V=s.lvm.vg.vgdata,L=rhxLV(s,'vgdata','lvdata');return !!V&&V.pe==='8M'&&!!L&&Math.abs(gb(L.size)-1)<.01&&L.fs==='xfs'&&!!s.mounts['/data']&&rhxFstab(s,'/data','xfs')},
+ how:'pvcreate /dev/sdc\nvgcreate -s 8M vgdata /dev/sdc\nlvcreate -n lvdata -L 1G vgdata\nmkfs.xfs /dev/vgdata/lvdata\nmkdir /data\necho "/dev/vgdata/lvdata /data xfs defaults 0 0" >> /etc/fstab\nmount -a'},
+{id:'n2-grow',g:6,pre:s=>rhxRun(s,'pvcreate /dev/sdd\nvgcreate vgweb /dev/sdd\nlvcreate -n lvweb -L 1G vgweb\nmkfs.xfs /dev/vgweb/lvweb\nmkdir /web\necho "/dev/vgweb/lvweb /web xfs defaults 0 0" >> /etc/fstab\nmount -a'),
+ t:'The filesystem on /web (logical volume lvweb in vgweb) is too small. Grow the volume and its filesystem to 1.5 GiB without losing data.',
+ check:s=>{const L=rhxLV(s,'vgweb','lvweb');return !!L&&gb(L.size)>=1.45&&gb(L.size)<=1.55&&!!s.mounts['/web']},how:'lvextend -r -L 1.5G /dev/vgweb/lvweb'},
+{id:'n2-swap',g:5,pre:s=>rhxRun(s,'pvcreate /dev/sde\nvgcreate vgsys /dev/sde'),t:'Add swap space: a 512 MiB logical volume called lvswap in vgsys. It must be active now and after a reboot.',
+ check:s=>(s.swaps||[]).some(x=>/vgsys\/lvswap|vgsys-lvswap/.test(x.p))&&rhxF(s,'/etc/fstab').split('\n').some(l=>/vgsys(\/|-)lvswap|UUID=/.test(l)&&/\sswap\s/.test(l)),
+ how:'lvcreate -n lvswap -L 512M vgsys\nmkswap /dev/vgsys/lvswap\necho "/dev/vgsys/lvswap none swap defaults 0 0" >> /etc/fstab\nswapon -a'},
+{id:'n2-net',g:8,t:'Configure the connection eth0 with the static address 192.168.1.60/24, the gateway 192.168.1.1 and the DNS server 192.168.1.53. It must stay that way after a reboot.',
+ check:s=>s.net.ip==='192.168.1.60/24'&&s.net.gw==='192.168.1.1'&&/192\.168\.1\.53/.test(s.net.dns)&&s.net.method==='manual'&&!(s.net.pm&&s.net.pm.ip&&s.net.pm.ip!==s.net.ip),
+ how:'nmcli con mod eth0 ipv4.addresses 192.168.1.60/24 ipv4.gateway 192.168.1.1 ipv4.dns 192.168.1.53 ipv4.method manual\nnmcli con up eth0'},
+{id:'n2-host',g:8,t:'Set the host name of this server to node2.lab.example permanently.',check:s=>s.host==='node2.lab.example',how:'hostnamectl set-hostname node2.lab.example'},
+{id:'n2-web',g:10,t:'Install the Apache web server (httpd). It must run now and start at every boot, and the firewall must allow the http service, now and after a reboot.',
+ check:s=>{const h=s.svc.httpd;return !!h&&h.state==='active'&&h.enabled&&s.fw.perm.svc.includes('http')&&s.fw.rt.svc.includes('http')},
+ how:'dnf install -y httpd\nsystemctl enable --now httpd\nfirewall-cmd --permanent --add-service=http\nfirewall-cmd --reload'},
+{id:'n2-port',g:10,pre:s=>rhxRun(s,'dnf install -y httpd policycoreutils-python-utils'),t:'httpd must also be able to listen on TCP port 82. Keep SELinux enforcing: give the port the right SELinux type, and open 82/tcp in the firewall, now and after a reboot.',
+ check:s=>s.se==='Enforcing'&&(s.seports.http_port_t||[]).includes(82)&&s.fw.perm.ports.includes('82/tcp')&&s.fw.rt.ports.includes('82/tcp'),
+ how:'semanage port -a -t http_port_t -p tcp 82\nfirewall-cmd --permanent --add-port=82/tcp\nfirewall-cmd --reload'},
+{id:'n2-ctx',g:10,pre:s=>{rhxRun(s,'dnf install -y policycoreutils-python-utils');w(s,'/srv/web/index.html','<h1>node2</h1>\n');const n=get(s,'/srv/web/index.html');n.ctx='default_t';get(s,'/srv/web').ctx='default_t'},
+ t:'httpd will serve the files in /srv/web. Give /srv/web and everything in it the SELinux type httpd_sys_content_t, in a way that survives a full relabel of the system.',
+ check:s=>{const n=get(s,'/srv/web/index.html');return !!n&&(s.fcrules||[]).some(r=>r.t==='httpd_sys_content_t'&&new RegExp('^'+r.re+'$').test('/srv/web/index.html'))&&ctxOf(s,n,'/srv/web/index.html')==='httpd_sys_content_t'},
+ how:'semanage fcontext -a -t httpd_sys_content_t "/srv/web(/.*)?"\nrestorecon -Rv /srv/web'},
+{id:'n2-bool',g:10,t:'Allow httpd to make outgoing network connections (the SELinux boolean httpd_can_network_connect). The change must survive a reboot.',
+ check:s=>s.bools.httpd_can_network_connect===true&&!!(s.boolP&&s.boolP.httpd_can_network_connect),how:'setsebool -P httpd_can_network_connect on'},
+{id:'n2-enforce',g:10,pre:s=>{s.se='Permissive';w(s,'/etc/selinux/config','# This file controls the state of SELinux on the system.\nSELINUX=permissive\nSELINUXTYPE=targeted\n')},t:'SELinux is in permissive mode. Make it enforcing now, and make sure it is still enforcing after a reboot.',
+ check:s=>s.se==='Enforcing'&&/^SELINUX=enforcing\s*$/m.test(rhxF(s,'/etc/selinux/config')),how:'setenforce 1\nsed -i "s/^SELINUX=.*/SELINUX=enforcing/" /etc/selinux/config'},
+{id:'n2-target',g:7,t:'The server should boot into the text-mode multi-user target by default.',check:s=>s.target==='multi-user.target',how:'systemctl set-default multi-user.target'},
+{id:'n2-chrony',g:7,pre:s=>w(s,'/etc/chrony.conf','# Use public servers from the pool.ntp.org project.\npool 2.rhel.pool.ntp.org iburst\ndriftfile /var/lib/chrony/drift\nmakestep 1.0 3\nrtcsync\n'),
+ t:'Make this server get its time from time.lab.example. Add it to the chrony configuration and make sure chronyd runs now and at every boot.',
+ check:s=>/^\s*(server|pool)\s+time\.lab\.example\b/m.test(rhxF(s,'/etc/chrony.conf'))&&s.svc.chronyd&&s.svc.chronyd.state==='active'&&s.svc.chronyd.enabled,
+ how:'echo "server time.lab.example iburst" >> /etc/chrony.conf\nsystemctl enable chronyd\nsystemctl restart chronyd'},
+{id:'n2-tuned',g:4,t:'Apply the tuned profile virtual-guest.',check:s=>s.tuned==='virtual-guest',how:'tuned-adm profile virtual-guest'},
+{id:'n2-nice',g:4,pre:s=>s.procs.push({pid:2440,user:'root',cpu:'97.0',cmd:'gzip -9 /srv/archive/big.tar',ni:0}),t:'A long-running gzip job is slowing the server down. Do not stop it: give it the niceness value 15.',
+ check:s=>{const p=s.procs.find(x=>x.pid===2440);return !!p&&+p.ni===15},how:'ps aux | grep gzip\nrenice -n 15 -p 2440'},
+{id:'n2-repo',g:2,t:'Add a repository with the id lab-baseos for http://repo.lab.example/BaseOS. It must be enabled and must not check GPG signatures.',
+ check:s=>rhxDir(s,'/etc/yum.repos.d').filter(f=>f.endsWith('.repo')).some(f=>{const c=rhxF(s,'/etc/yum.repos.d/'+f);return /^\s*\[lab-baseos\]/m.test(c)&&/^\s*baseurl\s*=\s*http:\/\/repo\.lab\.example\/BaseOS\/?\s*$/m.test(c)&&/^\s*gpgcheck\s*=\s*0/m.test(c)&&!/^\s*enabled\s*=\s*0/m.test(c)}),
+ how:'vi /etc/yum.repos.d/lab.repo\n  [lab-baseos]\n  name=Lab BaseOS\n  baseurl=http://repo.lab.example/BaseOS\n  enabled=1\n  gpgcheck=0',
+ solve:"printf '[lab-baseos]\\nname=Lab BaseOS\\nbaseurl=http://repo.lab.example/BaseOS\\nenabled=1\\ngpgcheck=0\\n' > /etc/yum.repos.d/lab.repo"},
+{id:'n2-karg',g:7,t:'Add the kernel argument audit=1 to every installed kernel.',check:s=>(s.kargsNext||s.kargs||'').split(/\s+/).includes('audit=1'),how:'grubby --update-kernel=ALL --args="audit=1"'},
+{id:'n2-cron',g:7,t:'As root, run /usr/local/bin/cleanup.sh every day at 03:15.',check:s=>/^\s*15\s+0?3\s+\*\s+\*\s+\*\s+\/usr\/local\/bin\/cleanup\.sh\s*$/m.test(s.cron||''),how:'echo "15 3 * * * /usr/local/bin/cleanup.sh" | crontab -'},
+{id:'n2-journal',g:4,t:'Make the system journal keep its logs across reboots.',check:s=>/^\s*Storage\s*=\s*persistent\s*$/m.test(rhxF(s,'/etc/systemd/journald.conf'))||!!(get(s,'/var/log/journal')&&get(s,'/var/log/journal').t==='d'),
+ how:'mkdir -p /var/log/journal\nsystemctl restart systemd-journald'}];
+function rhxSys(){return newSys(s=>{rhelFam(s);s.user='root';s.cwd='/root';s.host='node2.localdomain';s.target='graphical.target';
+  s.disks.sdc={size:'4G',parts:{}};s.disks.sdd={size:'2G',parts:{}};s.disks.sde={size:'2G',parts:{}};
+  w(s,'/etc/sudoers','root ALL=(ALL) ALL\n%wheel ALL=(ALL) ALL\n#includedir /etc/sudoers.d\n');mk(s,'/etc/sudoers.d',null);mk(s,'/etc/yum.repos.d',null);
+  w(s,'/etc/yum.repos.d/rocky.repo','[baseos]\nname=Rocky Linux BaseOS\nmirrorlist=https://mirrors.rockylinux.org/mirrorlist?repo=BaseOS\nenabled=1\ngpgcheck=1\n');
+  w(s,'/etc/selinux/config','# This file controls the state of SELinux on the system.\nSELINUX=enforcing\nSELINUXTYPE=targeted\n');w(s,'/etc/systemd/journald.conf','[Journal]\n#Storage=auto\n');
+  w(s,'/etc/chrony.conf','pool 2.rhel.pool.ntp.org iburst\ndriftfile /var/lib/chrony/drift\n');w(s,'/etc/hostname','node2.localdomain\n');mk(s,'/usr/local/bin',null);w(s,'/usr/local/bin/cleanup.sh','#!/bin/bash\nfind /tmp -mtime +7 -delete\n',0o755);
+  w(s,'/root/README.txt','This is node2. You are root. Work through the tasks in the exam panel.\nEverything you change here is checked when you press Grade.\n')})}
+const RHX_N1=[
+{id:'n1-script',g:3,t:'Write the script /usr/local/bin/sizes. Given a folder as its only argument, it prints the files in that folder that are larger than 1 KB, one per line. Run without an argument, it prints a usage message and exits with status 1.',
+ pre:'mkdir -p /usr/local/bin /srv/sz && cd /srv/sz && rm -f * && head -c 2048 /dev/zero > a.bin && head -c 100 /dev/zero > b.bin && head -c 5000 /dev/zero > c.bin && rm -f /usr/local/bin/sizes',
+ check:'f=/usr/local/bin/sizes; [ -x $f ] || exit 1; o=$($f /srv/sz 2>/dev/null); echo "$o" | grep -q a.bin && echo "$o" | grep -q c.bin && ! echo "$o" | grep -q b.bin || exit 1; $f >/dev/null 2>&1; [ $? -eq 1 ]',
+ solve:"printf '#!/bin/bash\\n[ $# -eq 1 ] || { echo \"usage: $0 FOLDER\"; exit 1; }\\nfind \"$1\" -maxdepth 1 -type f -size +1k\\n' > /usr/local/bin/sizes; chmod +x /usr/local/bin/sizes",
+ how:'#!/bin/bash\n[ $# -eq 1 ] || { echo "usage: $0 FOLDER"; exit 1; }\nfind "$1" -maxdepth 1 -type f -size +1k'},
+{id:'n1-find',g:1,t:'Find every file owned by the user harry (leave out /proc) and copy them into /root/harry-files, keeping their names.',
+ pre:'id harry >/dev/null 2>&1 || adduser -D harry; rm -rf /root/harry-files; mkdir -p /var/tmp/hx /opt/hy; for f in /var/tmp/hx/notes.txt /opt/hy/plan.md /tmp/h-todo.txt; do echo hi > $f; chown harry $f; done',
+ check:'for n in notes.txt plan.md h-todo.txt; do [ -f /root/harry-files/$n ] || exit 1; done',
+ solve:"mkdir -p /root/harry-files; find / -path /proc -prune -o -user harry -type f -exec cp {} /root/harry-files/ \\;",
+ how:'mkdir /root/harry-files\nfind / -path /proc -prune -o -user harry -type f -exec cp {} /root/harry-files/ \\;'},
+{id:'n1-grep',g:1,t:'Copy every line of /usr/share/lpq/words that contains the letters "ich" into /root/lines, in the same order.',
+ pre:'mkdir -p /usr/share/lpq; printf "rich\\nhello\\nsandwich\\nitchy\\nwhich\\nlinux\\nostrich\\nkitchen\\nmichael\\n" > /usr/share/lpq/words; rm -f /root/lines',
+ check:'[ -f /root/lines ] && [ "$(cat /root/lines)" = "$(grep ich /usr/share/lpq/words)" ]',solve:"grep ich /usr/share/lpq/words > /root/lines",
+ how:'grep ich /usr/share/lpq/words > /root/lines'},
+{id:'n1-tar',g:1,t:'Create /root/app-backup.tar.bz2: a bzip2-compressed tar archive of the folder /etc/lpqapp.',
+ pre:'mkdir -p /etc/lpqapp && echo port=8080 > /etc/lpqapp/app.conf && echo db=main > /etc/lpqapp/db.conf; rm -f /root/app-backup.tar.bz2',
+ check:'[ -f /root/app-backup.tar.bz2 ] && bzip2 -t /root/app-backup.tar.bz2 2>/dev/null && tar -tjf /root/app-backup.tar.bz2 | grep -q "lpqapp/app.conf"',solve:"tar -cjf /root/app-backup.tar.bz2 /etc/lpqapp",
+ how:'tar -cjf /root/app-backup.tar.bz2 /etc/lpqapp'},
+{id:'n1-link',g:1,t:'Make /root/latest.log a symbolic link to /var/log/lpq/current.log.',pre:'mkdir -p /var/log/lpq && echo started > /var/log/lpq/current.log; rm -f /root/latest.log',
+ check:'[ -L /root/latest.log ] && [ "$(readlink -f /root/latest.log)" = /var/log/lpq/current.log ]',solve:"ln -s /var/log/lpq/current.log /root/latest.log",
+ how:'ln -s /var/log/lpq/current.log /root/latest.log'},
+{id:'n1-collab',g:9,t:'Create the group devs and the users alice and bob, both members of devs. Then make /home/devs owned by the group devs: members can create files, others have no access, and new files belong to devs.',
+ pre:'rm -rf /home/devs',
+ check:'id -nG alice 2>/dev/null | grep -qw devs && id -nG bob 2>/dev/null | grep -qw devs && [ -d /home/devs ] && [ "$(stat -c %G /home/devs)" = devs ] && [ "$(stat -c %a /home/devs)" = 2770 ]',
+ solve:"addgroup devs; adduser -D alice; addgroup alice devs; adduser -D bob; addgroup bob devs; mkdir /home/devs; chgrp devs /home/devs; chmod 2770 /home/devs",
+ how:'addgroup devs\nadduser -D alice; addgroup alice devs   # RHEL: useradd -G devs alice\nadduser -D bob; addgroup bob devs\nmkdir /home/devs; chgrp devs /home/devs; chmod 2770 /home/devs'},
+{id:'n1-cron',g:7,t:'Create a cron job for the user natasha that runs /bin/echo hello every day at 14:23.',pre:'id natasha >/dev/null 2>&1 || adduser -D natasha; crontab -r -u natasha 2>/dev/null; true',
+ check:'crontab -l -u natasha 2>/dev/null | grep -Eq "^[[:space:]]*23[[:space:]]+14[[:space:]]+\\*[[:space:]]+\\*[[:space:]]+\\*[[:space:]]+/bin/echo hello"',solve:"echo '23 14 * * * /bin/echo hello' | crontab -u natasha -",
+ how:'crontab -e -u natasha\n  23 14 * * * /bin/echo hello'},
+{id:'n1-umask',g:10,t:'New files that the user harry creates must not be readable by other users: set his umask to 027 in his shell start-up file.',pre:'id harry >/dev/null 2>&1 || adduser -D harry',
+ check:'grep -Eqs "^[[:space:]]*umask[[:space:]]+0?027" /home/harry/.profile /home/harry/.bashrc /home/harry/.bash_profile',solve:"echo 'umask 027' >> /home/harry/.profile",
+ how:'echo "umask 027" >> /home/harry/.profile   # RHEL: ~/.bashrc'},
+{id:'n1-perm',g:10,t:'Make /srv/payroll.csv readable and writable by its owner (root) only.',pre:'echo "name,pay" > /srv/payroll.csv; chmod 644 /srv/payroll.csv',check:'[ "$(stat -c %a /srv/payroll.csv)" = 600 ]',solve:"chmod 600 /srv/payroll.csv",
+ how:'chmod 600 /srv/payroll.csv'},
+{id:'n1-tmpfs',g:6,t:'Add a line to /etc/fstab so a 32 MB tmpfs is mounted at /mnt/cache at boot, and mount it now.',pre:'umount /mnt/cache 2>/dev/null; mkdir -p /mnt/cache; sed -i "/\\/mnt\\/cache/d" /etc/fstab',
+ check:'grep -Eq "^[^#]*tmpfs[[:space:]]+/mnt/cache[[:space:]]+tmpfs[[:space:]]+[^[:space:]]*size=32[mM]" /etc/fstab && mountpoint -q /mnt/cache',solve:"echo 'tmpfs /mnt/cache tmpfs defaults,size=32m 0 0' >> /etc/fstab; mount -a",
+ how:'echo "tmpfs /mnt/cache tmpfs defaults,size=32m 0 0" >> /etc/fstab\nmount -a'},
+{id:'n1-users',g:3,t:'Write /root/mkusers.sh that creates an account with a home folder for every name listed in /root/newusers.txt, then run it.',pre:'printf "kim\\nlee\\nomar\\n" > /root/newusers.txt; for u in kim lee omar; do deluser --remove-home $u 2>/dev/null; done; rm -f /root/mkusers.sh',
+ check:'[ -f /root/mkusers.sh ] && grep -Eq "while|for" /root/mkusers.sh && for u in kim lee omar; do id $u >/dev/null 2>&1 && [ -d /home/$u ] || exit 1; done',
+ solve:"printf '#!/bin/bash\\nwhile read -r u; do adduser -D \"$u\"; done < /root/newusers.txt\\n' > /root/mkusers.sh; bash /root/mkusers.sh",
+ how:'#!/bin/bash\nwhile read -r u; do adduser -D "$u"; done < /root/newusers.txt   # RHEL: useradd -m "$u"'}];
