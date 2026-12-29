@@ -49,11 +49,28 @@ for i in 1 2 3; do echo "$(date '+%b %d %H:%M:%S') lab01 app[$((400+i))]: reques
 echo "$(date '+%b %d %H:%M:%S') lab01 app[404]: ERROR database timeout" >> /var/log/app/app.log
 echo '<h1>Practice site</h1>' > /srv/www/index.html
 cat /etc/motd > /dev/ttyS0
+# control channel for graded labs and the scripting workbench (second serial port, never shown in the terminal)
+[ -e /dev/ttyS1 ] && setsid bash /usr/sbin/lpq-agent </dev/null >/dev/null 2>&1 &
 printf '\033]0;LPQ_VM_READY\007' > /dev/ttyS0
 cd /root
 exec setsid sh -c 'exec bash -l </dev/ttyS0 >/dev/ttyS0 2>&1'
 '''
 add('init', INIT.encode(), 0o100755)
+AGENT = r'''#!/bin/bash
+# Linux+ Quest control agent: reads "ID BASE64" lines on /dev/ttyS1, runs each script as root with a time limit,
+# and answers "@@LPQ ID BEGIN", the base64 output, and "@@LPQ ID END RC". Used by graded labs and the workbench.
+stty -F /dev/ttyS1 raw -echo 2>/dev/null
+exec 3<>/dev/ttyS1
+printf '\n@@LPQ 0 READY\n' >&3
+while IFS= read -r line <&3; do
+  line=${line%$'\r'}; id=${line%% *}; b64=${line#* }
+  [ -z "$id" ] && continue
+  printf '%s' "$b64" | base64 -d > /tmp/.lpq-cmd 2>/dev/null
+  out=$(cd /root && timeout 20 bash /tmp/.lpq-cmd 2>&1 </dev/null); rc=$?
+  printf '\n@@LPQ %s BEGIN\n%s\n@@LPQ %s END %s\n' "$id" "$(printf '%s' "$out" | head -c 60000 | base64 | tr -d '\n')" "$id" "$rc" >&3
+done
+'''
+add('usr/sbin/lpq-agent', AGENT.encode(), 0o100755)
 add('usr/bin/sudo', b'#!/bin/sh\n# In this practice VM you are already root, so sudo just runs the command.\n[ $# -eq 0 ] && { echo "usage: sudo COMMAND"; exit 1; }\nexec "$@"\n', 0o100755)
 add('root/.bashrc', b"PS1='\\[\\e[1;31m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[1;34m\\]\\w\\[\\e[0m\\]# '\nalias ll='ls -l'\n", 0o100644)
 add('root/.bash_profile', b'[ -f ~/.bashrc ] && . ~/.bashrc\n', 0o100644)

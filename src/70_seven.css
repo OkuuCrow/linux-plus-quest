@@ -88,3 +88,9 @@ html.native .sidebar .focus{display:none}
 /* keep wide content (terminals, tables) from stretching the page on phones */
 #app{min-width:0}.battlewin,.card,.odterm,.dtwrap{max-width:100%;min-width:0}
 @media (max-width:960px){.shell{grid-template-columns:minmax(0,1fr)}}
+/* 8.0: graded labs and workbench */
+.vmlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.vmlitem{display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 10px;border-radius:8px;border:2px solid var(--line,#8886);border-left:6px solid var(--rc,#888);background:var(--card,rgba(255,255,255,.5));color:inherit;font:inherit;cursor:pointer}
+.vmlitem.done{opacity:.8}.vmlitem:hover,.vmlitem:focus-visible{border-color:#6fa8dc}
+.vmlcur{border-left:6px solid var(--rc,#888)}.vmltasks{padding-left:1.2em}.vmltasks li{margin:4px 0}.vmltasks li.ok>span{color:var(--good)}.vmltasks li.no>span{color:var(--bad)}
+.wbcode{width:100%;box-sizing:border-box;font:14px/1.45 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;background:#11131a;color:#d9e1ea;border:2px solid #000;border-radius:8px;padding:10px;tab-size:2;resize:vertical;min-height:220px;letter-spacing:0}

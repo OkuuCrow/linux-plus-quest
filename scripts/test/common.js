@@ -11,7 +11,7 @@ const ENGINE_FILES = JS_ORDER.filter(f => /^(1[0-5]_lessons|17_ent|2\d_|3\d_)/.t
 
 // Run files in one shared context and return it. Top-level const/let become visible through `expose`.
 function loadContext(files, expose, extra = '') {
-  const ctx = { console, Math, Date, JSON, Set, Map, Object, Array, String, Number, RegExp, Error, parseInt, parseFloat, isNaN };
+  const ctx = { console, Math, Date, JSON, Set, Map, Object, Array, String, Number, RegExp, Error, parseInt, parseFloat, isNaN, Buffer, btoa, atob, escape, unescape, encodeURIComponent, decodeURIComponent };
   vm.createContext(ctx);
   const code = files.map(src).join('\n') + '\n' + extra + '\n;globalThis.__X={' + expose.map(n => `${n}:typeof ${n}!=='undefined'?${n}:undefined`).join(',') + '};';
   vm.runInContext(code, ctx, { filename: 'bundle.js' });

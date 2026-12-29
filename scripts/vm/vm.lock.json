@@ -26,8 +26,8 @@
    "sha256": "a02b47898430dc42a609d9ce7fb76099ec29005351f9c7d25c27395f3350fdd4"
   },
   "initrd.img": {
-   "size": 5024182,
-   "sha256": "f28bbf95553e049c579b86d7be56862c836e75dc0d27a2201710ea0c16fb7395"
+   "size": 5024631,
+   "sha256": "4d430d2e4d06575c2fb066c39acd30f5db99a3eec3e96d44f19f8fc12c41a683"
   },
   "seabios.bin": {
    "size": 131072,

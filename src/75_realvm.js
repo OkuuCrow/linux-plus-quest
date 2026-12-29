@@ -3,7 +3,7 @@
    serial port. Everything runs locally; the VM has no network and cannot touch the computer. The files live in
    vm/ next to the app (built by scripts/vm/fetch.js). If they are missing or the page blocks WebAssembly,
    the simulator labs are offered instead. */
-const RVM={state:'off',pct:0,err:'',emu:null,term:null,host:null,ready:false,booted:0};
+const RVM={state:'off',pct:0,err:'',emu:null,term:null,host:null,ready:false,booted:0,agent:false,c1:'',seq:0,wait:new Map(),onAgent:[]};
 const RVM_FILES=[['bios','seabios.bin'],['vga','vgabios.bin'],['wasm','v86.wasm'],['kernel','bzimage'],['initrd','initrd.img']];
 const RVM_TASKS=[
  ['Look around',['uname -a','cat /etc/os-release','cat /proc/cpuinfo | head','free -m','df -h']],
@@ -29,13 +29,16 @@ async function rvmStart(){if(RVM.state==='loading'||RVM.state==='boot'||RVM.stat
     if(!RVM.term){term.open(host);RVM.term=term;rvmFit()}term.write('\x1b[2m[Linux+ Quest] starting the emulator…\x1b[0m\r\n');
     const emu=new window.V86({wasm_fn:async env=>(await WebAssembly.instantiate(got.wasm,env)).instance.exports,memory_size:192*1024*1024,vga_memory_size:2*1024*1024,
       bios:{buffer:got.bios},vga_bios:{buffer:got.vga},bzimage:{buffer:got.kernel},initrd:{buffer:got.initrd},cmdline:'console=ttyS0 quiet loglevel=3 tsc=reliable mitigations=off random.trust_cpu=on',
-      autostart:true,disable_keyboard:true,disable_mouse:true,disable_speaker:true});
+      autostart:true,disable_keyboard:true,disable_mouse:true,disable_speaker:true,uart1:true});
     RVM.emu=emu;let buf='',q=[];const flush=()=>{if(q.length){term.write(new Uint8Array(q));q=[]}};let tm=null;
     emu.add_listener('serial0-output-byte',b=>{q.push(b);if(!RVM.ready){buf+=String.fromCharCode(b);if(buf.length>4000)buf=buf.slice(-2000);if(buf.includes('LPQ_VM_READY')){RVM.ready=true;RVM.state='run';RVM.booted=Math.round((Date.now()-t0)/1000);rvmPaint();
           const S=S6();S.rvm=S.rvm||{boots:0};S.rvm.boots++;save()}}if(!tm)tm=setTimeout(()=>{tm=null;flush()},16)});
     term.onData(d=>{if(RVM.emu)RVM.emu.serial0_send(d)});
+    emu.add_listener('serial1-output-byte',b=>{RVM.c1+=String.fromCharCode(b);
+      if(!RVM.agent&&RVM.c1.includes('@@LPQ 0 READY')){RVM.agent=true;RVM.c1='';const w=RVM.onAgent.splice(0);w.forEach(f=>f());return}
+      let m;while((m=RVM.c1.match(/@@LPQ (\d+) BEGIN\n([A-Za-z0-9+/=]*)\n@@LPQ \1 END (\d+)\n/))){RVM.c1=RVM.c1.slice(m.index+m[0].length);const f=RVM.wait.get(+m[1]);if(f){RVM.wait.delete(+m[1]);f({out:wbUnB64(m[2]),rc:+m[3]})}}});
   }catch(e){RVM.state='err';RVM.err=e.message||String(e);rvmPaint()}}
-function rvmStop(){try{RVM.emu&&RVM.emu.destroy()}catch(e){}RVM.emu=null;RVM.ready=false;RVM.state='off';if(RVM.term){RVM.term.reset()}rvmPaint()}
+function rvmStop(){try{RVM.emu&&RVM.emu.destroy()}catch(e){}RVM.emu=null;RVM.ready=false;RVM.agent=false;RVM.c1='';for(const f of RVM.wait.values())f({out:'The VM was switched off.',rc:255});RVM.wait.clear();RVM.state='off';if(RVM.term){RVM.term.reset()}rvmPaint()}
 function rvmFit(){const slot=document.getElementById('rvmslot');if(!slot||!RVM.term)return;const cw=(RVM.term.options.fontSize||14)*0.602,cols=Math.max(40,Math.min(160,Math.floor((slot.clientWidth-24)/cw)));if(cols!==RVM.term.cols)RVM.term.resize(cols,RVM.term.rows)}
 function rvmMount(){const slot=document.getElementById('rvmslot');if(slot&&RVM.host&&RVM.host.parentNode!==slot){slot.innerHTML='';slot.append(RVM.host);setTimeout(()=>{rvmFit();RVM.term&&RVM.term.focus()},0)}}
 window.addEventListener('resize',()=>{if(V.view==='realvm')rvmFit()});
@@ -57,3 +60,8 @@ const _sixAct7v=sixAct;sixAct=function(a,d,b){switch(a){
   case 'px-rvmstop':rvmStop();render();return;
   case 'px-rvmtype':rvmType(d.c);return;
 }return _sixAct7v(a,d,b)};
+
+/* control channel: run a script as root in the VM without showing it in the terminal (graded labs, workbench) */
+function rvmAgent(){return new Promise((ok,no)=>{if(RVM.agent)return ok();if(RVM.state==='err')return no(new Error(RVM.err));RVM.onAgent.push(ok);if(RVM.state==='off')rvmStart().then(()=>{if(RVM.state==='err')no(new Error(RVM.err))})})}
+function rvmRun(cmd,ms){return new Promise((ok,no)=>{if(!RVM.agent||!RVM.emu)return no(new Error('Real Linux is not running'));const id=++RVM.seq;const t=setTimeout(()=>{RVM.wait.delete(id);ok({out:'(no answer from the VM after '+Math.round((ms||40000)/1000)+' seconds)',rc:254})},ms||40000);
+  RVM.wait.set(id,r=>{clearTimeout(t);ok(r)});const bytes=new TextEncoder().encode(id+' '+wbB64(cmd)+'\n');RVM.emu.serial_send_bytes(1,bytes)})}

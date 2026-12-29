@@ -11,5 +11,11 @@ app.whenReady().then(async()=>{const w=new BrowserWindow({width:1280,height:900,
     const txt=await js("(()=>{const b=RVM.term.buffer.active;let s='';for(let i=0;i<b.length;i++){const l=b.getLine(i);if(l)s+=l.translateToString(true)+'\\n'}return s})()");
     console.log('TERM',JSON.stringify(txt.slice(-600)));
     await js("go('home');go('realvm')");await sl(500);console.log('REMOUNT',await js("!!document.querySelector('#rvmslot .xterm')"));
+    await js("go('realvm');sixAct('px-vml',{id:'vm-fstab'},null)");let g='';for(let i=0;i<40;i++){await sl(500);g=await js('VMG.busy?"busy":VMG.msg');if(g!=='busy'&&/Ready/.test(g))break}
+    await js("rvmRun(VMLABS.find(x=>x.id==='vm-fstab').solve).then(()=>sixAct('px-vmlcheck',{},null))");for(let i=0;i<40;i++){await sl(500);g=await js('JSON.stringify(VMG.res)');if(g&&g!=='null')break}
+    console.log('GRADED',g,await js('VMG.msg'));
+    await js("go('workbench');sixAct('px-wb',{id:'wb-flags'},null)");await sl(300);await js("document.getElementById('wbcode').value=WBENCH.find(x=>x.id==='wb-flags').solve;sixAct('px-wbrun',{},null)");
+    for(let i=0;i<60;i++){await sl(500);g=await js('WBG.busy?"busy":JSON.stringify((WBG.res||[]).map(r=>r.ok))');if(g!=='busy'&&g!=='[]')break}console.log('WORKBENCH',g,await js('WBG.msg'));
+    await js("go('realvm')");await sl(500);
     const img=await w.webContents.capturePage();require('fs').writeFileSync(process.env.SHOT||'/tmp/realvm.png',img.toPNG())}
   app.quit()});

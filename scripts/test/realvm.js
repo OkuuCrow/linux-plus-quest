@@ -8,6 +8,9 @@ if (out === null) done('realvm (skipped)');
 const st = (out.match(/^STATE (.*)$/m) || [])[1] || '', term = (out.match(/^TERM (.*)$/m) || [])[1] || '';
 if (!st.startsWith('run')) fail('the VM did not boot: ' + st + '\n' + out.slice(-800));
 else { if (!/6\.\d+\.\d+/.test(term) || !/SUM=42/.test(term) || !/index\.html/.test(term)) fail('commands did not run in the VM: ' + term);
+  const gr = (out.match(/^GRADED (.*)$/m) || [])[1] || '', wb = (out.match(/^WORKBENCH (.*)$/m) || [])[1] || '';
+  if (!/^\[true,true\]/.test(gr)) fail('the graded fstab lab did not pass through the app: ' + gr);
+  if (!/^\[true,true,true\]/.test(wb)) fail('the workbench did not pass the getopts model answer through the app: ' + wb);
   if (!/REMOUNT true/.test(out)) fail('the terminal was lost after leaving and returning to the view'); console.log('  ' + st.split('|')[0] + ' ' + (out.match(/after (\d+s)/) || [])[1] + ', commands ran in the guest'); }
 out.split('\n').filter(l => /^CONSOLE/.test(l)).forEach(l => fail(l));
 done('realvm');
