@@ -3,7 +3,7 @@
 // that would show up as wrong or broken content in the app.
 const C = require('./common');
 const { fail, done } = C;
-const X = C.loadContext(C.DATA_FILES, ['LESSONS', 'QS', 'DEEP', 'OBJ', 'WHY_BASE', 'WHY_WILDS', 'PBQS', 'OUTDRILLS', 'EXAM_FORMS', 'TICKETS', 'RH_QS', 'RH_LESSONS'], C.objResolver());
+const X = C.loadContext(C.DATA_FILES, ['LESSONS', 'QS', 'DEEP', 'OBJ', 'WHY_BASE', 'WHY_WILDS', 'PBQS', 'OUTDRILLS', 'EXAM_FORMS', 'TICKETS', 'RH_QS', 'RH_LESSONS', 'CASES', 'VMLABS', 'WBENCH'], C.objResolver());
 const { LESSONS, QS, DEEP, OBJ } = X;
 const objIds = new Set(OBJ.map(o => o[0]));
 const lessonIds = new Set();
@@ -119,4 +119,10 @@ if (X.EXAM_FORMS) {
   }
 }
 console.log(`  ${LESSONS.length} lessons, ${Object.keys(DEEP).length} deep dives, ${QS.length} questions` + (X.OUTDRILLS ? `, ${X.OUTDRILLS.length} drills` : '') + (X.PBQS ? `, ${X.PBQS.length} hands-on tasks` : ''));
+// 8.0 log detective cases
+for (const c of (X.CASES || [])) {
+  if (!c.id || !c.t || !c.brief || !c.logs || !c.timeline || c.timeline.length < 3) fail(`case ${c.id}: incomplete`);
+  const [f, l] = c.proof || []; if (!c.logs[f]) fail(`case ${c.id}: proof names a missing log`); else { const n = c.logs[f].split('\n').length; for (const x of [].concat(l)) if (!(x >= 0 && x < n)) fail(`case ${c.id}: proof line out of range`); }
+  for (const k of ['cause', 'fix']) { const Q = c[k]; if (!Q || Q.o.length !== 4 || new Set(Q.o).size !== 4 || !Q.e) fail(`case ${c.id}: ${k} question is incomplete`); if (Q.w && (Q.w.length !== 4 || Q.w[0] !== null)) fail(`case ${c.id}: ${k} notes wrong`); }
+}
 done('validate-data');

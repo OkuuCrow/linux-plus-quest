@@ -80,6 +80,13 @@ setTimeout(() => {
     if (!/Debian/.test(w.eval("runLine(V.lab.sys,'cat /etc/os-release')"))) fail('the Debian lab machine is not Debian');
     click('[data-act=px-fam][data-f=rhel]'); if (w.eval('V.lab.def.playedAs') !== 'rhel') fail('switching back to Rocky did not work');
     w.eval("go('distros')"); if (!w.document.querySelector('.dtable')) fail('Debian vs RHEL page has no table');
+    // log detective: play one case through all four steps
+    w.eval("csStart('case-tls')"); w.eval('(()=>{const o=V.cs.ord;for(let i=0;i<o.length;i++){const j=o.indexOf(i);[o[i],o[j]]=[o[j],o[i]]}})()');
+    click('[data-act=px-csord]'); if (w.eval('V.cs.step') !== 1) fail('case timeline in the right order was not accepted');
+    w.eval("V.cs.tab=CASES.find(c=>c.id==='case-tls').proof[0];render()"); click(`[data-act=px-csline][data-i="${w.eval("CASES.find(c=>c.id==='case-tls').proof[1]")}"]`); click('[data-act=px-csproof]');
+    if (w.eval('V.cs.step') !== 2) fail('the proof line was not accepted');
+    click('[data-act=px-csmc][data-k="0"][data-q=cause]'); click('[data-act=px-csnext]'); click('[data-act=px-csmc][data-k="0"][data-q=fix]'); click('[data-act=px-csnext]');
+    if (w.eval('V.cs.step') !== 4 || w.eval("S6().cases['case-tls'].best") !== 4) fail('the case did not finish with 4/4');
     console.log(`  drills, evidence, Just one card, confidence and ${keys.length} option buttons checked`);
   } catch (e) { fail(e.message); }
   errs.forEach(e => fail(e)); w.close(); done('features');

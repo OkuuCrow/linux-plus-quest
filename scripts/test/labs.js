@@ -12,7 +12,7 @@ for (const L of ALL) {
     if (st.ok(s)) return fail(`${L.id} step ${i + 1} already passes before the answer`);
     X.runLine(s, 'echo wrong-answer');
     if (st.ok(s)) return fail(`${L.id} step ${i + 1} passes after a wrong command`);
-    const out = X.runLine(s, st.ans);
+    const out = st.ans.split('\n').map(l => X.runLine(s, l)).join('');
     if (process.env.V === L.id || process.env.V === L.id.split('@')[0]) console.log('$ ' + st.ans + '\n' + out);
     if (!st.ok(s)) fail(`${L.id} step ${i + 1} FAILS with its model answer: ${st.ans}\n${out}`);
   });
