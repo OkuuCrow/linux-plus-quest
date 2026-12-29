@@ -87,6 +87,21 @@ setTimeout(() => {
     if (w.eval('V.cs.step') !== 2) fail('the proof line was not accepted');
     click('[data-act=px-csmc][data-k="0"][data-q=cause]'); click('[data-act=px-csnext]'); click('[data-act=px-csmc][data-k="0"][data-q=fix]'); click('[data-act=px-csnext]');
     if (w.eval('V.cs.step') !== 4 || w.eval("S6().cases['case-tls'].best") !== 4) fail('the case did not finish with 4/4');
+    // study tools
+    const ex = w.eval("JSON.stringify(explain('sudo tar -czvf /root/b.tgz /etc 2>/dev/null | wc -l'))");
+    for (const want of ['root', 'gzip', 'pipe', 'throw error', 'lines']) if (!ex.includes(want)) fail('command explainer misses: ' + want);
+    w.eval("go('explain')"); if (!w.document.querySelector('.expltab tr')) fail('explainer page is empty');
+    const inDays = n => w.eval(`(()=>{const d=new Date();d.setDate(d.getDate()+${'$'}{n});return d.toISOString().slice(0,10)})()`.replace('${n}', n));
+    w.eval(`S6().plan={date:'${inDays(3)}',min:45,rest:[]};P.streak.last='2026-01-01';go('home')`);
+    const home = w.document.getElementById('app').textContent;
+    if (!/Final week/.test(home)) fail('final week card missing 3 days before the exam');
+    if (!/Welcome back/.test(home)) fail('welcome back card missing after a long gap');
+    if (!/How much energy/.test(home)) fail('energy check-in missing');
+    click('[data-act=px-energy][data-e=low]'); if (!/Energy: Low/.test(w.document.getElementById('app').textContent)) fail('energy choice not shown');
+    click('[data-act=px-wbk-hide]'); if (/Welcome back</.test(w.document.getElementById('app').innerHTML)) fail('welcome back did not hide');
+    const ics = w.eval('planICS(19)'); if (!/BEGIN:VCALENDAR/.test(ics) || !/DTSTART:\d{8}T190000/.test(ics) || !/CompTIA Linux\+ exam/.test(ics)) fail('calendar file is wrong');
+    w.eval("go('studyroom')"); click('[data-act=px-roomgo]'); if (!w.eval('ROOM.on')) fail('study room did not start'); click('[data-act=px-roomstop]');
+    w.eval('S6().plan=null;P.streak.last=null');
     console.log(`  drills, evidence, Just one card, confidence and ${keys.length} option buttons checked`);
   } catch (e) { fail(e.message); }
   errs.forEach(e => fail(e)); w.close(); done('features');
