@@ -7,7 +7,7 @@ const src = f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').split('\n').
 // Data files: everything in the 1x range, plus the 6.0 data tables.
 const DATA_FILES = JS_ORDER.filter(f => /^1\d/.test(f) || f === '68a_six_data.js');
 // The simulator and its labs (the lessons are loaded too because some labs read them).
-const ENGINE_FILES = JS_ORDER.filter(f => /^(1[0-5]_lessons|17_ent|2\d_|3\d_)/.test(f));
+const ENGINE_FILES = JS_ORDER.filter(f => /^(1[0-5]_lessons|17_ent|2\d[a-z]?_|3\d_)/.test(f));
 
 // Run files in one shared context and return it. Top-level const/let become visible through `expose`.
 function loadContext(files, expose, extra = '') {

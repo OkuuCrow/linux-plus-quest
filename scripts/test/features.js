@@ -74,6 +74,12 @@ setTimeout(() => {
     if (!$('[data-go=classroom]') || !$('[data-go=install]') || !$('[data-go=cheat]')) fail('Library is missing the new cards');
     // back-button logic
     w.eval("NAVSTACK.length=0;go('home');go('library');go('cheat')"); w.eval('lpqBack()'); if (w.eval('V.view') !== 'library') fail('back did not return to the previous screen');
+    // Debian vs RHEL: the toggle rebuilds the lab as the other family
+    w.eval("go('labs','fam-web')"); click('[data-act=px-fam][data-f=debian]');
+    if (w.eval('V.lab.def.playedAs') !== 'debian' || w.eval('V.lab.def.steps.length') !== 6) fail('the Debian version of fam-web did not load');
+    if (!/Debian/.test(w.eval("runLine(V.lab.sys,'cat /etc/os-release')"))) fail('the Debian lab machine is not Debian');
+    click('[data-act=px-fam][data-f=rhel]'); if (w.eval('V.lab.def.playedAs') !== 'rhel') fail('switching back to Rocky did not work');
+    w.eval("go('distros')"); if (!w.document.querySelector('.dtable')) fail('Debian vs RHEL page has no table');
     console.log(`  drills, evidence, Just one card, confidence and ${keys.length} option buttons checked`);
   } catch (e) { fail(e.message); }
   errs.forEach(e => fail(e)); w.close(); done('features');
