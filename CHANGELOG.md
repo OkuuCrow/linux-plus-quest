@@ -1,5 +1,43 @@
 # Changelog
 
+## 8.0.0 — 2026-12-29
+
+Sixteen new tools: graded labs on Real Linux, more ways to study, sharing, Spanish, and the full RHCSA track.
+
+### Hands-on
+- **Graded Real Linux labs**: 14 scenarios set up and checked inside the real VM through a new control channel on the second serial port (runaway process, full disk, unreadable page, new team member, set-GID team folder, broken fstab, SSH attackers in a log, config backup, a script that will not run, a suspicious setuid file, a release symlink, a nightly cron job, a sed edit, PATH).
+- **Scripting workbench**: 15 Bash challenges with an editor; the tests run your script in the VM and compare output, errors, exit codes and side effects.
+- **Debian vs RHEL mode**: the simulator learned apt, apt-get, apt-cache, dpkg, apt-file, ufw and AppArmor. Six labs can be played as Rocky or Debian, and a new page compares the two families side by side.
+- **Log detective**: 8 cases. Read the logs in tabs, put the events in order, tap the line that proves the cause, then pick the cause and the fix.
+- **Multi-host network labs**: 4 labs over a client, a router, a DNS server and a web server, with ssh between them and forwarding, name resolution, firewall and DNS-record faults.
+
+### Study tools
+- **Final week mode**: in the seven days before your exam date, camp shows a short daily list from your weakest objectives, an Exam day form three days out, and a light last day.
+- **Command explainer**: paste any command line and each command, option, value, pipe and redirection is explained, with links to lessons.
+- **Energy check-in**: low, medium or high, with a matching session.
+- **Study with me**: a quiet room with the party and your focus timer; rounds and minutes are counted.
+- **Welcome back plan**: after four or more days away, a short way back in.
+- **Calendar export**: the study plan as an .ics file with a reminder per study day and the exam date.
+
+### Sharing and classrooms
+- **Classroom assignments**: lessons, dungeon labs, objective practice with a target, Real Linux labs, scripts, log cases and Exam day forms, with a due date. Students load the file; items tick off from their own progress; progress files report completion and lateness to the teacher's dashboard.
+- **Community question packs**: a `packs/` folder in the repo, checked by `scripts/test/packs.js` and built into the app. Four packs to start (vim, regular expressions, systemd, shell traps).
+- **Anki export**: every exam question, one domain, your missed questions, RHCSA, your packs or the spellbook, as a tab-separated file with Anki's import headers.
+- **Spanish interface**: menus, buttons, headings, settings and messages, switched in Options. Lessons, questions and labs stay in English.
+
+### RHCSA
+- **Full RHCSA track**: Red Hat's ten EX200 objective groups for RHEL 10, 7 new lessons with deep dives (15 in all), 59 new questions (84 in all), and labs matched to each group, including Real Linux labs.
+- **Timed RHCSA practice exam**: 15 tasks on two machines, node2 on the Rocky Linux simulator (storage, services, SELinux, firewall, networking, boot) and node1 on Real Linux (files, scripts, users, cron), against a 1, 1.5 or 2.5 hour clock. Checked from the saved settings, scored out of 300, with every model answer afterwards. Without Real Linux it runs on node2 alone.
+
+### Simulator
+- LVM sizes in M and G (lvcreate -L 512M), vgcreate -s, systemctl get-default, set-default and isolate, swapon -a from fstab, swap on logical volumes, chage -d and passwd -e.
+
+### Tests
+- New: `packs`, `i18n` and `rhcsa`; `vmlabs` also plays the node1 exam tasks; `realvm` runs a graded lab, the workbench and an RHCSA exam through the desktop app; `labs` plays the dual-family labs on both families. 16 checks in all.
+
+### Fixes
+- Pip's label read "Pip, the your guide".
+
 ## 7.0.0 — 2026-12-28
 
 The roadmap release: exam realism, real Linux, deep study everywhere, comfort settings, classroom mode and phones.

@@ -5,7 +5,7 @@
 **Study for CompTIA Linux+ (XK0-006) as a calm, game-like adventure.**
 Short lessons, quiz battles, hands-on labs, a real Linux VM and a full practice exam, designed for people with ADHD and autism.
 
-[![Version](https://img.shields.io/badge/version-7.0.0-c9a44c)](https://github.com/OkuuCrow/linux-plus-quest/releases/latest)
+[![Version](https://img.shields.io/badge/version-8.0.0-c9a44c)](https://github.com/OkuuCrow/linux-plus-quest/releases/latest)
 [![Tests](https://github.com/OkuuCrow/linux-plus-quest/actions/workflows/test.yml/badge.svg)](https://github.com/OkuuCrow/linux-plus-quest/actions/workflows/test.yml)
 [![Website](https://img.shields.io/badge/play-in%20your%20browser-2f6b4f)](https://okuucrow.github.io/linux-plus-quest/)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20Android%20%7C%20iOS%20%7C%20Web-35543a)](#install)
@@ -13,7 +13,7 @@ Short lessons, quiz battles, hands-on labs, a real Linux VM and a full practice 
 
 ### [▶ Play now: okuucrow.github.io/linux-plus-quest](https://okuucrow.github.io/linux-plus-quest/)
 
-[Download](https://github.com/OkuuCrow/linux-plus-quest/releases/latest) · [Install on your phone](#phones-and-tablets) · [What's new in 7.0](#new-in-70) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/OkuuCrow/linux-plus-quest/releases/latest) · [Install on your phone](#phones-and-tablets) · [What's new in 8.0](#new-in-80) · [Changelog](CHANGELOG.md)
 
 ![Camp: Pip's dialog window, a wooden quest board with pinned notices, and the adventurer ledger](docs/screenshots/01-camp.png)
 
@@ -26,7 +26,7 @@ Short lessons, quiz battles, hands-on labs, a real Linux VM and a full practice 
 - [Why this exists](#why-this-exists)
 - [Play it](#play-it)
 - [What's inside](#whats-inside)
-- [New in 7.0](#new-in-70)
+- [New in 8.0](#new-in-80)
 - [Features](#features)
 - [Screenshots](#screenshots)
 - [Install](#install)
@@ -67,14 +67,18 @@ Most certification study tools are walls of text and timed quizzes. Linux+ Quest
 | **690 battle questions** | 474 in the five exam domains, including 79 output-reading drills. Every exam and Wilds question explains every wrong option |
 | **Exam day simulator** | 90 items (3 hands-on tasks + 87 questions), three fixed forms, extra-time options, autosave |
 | **40 hands-on tasks** | Practice performance-based questions: put in order, drag and drop, fill in, select all, fix the file, build the rule, match symptom to cause, all with partial credit |
-| **62 dungeon labs** | Hands-on tasks in a simulated terminal, each with a clickable 3D server room |
-| **Real Linux (beta)** | A real Linux kernel and shell that boots inside the app |
+| **72 dungeon labs** | Hands-on tasks in a simulated terminal, each with a clickable 3D server room. Six can be played on Rocky or Debian, four span several machines |
+| **Real Linux (beta)** | A real Linux kernel and shell that boots inside the app, with 14 graded labs and a Bash scripting workbench (15 challenges) |
+| **8 Log detective cases** | Read the logs, order the events, point at the proof, name the cause and the fix |
 | **12 helpdesk tickets** | Real-world requests solved in the terminal, scored with stars |
 | **8 real Linux kits** | Scripts that run labs on your own VM or container ([`kits/`](kits/)) |
-| **RHCSA starter track** | 8 lessons (with deep dives), 25 questions and 22 matched labs for Red Hat's exam |
+| **RHCSA track** | All ten RHEL 10 objective groups: 15 lessons with deep dives, 84 questions, matched labs and a timed two-machine practice exam |
 | **8 Training Hall drills** | Spellcraft, Order of Rites, Permission Forge, Rune Match, Quick Draw, Flag decoder, Command builder and Read the Signs, plus a riddle of the day |
 | **Spaced review** | Missed questions and deep-dive cards come back right before you would forget them |
 | **Cheat sheets** | One printable page per domain |
+| **Study tools** | Final week mode, energy check-in, welcome back plan, study-with-me room, command explainer, calendar export, Anki export, community question packs |
+| **Classroom** | Class codes, progress files, assignments with due dates and a teacher dashboard, with no server |
+| **English and Spanish** | Menus, buttons and settings in Spanish; lessons and questions stay in English, the exam's language |
 | **7 regions and bosses** | A world map with a guardian and a ten-question boss for each region, plus a boss rush |
 | **24 story chapters, 93 collectibles, 29 badges, 11 ranks** | Friendship stories, hats, titles, terminal themes, lore cards and a pet penguin |
 
@@ -94,32 +98,45 @@ Pip the robot is your guide at Camp. The **Exam objectives** screen in the Libra
 
 ---
 
-## New in 7.0
+## New in 8.0
 
-7.0 is the roadmap release. Full details are in the [release notes](RELEASE_NOTES_7.0.0.md) and the [changelog](CHANGELOG.md).
+8.0 adds sixteen new tools. Full details are in the [release notes](RELEASE_NOTES_8.0.0.md) and the [changelog](CHANGELOG.md).
 
 | | |
 |:---:|:---:|
-| ![The Exam day screen with time options and the three exam forms](docs/screenshots/50-exam-day.png) | ![The 90-item navigator grid with answered and flagged items above a multiple-choice question with cross-out buttons](docs/screenshots/52-exam-day-navigator.png) |
-| **Exam day.** A realistic practice exam with extra time and three fixed forms. | **Navigator, flags and cross-out**, then a review screen before you submit. |
-| ![A drill showing ping output with an evidence step asking which lines prove the answer](docs/screenshots/54-read-the-signs.png) | ![A broken SSH drop-in file with one line open for editing](docs/screenshots/55-fix-the-file.png) |
-| **Read the Signs.** Command output drills with an evidence step. | **Fix the file.** Rewrite the broken lines of a real config file. |
-| ![A real Linux kernel booted inside the app, with a terminal](docs/screenshots/59-real-linux.png) | ![A teacher dashboard with four students and their results by domain](docs/screenshots/61-classroom.png) |
-| **Real Linux.** A real kernel and shell inside the app. | **Classroom.** A class dashboard from progress files, with CSV export. |
+| ![A graded Real Linux lab: the fstab task list beside the real terminal](docs/screenshots/70-graded-real-linux.png) | ![The scripting workbench with a Bash editor and its tests](docs/screenshots/71-workbench.png) |
+| **Graded Real Linux labs.** Tasks checked inside the real kernel. | **Scripting workbench.** Write Bash, run the tests in the VM. |
+| ![A Log detective case with tabbed logs and events to put in order](docs/screenshots/72-log-detective.png) | ![A network lab: ssh into web01, look at the listening ports, then curl from the client](docs/screenshots/74-network-lab.png) |
+| **Log detective.** Order the events and point at the proof. | **Network labs** across a client, a router, a DNS server and a web server. |
+| ![The RHCSA practice exam with the task list and the node2 terminal](docs/screenshots/82-rhcsa-exam.png) | ![The command explainer breaking down a find command with -exec](docs/screenshots/75-command-explainer.png) |
+| **RHCSA practice exam** on two machines, against the clock. | **Command explainer** for any command line. |
+| ![The Debian vs RHEL comparison table](docs/screenshots/73-debian-vs-rhel.png) | ![The Library in Spanish](docs/screenshots/80-spanish.png) |
+| **Debian vs RHEL.** Six labs play on either family. | **Spanish interface.** |
 
-- **Exam day simulator:** hands-on tasks first, then multiple choice. Standard, 1.5x, 2x or untimed. Forms A, B and C share no questions, so you can compare scores. Results show an estimated score on the 100 to 900 scale (720 passes), your domains, the weakest objectives and every missed question explained. Close the app mid-exam and carry on later.
-- **Read the Signs:** 79 drills across all 29 objectives that show real-looking command output.
-- **40 hands-on tasks** (25 new), with three new kinds and partial credit.
-- **Real Linux (beta):** Alpine Linux boots in about 15 seconds in the v86 emulator, with a real terminal and tap-to-type practice commands.
-- **12 new labs:** sysctl, SELinux booleans, nice/renice, an XFS data disk, offboarding, a sudo drop-in, chrony, gpasswd, logrotate, umask, at and grubby.
-- **Deep dives for every lesson**, deep-dive review cards and printable cheat sheets.
-- **Comfort:** line and letter spacing, OpenDyslexic, high contrast, One thing on screen, a "How sure were you?" rating, and Just one card.
-- **Classroom mode** with no server.
-- **Phones:** the website installs to the Home Screen, there is an Android app, and the layout was reworked for small screens.
-- **More packages:** AppImage, a Flatpak manifest and an AUR package.
-- **A full test suite** that runs on every push.
+**Hands-on**
+- **Graded Real Linux labs:** 14 scenarios (a runaway process, a full disk, a broken fstab, a suspicious setuid file and more) set up and checked inside the real VM.
+- **Scripting workbench:** 15 Bash challenges with tests that run your script in the VM.
+- **Debian vs RHEL mode:** apt, dpkg, ufw and AppArmor in the simulator, six labs playable on Rocky or Debian, and a side-by-side comparison page.
+- **Log detective:** 8 cases built from realistic logs.
+- **Multi-host network labs:** ssh between machines and fix routing, DNS and firewall problems.
 
-7.0 also includes everything from 6.1, 6.2 and 6.3: deep dives, "Why not the others?", the Exam objectives screen, 54 new lessons and 242 new questions.
+**Study tools**
+- **Final week mode:** a short daily list from your weakest objectives in the seven days before your exam date, with an Exam day form three days out.
+- **Command explainer:** paste any command line and see what each part does.
+- **Energy check-in:** pick low, medium or high and get a session that fits.
+- **Study with me:** a quiet room where the party studies beside you, with your focus timer.
+- **Welcome back plan:** after four days away, a 15-minute way back in.
+- **Calendar export:** your study plan as an .ics file for any calendar app.
+
+**Sharing and classrooms**
+- **Classroom assignments:** teachers send lessons, labs, objective practice, Real Linux labs, cases and exam forms with a due date; students see them ticked off from their own progress.
+- **Community question packs:** a [`packs/`](packs/) folder in this repo that ships inside the app. Anyone can add one with a pull request.
+- **Anki export:** the question bank, your missed questions, your packs or the spellbook as an Anki deck.
+- **Spanish:** the interface in Spanish (Options, Language).
+
+**RHCSA**
+- **The full RHCSA track:** Red Hat's ten EX200 objective groups for RHEL 10, with 7 new lessons and deep dives, 59 new questions and matched labs.
+- **Timed RHCSA practice exam:** 15 tasks on two machines (a Rocky Linux server in the simulator and Real Linux), checked from the saved settings the way the real exam checks after a reboot, scored out of 300.
 
 ---
 
@@ -132,13 +149,16 @@ Pip the robot is your guide at Camp. The **Exam objectives** screen in the Libra
 - **Explain it differently** gives a plain-language analogy for any question.
 - **Exam objectives** screen: all 29 objectives with their lessons, question counts, your accuracy, and Study and Practice buttons.
 - **Spellbook:** every command in the game, searchable, with examples and links.
+- **Command explainer:** paste a command line and see each part explained.
 - **Cheat sheets** for every domain, plus Good to know, Enterprise and RHCSA.
 
 ### Practice
 - **Turn-based battles** with battle skills (Scan, Focus, Guard), combos and adaptive difficulty.
 - **Training Hall** drills that each take a minute or two.
 - **Weak-spot review** and **deep-dive cards** with spaced repetition.
-- **Just 5 minutes** and **Just one card** for low-energy days.
+- **Just 5 minutes**, **Just one card** and the **energy check-in** for low-energy days.
+- **Study with me** room and a **welcome back plan** after time away.
+- **Community question packs** and **Anki export**.
 - **Hands-on tasks** that copy the exam's performance-based questions, usable with a keyboard and a screen reader as well as drag and drop.
 
 ### Prepare for the exam
@@ -146,13 +166,16 @@ Pip the robot is your guide at Camp. The **Exam objectives** screen in the Libra
 - **Quick mock exam:** 90 questions in 90 minutes.
 - **Am I ready?** An estimated score and the three objectives most likely to cost you points.
 - **Study plan:** set your exam date and rest days, and get a day-by-day plan that adjusts if you miss a day.
+- **Final week mode** and **calendar export** of your plan.
 - **Mistake journal** and **weekly report card**.
 
 ### Get your hands dirty
-- **62 dungeon labs** in a simulated terminal, with tab completion and history. Each one shows its server as a small 3D room that changes as you work.
+- **72 dungeon labs** in a simulated terminal, with tab completion and history. Each one shows its server as a small 3D room that changes as you work.
 - **Break it, then fix it** labs: you cause the failure, read the logs, and repair it.
-- **Real Linux (beta):** a real kernel, BusyBox and Bash, with no network and no way to touch your computer.
-- **Jobs:** a five-day "first week on the job" story, a helpdesk queue, real Linux kits and the RHCSA starter track.
+- **Real Linux (beta):** a real kernel, BusyBox and Bash, with no network and no way to touch your computer. 14 graded labs and the scripting workbench run in it.
+- **Log detective cases** and **multi-host network labs**.
+- **Debian vs RHEL:** play six labs on either family.
+- **Jobs:** a five-day "first week on the job" story, a helpdesk queue, real Linux kits and the RHCSA track with its timed practice exam.
 - **The realm server:** a free-roam sandbox with five hidden runestones.
 
 ### The game
@@ -197,14 +220,14 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_7.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_7.0.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-7.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-7.0.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-7.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-7.0.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-7.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-7.0.0-x86_64.pkg.tar.xz` |
-| Any Linux | `Linux-Plus-Quest-7.0.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-7.0.0-x86_64.AppImage && ./Linux-Plus-Quest-7.0.0-x86_64.AppImage` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-7.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-7.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser, offline file | `linux-plus-quest-web-7.0.0.html` | Open the file in a browser. (Real Linux needs the website or a desktop or Android app.) |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_8.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_8.0.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-8.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-8.0.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-8.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-8.0.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-8.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-8.0.0-x86_64.pkg.tar.xz` |
+| Any Linux | `Linux-Plus-Quest-8.0.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-8.0.0-x86_64.AppImage && ./Linux-Plus-Quest-8.0.0-x86_64.AppImage` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-8.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-8.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser, offline file | `linux-plus-quest-web-8.0.0.html` | Open the file in a browser. (Real Linux needs the website or a desktop or Android app.) |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. A ready-made signing workflow is described in [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -270,6 +293,7 @@ The **Focus** button under the menu starts a study timer with breaks.
 1. Make a class code (like `LPQ1-ABCD-EFGHJ`) and give it to your students.
 2. Students join with the code and press **Make my progress file**. They send you the small file however your class shares files.
 3. Load the files into your dashboard. It shows lessons, questions, accuracy by domain, best exam score, labs and each student's weakest domain. Export it as CSV.
+4. **Assignments:** pick lessons, dungeon labs, objective practice (with a number of answers and a target score), Real Linux labs, scripts, log cases or an Exam day form, add a due date, and send the assignment file. Students load it, the app ticks items off from their own progress, and their next progress file shows you who finished and whether it was on time.
 
 Progress files contain only totals. They don't include answers or journals, and they're not tamper-proof: an "(edited)" mark only means the file changed after the app made it.
 
@@ -306,15 +330,19 @@ npm run dist:win        # unpacked Windows build; then: makensis installer/windo
 |---|---|
 | syntax | builds the app and checks it parses, with no duplicate function names |
 | validate-data | lessons, deep dives, questions, wrong-option notes, drills, hands-on tasks and exam forms |
-| labs | every step of all 62 labs: not already passing, fails with a wrong answer, passes with the model answer |
+| labs | every step of all 72 labs (the six dual-family labs on both Rocky and Debian): not already passing, fails with a wrong answer, passes with the model answer |
 | tickets | helpdesk tickets, the RHCSA track and the campaign |
 | pbq | plays all 40 hands-on tasks with and without the right answer |
 | examday | a full Exam day sitting, closed and resumed halfway, then scored |
-| features | drills, evidence, confidence, Just one card, deep-dive cards, cheat sheets, Classroom and every Options button |
+| features | drills, evidence, confidence, Just one card, deep-dive cards, cheat sheets, Classroom and assignments, the 8.0 study tools, community packs, Anki export and every Options button |
+| packs | every community question pack in packs/ |
+| i18n | the Spanish interface on every screen, content kept in English, and switching back |
+| rhcsa | the RHCSA track data, all 22 node2 exam tasks on the simulator, and a full exam attempt |
 | native | the Android bridge: back button and saving through the Share sheet |
 | smoke | opens every screen with an empty save and with a 6.3.0 save |
 | crawl | Electron clicks every button on every screen and fails on any error |
-| realvm | boots Real Linux in the desktop app and runs commands in it |
+| vmlabs | boots Real Linux in Node and plays all 14 graded labs, the 15 workbench challenges and the 11 node1 exam tasks |
+| realvm | boots Real Linux in the desktop app, runs commands, a graded lab, a workbench run and an RHCSA exam with node1 |
 | pwa | the website's service worker, offline cache and manifest |
 
 ### Project layout
@@ -329,6 +357,7 @@ src/                  app source, joined in a fixed order (scripts/order.js) int
   58*_c3d_*.js        the 3D characters (Three.js)
   64-69*.js           Training Hall, hands-on tasks, review, Library, Jobs and Deep Study
   70-77*.js           7.0: drills, Exam day, new task types, review cards, comfort, Real Linux, Classroom, phones
+  78-85*.js           8.0: graded VM labs, workbench, Debian mode, log cases, study tools, assignments, packs, Anki, Spanish, RHCSA exam
   6x_*.css, 70_seven.css   styles
 vendor/               Three.js and the OpenDyslexic font
 desktop/              Electron app (sandboxed page, strict Content Security Policy), icons and fonts
@@ -336,6 +365,7 @@ mobile/               Capacitor project for the Android app
 installer/windows/    NSIS installer script
 packaging/            Arch PKGBUILD, Flatpak manifest, AUR package
 kits/                 real Linux lab kits (setup, check and clean scripts)
+packs/                community question packs, built into the app (see packs/README.md)
 scripts/              build.js, order.js, build-pages.js, make-forms.js
 scripts/vm/           builds the Real Linux files (not kept in git; vm.lock.json records checksums)
 scripts/test/         the test suite and an old save as a fixture
@@ -368,7 +398,7 @@ Run `node scripts/test/labs.js`. Set `V=mylab` to print the full transcript. If 
 - The desktop and Android apps load only their own bundled files. The desktop app uses a strict Content Security Policy.
 - The website loads its fonts from Google Fonts.
 - Real Linux runs entirely on your device, with no network inside the VM.
-- Classroom progress files are made only when you press the button, and go only where you send them.
+- Classroom progress and assignment files are made only when you press the button, and go only where you send them.
 
 ---
 
@@ -376,7 +406,8 @@ Run `node scripts/test/labs.js`. Set `V=mylab` to print the full transcript. If 
 
 | Version | Highlights |
 |---|---|
-| **7.0** | Exam day simulator, Read the Signs, 40 hands-on tasks, Real Linux, 12 labs, deep dives for every lesson, comfort settings, Classroom, phones, test suite |
+| **8.0** | Graded Real Linux labs, scripting workbench, Debian vs RHEL, log detective, network labs, study tools, assignments, community packs, Anki export, Spanish, full RHCSA track and practice exam |
+| 7.0 | Exam day simulator, Read the Signs, 40 hands-on tasks, Real Linux, 12 labs, deep dives for every lesson, comfort settings, Classroom, phones, test suite |
 | 6.3 | 20 Tinker's Wilds lessons, "Why not the others?" for every Wilds question |
 | 6.2 | 20 exam lessons with deep dives and linked questions |
 | 6.1 | Deep Study: deep dives, "Why not the others?", the Exam objectives screen, 14 lessons and 122 questions |
@@ -391,7 +422,7 @@ Everything is in the [changelog](CHANGELOG.md).
 
 ## Disclaimer, license and credits
 
-This is an independent study aid. It is not affiliated with or endorsed by CompTIA, Red Hat, or the Rocky Enterprise Software Foundation. CompTIA and Linux+ are trademarks of CompTIA, Inc. Always check the official exam objectives for XK0-006.
+This is an independent study aid. It is not affiliated with or endorsed by CompTIA, Red Hat, or the Rocky Enterprise Software Foundation. CompTIA and Linux+ are trademarks of CompTIA, Inc. Red Hat, RHCSA and RHEL are trademarks of Red Hat, Inc. Always check the official exam objectives for XK0-006 and EX200.
 
 [MIT](LICENSE) © 2026 Jacob Holby.
 

@@ -1,6 +1,6 @@
 pkgbase = linux-plus-quest-bin
 	pkgdesc = Study for CompTIA Linux+ with lessons, battles, labs and an exam simulator
-	pkgver = 7.0.0
+	pkgver = 8.0.0
 	pkgrel = 1
 	url = https://github.com/OkuuCrow/linux-plus-quest
 	arch = x86_64
@@ -18,8 +18,8 @@ pkgbase = linux-plus-quest-bin
 	conflicts = linux-plus-quest
 	options = !strip
 	options = !debug
-	noextract = linux-plus-quest-7.0.0-x86_64.pkg.tar.xz
-	source = linux-plus-quest-7.0.0-x86_64.pkg.tar.xz::https://github.com/OkuuCrow/linux-plus-quest/releases/download/v7.0.0/linux-plus-quest-7.0.0-x86_64.pkg.tar.xz
+	noextract = linux-plus-quest-8.0.0-x86_64.pkg.tar.xz
+	source = linux-plus-quest-8.0.0-x86_64.pkg.tar.xz::https://github.com/OkuuCrow/linux-plus-quest/releases/download/v8.0.0/linux-plus-quest-8.0.0-x86_64.pkg.tar.xz
 	sha256sums = SKIP
 
 pkgname = linux-plus-quest-bin

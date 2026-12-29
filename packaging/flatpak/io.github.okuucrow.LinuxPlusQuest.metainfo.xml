@@ -15,6 +15,7 @@
   <url type="homepage">https://github.com/OkuuCrow/linux-plus-quest</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="8.0.0" date="2026-12-29"><description><p>Graded Real Linux labs, a scripting workbench, Debian vs RHEL, log detective cases, network labs, study tools, classroom assignments, community packs, Anki export, a Spanish interface and the full RHCSA track with a timed practice exam.</p></description></release>
     <release version="7.0.0" date="2026-12-28"><description><p>Exam day simulator, output drills, 40 hands-on tasks, 12 new labs, Real Linux mode, deep dives for every lesson, comfort settings, classroom mode, phone support.</p></description></release>
   </releases>
 </component>

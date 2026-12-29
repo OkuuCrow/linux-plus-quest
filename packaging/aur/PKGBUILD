@@ -3,7 +3,7 @@
 # Needs the release assets to be publicly downloadable (a public repository, or releases published elsewhere).
 pkgname=linux-plus-quest-bin
 _pkgname=linux-plus-quest
-pkgver=7.0.0
+pkgver=8.0.0
 pkgrel=1
 pkgdesc="Study for CompTIA Linux+ with lessons, battles, labs and an exam simulator"
 arch=('x86_64')
