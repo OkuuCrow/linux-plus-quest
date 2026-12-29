@@ -8,7 +8,7 @@ const SC3=(function(){
       x.fillStyle=o.c||'#f3e6c6';x.textBaseline='middle';x.fillText(text,14,(fs+22)/2+1);tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.userData={w:cv.width,h:cv.height};LBL.set(k,tex)}
     const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));const h=o.s||.13;sp.scale.set(h*tex.userData.w/tex.userData.h,h,1);sp.renderOrder=5;return sp}
   function mount(canvas,o={}){const soft=C3D.soft;let R;try{R=new T.WebGLRenderer({canvas,antialias:!soft,alpha:true,powerPreference:'low-power'})}catch(e){return null}
-    R.outputColorSpace=T.SRGBColorSpace;R.setClearColor(0,0);R.setPixelRatio(soft?Math.min(1,devicePixelRatio||1):Math.min(2,devicePixelRatio||1));
+    R.outputColorSpace=T.SRGBColorSpace;R.setClearColor(0,0);R.setPixelRatio(window.C3DPX?Math.max(.5,window.C3DPX*1.2):soft?Math.min(1,devicePixelRatio||1):Math.min(2,devicePixelRatio||1));
     const scene=new T.Scene();scene.add(new T.HemisphereLight(0xfff3dc,0x6a5038,1.55));const key=new T.DirectionalLight(0xfff0d6,1.9);key.position.set(-3,5,4);scene.add(key);const rim=new T.DirectionalLight(0xd9b26a,.9);rim.position.set(3,2.5,-3);scene.add(rim);
     const cam=new T.PerspectiveCamera(o.fov||34,1,.1,80);const root=new T.Group();scene.add(root);
     const c={R,scene,cam,root,canvas,yaw:o.yaw||0,pitch:o.pitch||.42,dist:o.dist||7,target:new T.Vector3(...(o.target||[0,.6,0])),yawLim:o.yawLim??.75,picks:[],t0:performance.now(),last:0,dirty:true,dead:false,onTick:null,onPick:o.onPick||null,hover:null,soft};

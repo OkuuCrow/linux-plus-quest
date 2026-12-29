@@ -2,7 +2,7 @@ Unicode true
 !include "MUI2.nsh"
 !define APPNAME "Linux+ Quest"
 !define APPEXE "Linux+ Quest.exe"
-!define VERSION "8.0.0"
+!define VERSION "8.1.0"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\LinuxPlusQuest"
 Name "${APPNAME}"
 OutFile "../../release/Linux-Plus-Quest-Setup-${VERSION}.exe"
@@ -23,7 +23,7 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
-VIProductVersion "8.0.0.0"
+VIProductVersion "8.1.0.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "FileDescription" "${APPNAME} installer"
 VIAddVersionKey "FileVersion" "${VERSION}"

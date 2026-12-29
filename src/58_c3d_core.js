@@ -128,7 +128,7 @@ const C3D=(()=>{
     if(kind!=='bust'&&r.wide)fh*=r.wide;
     const asp=cw/ch;const fov=cam.fov*Math.PI/180;let dist=(fh/2)/Math.tan(fov/2);if(asp<.62)dist*=.62/asp;
     cam.aspect=asp;cam.position.set(0,cy+(kind==='bust'?.04:.22),dist);cam.lookAt(0,cy,0);cam.updateProjectionMatrix()}
-  function draw(st){const el=st.el,rc=st.rect;const dpr=soft?Math.min(1.25,window.devicePixelRatio||1):Math.min(2,window.devicePixelRatio||1);const cw=Math.max(8,Math.round(rc.width*dpr)),ch=Math.max(8,Math.round(rc.height*dpr));
+  function draw(st){const el=st.el,rc=st.rect;const dpr=window.C3DPX?window.C3DPX:soft?Math.min(1.25,window.devicePixelRatio||1):Math.min(2,window.devicePixelRatio||1);const cw=Math.max(8,Math.round(rc.width*dpr)),ch=Math.max(8,Math.round(rc.height*dpr));
     if(el.width!==cw||el.height!==ch){el.width=cw;el.height=ch}
     if(cw>RW||ch>RH){RW=Math.max(RW,cw,256);RH=Math.max(RH,ch,256);R.setSize(RW,RH,false)}
     R.setViewport(0,0,cw,ch);R.setScissor(0,0,cw,ch);R.setScissorTest(true);R.clear();

@@ -1,6 +1,6 @@
 {
   "name": "linux-plus-quest-mobile",
-  "version": "8.0.0",
+  "version": "8.1.0",
   "private": true,
   "description": "Android app for Linux+ Quest, built with Capacitor from the web build.",
   "scripts": {
