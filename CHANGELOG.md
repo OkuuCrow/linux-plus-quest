@@ -1,5 +1,35 @@
 # Changelog
 
+## 8.1.0 — 2026-12-29
+
+A new look after role-playing games of the 1980s, 1990s and early 2000s. Design notes in docs/RETRO_UI.md.
+
+### Window styles
+- **16-bit** (new default): blue gradient windows with a bevelled white border, a pointing-hand cursor, and red, green and blue sliders for the window colour.
+- **8-bit**: black windows, thick white rounded borders, a triangle cursor.
+- **Pastel**: patterned windows in five flavours (Plain, Mint, Berry, Lemon, Cocoa).
+- **Stone**: carved stone and gold, serif type, like PC role-playing games of the late 90s.
+- **Terminal**: green, amber or white phosphor on black, with scanlines; pictures are tinted to match.
+- **Parchment**: the 8.0 look.
+
+### Everywhere
+- Every card, dialog, table, menu, status panel and toast is the same window. Hard pixel edges and whole-pixel shadows.
+- Pixel fonts (Press Start 2P, DotGothic16, VT323, Silkscreen), bundled for the desktop app and inlined in the web build. Code blocks keep a monospace font. A new Era font option follows the window style; Easy-to-read, OpenDyslexic and the system font still win when chosen.
+- A menu cursor next to the focused or hovered choice. Arrow keys move it between choices, Enter picks, Escape goes back.
+- Square-wave sounds for cursor, confirm and back; fanfares for level-ups and victories; a flash when a battle starts. Only with Sounds on, never in Quiet mode.
+- Text speed: Slow, Normal, Fast, Instant.
+- A title screen with Continue and Options (can be turned off), and optional CRT lines.
+- Battles: foe and party status windows under the battlefield, and a posterised battlefield and world map.
+- The 3D characters and lab rooms render at low resolution.
+- Windows open in four quick steps; Calm motion and Quiet mode turn all movement off.
+- Phones: the bottom command bar shows icons with small pixel labels.
+
+### Moving from 8.0
+- Saves move to the 16-bit style and the Era font once. An explicit reading-font choice is kept. Pick Parchment in Options, Window style, to go back.
+
+### Tests
+- New `retro` check: all six styles on every screen, the title screen, arrow keys, window colour, text speed and an old save. 17 checks in all.
+
 ## 8.0.0 — 2026-12-29
 
 Sixteen new tools: graded labs on Real Linux, more ways to study, sharing, Spanish, and the full RHCSA track.

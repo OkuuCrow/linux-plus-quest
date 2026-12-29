@@ -156,5 +156,104 @@
   "name": "83-rhcsa-result",
   "js": "(async()=>{const ax=addXP;addXP=()=>{};await rhxGrade();addXP=ax;scrollTo(0,0)})()",
   "wait": 1500
+ },
+ {
+  "name": "01-camp",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('home');scrollTo(0,0)",
+  "wait": 1500
+ },
+ {
+  "name": "03-world-map",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('map');scrollTo(0,0)",
+  "wait": 1500
+ },
+ {
+  "name": "04-lesson",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('learn','perm');scrollTo(0,0)",
+  "wait": 1800
+ },
+ {
+  "name": "05-battle",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;startQuiz('quiz',3,5);go('practice',1)",
+  "wait": 1600
+ },
+ {
+  "name": "07-treasure",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('capsules');scrollTo(0,0)",
+  "wait": 1400
+ },
+ {
+  "name": "14-training-hall",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('arcade');scrollTo(0,0)",
+  "wait": 1400
+ },
+ {
+  "name": "25-lab-room",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('labs','brk-ssh')",
+  "wait": 1800
+ },
+ {
+  "name": "27-study-plan",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;(()=>{const d=new Date();d.setDate(d.getDate()+30);S6().plan={date:d.toISOString().slice(0,10),min:45,rest:[0]};go('plan');scrollTo(0,0)})()",
+  "wait": 1400
+ },
+ {
+  "name": "29-spellbook",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('spellbook');scrollTo(0,0)",
+  "wait": 1200
+ },
+ {
+  "name": "33-deep-dive",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('learn','lvm')",
+  "wait": 1500,
+  "el": ".dsec",
+  "off": 120
+ },
+ {
+  "name": "35-why-not",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;(()=>{startQuiz('quiz',3,5);go('practice',1);const it=V.quiz.list[0];pick(it.ord.find(k=>k!==it.q.a))})()",
+  "wait": 1600,
+  "el": ".battlewin",
+  "off": 40
+ },
+ {
+  "name": "90-title",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;V.view='title';render()",
+  "wait": 1200
+ },
+ {
+  "name": "91-8-bit",
+  "js": "P.set.skin='s8';applySet();startQuiz('quiz',2,5);go('practice',1)",
+  "wait": 1600
+ },
+ {
+  "name": "92-pastel",
+  "js": "P.set.skin='pastel';P.set.flavor='berry';applySet();V.quiz=null;go('home');scrollTo(0,0)",
+  "wait": 1500
+ },
+ {
+  "name": "93-stone",
+  "js": "P.set.skin='stone';applySet();go('learn','perm');scrollTo(0,0)",
+  "wait": 1800
+ },
+ {
+  "name": "94-terminal",
+  "js": "P.set.skin='term';applySet();go('labs','selport')",
+  "wait": 1800
+ },
+ {
+  "name": "95-window-style",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('settings');scrollTo(0,0)",
+  "wait": 1200
+ },
+ {
+  "name": "96-parchment",
+  "js": "P.set.skin='parch';applySet();go('home');scrollTo(0,0)",
+  "wait": 1500
+ },
+ {
+  "name": "97-reset",
+  "js": "P.set.skin='s16';P.set.flavor='plain';P.set.phos='green';applySet();V.quiz=null;go('home')",
+  "wait": 300
  }
 ]

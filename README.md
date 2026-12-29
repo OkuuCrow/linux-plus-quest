@@ -5,7 +5,7 @@
 **Study for CompTIA Linux+ (XK0-006) as a calm, game-like adventure.**
 Short lessons, quiz battles, hands-on labs, a real Linux VM and a full practice exam, designed for people with ADHD and autism.
 
-[![Version](https://img.shields.io/badge/version-8.0.0-c9a44c)](https://github.com/OkuuCrow/linux-plus-quest/releases/latest)
+[![Version](https://img.shields.io/badge/version-8.1.0-c9a44c)](https://github.com/OkuuCrow/linux-plus-quest/releases/latest)
 [![Tests](https://github.com/OkuuCrow/linux-plus-quest/actions/workflows/test.yml/badge.svg)](https://github.com/OkuuCrow/linux-plus-quest/actions/workflows/test.yml)
 [![Website](https://img.shields.io/badge/play-in%20your%20browser-2f6b4f)](https://okuucrow.github.io/linux-plus-quest/)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20Android%20%7C%20iOS%20%7C%20Web-35543a)](#install)
@@ -13,7 +13,7 @@ Short lessons, quiz battles, hands-on labs, a real Linux VM and a full practice 
 
 ### [▶ Play now: okuucrow.github.io/linux-plus-quest](https://okuucrow.github.io/linux-plus-quest/)
 
-[Download](https://github.com/OkuuCrow/linux-plus-quest/releases/latest) · [Install on your phone](#phones-and-tablets) · [What's new in 8.0](#new-in-80) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/OkuuCrow/linux-plus-quest/releases/latest) · [Install on your phone](#phones-and-tablets) · [What's new in 8.1](#new-in-81) · [Changelog](CHANGELOG.md)
 
 ![Camp: Pip's dialog window, a wooden quest board with pinned notices, and the adventurer ledger](docs/screenshots/01-camp.png)
 
@@ -26,6 +26,7 @@ Short lessons, quiz battles, hands-on labs, a real Linux VM and a full practice 
 - [Why this exists](#why-this-exists)
 - [Play it](#play-it)
 - [What's inside](#whats-inside)
+- [New in 8.1](#new-in-81)
 - [New in 8.0](#new-in-80)
 - [Features](#features)
 - [Screenshots](#screenshots)
@@ -78,6 +79,7 @@ Most certification study tools are walls of text and timed quizzes. Linux+ Quest
 | **Cheat sheets** | One printable page per domain |
 | **Study tools** | Final week mode, energy check-in, welcome back plan, study-with-me room, command explainer, calendar export, Anki export, community question packs |
 | **Classroom** | Class codes, progress files, assignments with due dates and a teacher dashboard, with no server |
+| **Six window styles** | 16-bit, 8-bit, Pastel, Stone, Terminal and Parchment, with pixel fonts, a menu cursor, arrow-key menus and retro sounds |
 | **English and Spanish** | Menus, buttons and settings in Spanish; lessons and questions stay in English, the exam's language |
 | **7 regions and bosses** | A world map with a guardian and a ten-question boss for each region, plus a boss rush |
 | **24 story chapters, 93 collectibles, 29 badges, 11 ranks** | Friendship stories, hats, titles, terminal themes, lore cards and a pet penguin |
@@ -97,6 +99,30 @@ Most certification study tools are walls of text and timed quizzes. Linux+ Quest
 Pip the robot is your guide at Camp. The **Exam objectives** screen in the Library maps everything to the 29 official XK0-006 objectives.
 
 ---
+
+## New in 8.1
+
+8.1 rebuilds the look of the whole app after role-playing games of the 1980s, 1990s and early 2000s. The design notes are in [docs/RETRO_UI.md](docs/RETRO_UI.md), and the details are in the [release notes](RELEASE_NOTES_8.1.0.md).
+
+| | |
+|:---:|:---:|
+| ![The title screen: LINUX+ QUEST in a pixel font with Continue and Options in a blue window](docs/screenshots/90-title.png) | ![A battle in the 16-bit style: blue windows, the foe and party status windows under the battlefield](docs/screenshots/05-battle.png) |
+| **A title screen** with Continue and Options. | **16-bit** (the new default): blue windows, a pointing hand, status windows in battle. |
+| ![A battle in the 8-bit style: black windows with thick white borders](docs/screenshots/91-8-bit.png) | ![Camp in the Pastel style with patterned berry-coloured windows](docs/screenshots/92-pastel.png) |
+| **8-bit**: black windows, white borders, a triangle cursor. | **Pastel**: patterned windows in five flavours. |
+| ![A lesson in the Stone style: carved stone panels with gold edges](docs/screenshots/93-stone.png) | ![A dungeon in the Terminal style: green phosphor text on black](docs/screenshots/94-terminal.png) |
+| **Stone**: carved stone and gold, like PC role-playing games. | **Terminal**: green, amber or white phosphor with scanlines. |
+| ![Options: the window style picker with red, green and blue sliders for the window colour](docs/screenshots/95-window-style.png) | ![Camp in the Parchment style from 8.0](docs/screenshots/96-parchment.png) |
+| **Options, Window style**, with window colour sliders. | **Parchment**, the 8.0 look, is still there. |
+
+- **Every box is a window**, with hard pixel edges and whole-pixel text shadows.
+- **Pixel fonts**: Press Start 2P for titles and menus, DotGothic16 for text, VT323 in Terminal. Code stays in a monospace font so `l`, `1` and `I` never look alike, and the reading-font choices (Easy-to-read, OpenDyslexic, system font) still work.
+- **A menu cursor**: a hand, a triangle, an arrow or a caret next to the choice. The **arrow keys** move it, **Enter** picks, **Esc** goes back.
+- **Retro sounds** for the cursor, confirm and back, a fanfare when you level up or win, and a flash when a battle starts (with Sounds on).
+- **Battles** get classic status windows for the foe and your party, and a posterised battlefield.
+- **The 3D party** is drawn at low resolution, like late-90s 3D.
+- **Text speed** (Slow, Normal, Fast, Instant), **CRT lines**, and a **title screen** you can turn off.
+- 8.0 saves move to the 16-bit style once. Pick Parchment in Options to go back.
 
 ## New in 8.0
 
@@ -220,14 +246,14 @@ Download from **[Releases](https://github.com/OkuuCrow/linux-plus-quest/releases
 
 | System | File | How |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_8.0.0_amd64.deb` | `sudo apt install ./linux-plus-quest_8.0.0_amd64.deb` |
-| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-8.0.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-8.0.0.x86_64.rpm` |
-| openSUSE | `linux-plus-quest-8.0.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-8.0.0.x86_64.rpm` |
-| Arch, EndeavourOS, Manjaro | `linux-plus-quest-8.0.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-8.0.0-x86_64.pkg.tar.xz` |
-| Any Linux | `Linux-Plus-Quest-8.0.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-8.0.0-x86_64.AppImage && ./Linux-Plus-Quest-8.0.0-x86_64.AppImage` |
-| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-8.0.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
-| Windows (portable) | `Linux-Plus-Quest-8.0.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
-| Any browser, offline file | `linux-plus-quest-web-8.0.0.html` | Open the file in a browser. (Real Linux needs the website or a desktop or Android app.) |
+| Debian, Ubuntu, Mint, Pop!_OS | `linux-plus-quest_8.1.0_amd64.deb` | `sudo apt install ./linux-plus-quest_8.1.0_amd64.deb` |
+| Fedora, RHEL, Rocky, Alma | `linux-plus-quest-8.1.0.x86_64.rpm` | `sudo dnf install ./linux-plus-quest-8.1.0.x86_64.rpm` |
+| openSUSE | `linux-plus-quest-8.1.0.x86_64.rpm` | `sudo zypper install ./linux-plus-quest-8.1.0.x86_64.rpm` |
+| Arch, EndeavourOS, Manjaro | `linux-plus-quest-8.1.0-x86_64.pkg.tar.xz` | `sudo pacman -U ./linux-plus-quest-8.1.0-x86_64.pkg.tar.xz` |
+| Any Linux | `Linux-Plus-Quest-8.1.0-x86_64.AppImage` | `chmod +x Linux-Plus-Quest-8.1.0-x86_64.AppImage && ./Linux-Plus-Quest-8.1.0-x86_64.AppImage` |
+| Windows 10/11 (installer) | `Linux-Plus-Quest-Setup-8.1.0.exe` | Run it. It installs for your account only and doesn't need admin rights. |
+| Windows (portable) | `Linux-Plus-Quest-8.1.0-Windows-portable.zip` | Unzip it and run `Linux+ Quest.exe`. |
+| Any browser, offline file | `linux-plus-quest-web-8.1.0.html` | Open the file in a browser. (Real Linux needs the website or a desktop or Android app.) |
 
 > **Windows note:** the builds aren't code-signed yet, so SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**. A ready-made signing workflow is described in [docs/SIGNING.md](docs/SIGNING.md).
 
@@ -274,7 +300,8 @@ More detail, including building the APK yourself, is in [docs/MOBILE.md](docs/MO
 | `F`, `←`, `→` (Exam day) | Flag, previous item, next item |
 | `Up` / `Down` | Command history in the terminal |
 | `Tab` | Complete a command or path in the terminal |
-| `Esc` | Close a pop-up |
+| `Esc` | Close a pop-up, or go back a screen (retro styles) |
+| Arrow keys | Move the menu cursor between choices (retro styles) |
 
 The **Focus** button under the menu starts a study timer with breaks.
 
@@ -337,6 +364,7 @@ npm run dist:win        # unpacked Windows build; then: makensis installer/windo
 | features | drills, evidence, confidence, Just one card, deep-dive cards, cheat sheets, Classroom and assignments, the 8.0 study tools, community packs, Anki export and every Options button |
 | packs | every community question pack in packs/ |
 | i18n | the Spanish interface on every screen, content kept in English, and switching back |
+| retro | all six window styles on every screen, the title screen, arrow keys, window colour, text speed and moving an 8.0 save |
 | rhcsa | the RHCSA track data, all 22 node2 exam tasks on the simulator, and a full exam attempt |
 | native | the Android bridge: back button and saving through the Share sheet |
 | smoke | opens every screen with an empty save and with a 6.3.0 save |
@@ -357,6 +385,7 @@ src/                  app source, joined in a fixed order (scripts/order.js) int
   58*_c3d_*.js        the 3D characters (Three.js)
   64-69*.js           Training Hall, hands-on tasks, review, Library, Jobs and Deep Study
   70-77*.js           7.0: drills, Exam day, new task types, review cards, comfort, Real Linux, Classroom, phones
+  71_retro.css, 86_retro.js   8.1: the retro window styles, cursor, keys, sounds and title screen
   78-85*.js           8.0: graded VM labs, workbench, Debian mode, log cases, study tools, assignments, packs, Anki, Spanish, RHCSA exam
   6x_*.css, 70_seven.css   styles
 vendor/               Three.js and the OpenDyslexic font
@@ -406,7 +435,8 @@ Run `node scripts/test/labs.js`. Set `V=mylab` to print the full transcript. If 
 
 | Version | Highlights |
 |---|---|
-| **8.0** | Graded Real Linux labs, scripting workbench, Debian vs RHEL, log detective, network labs, study tools, assignments, community packs, Anki export, Spanish, full RHCSA track and practice exam |
+| **8.1** | Retro RPG look: six window styles, pixel fonts, menu cursor and arrow keys, retro sounds, title screen, text speed |
+| 8.0 | Graded Real Linux labs, scripting workbench, Debian vs RHEL, log detective, network labs, study tools, assignments, community packs, Anki export, Spanish, full RHCSA track and practice exam |
 | 7.0 | Exam day simulator, Read the Signs, 40 hands-on tasks, Real Linux, 12 labs, deep dives for every lesson, comfort settings, Classroom, phones, test suite |
 | 6.3 | 20 Tinker's Wilds lessons, "Why not the others?" for every Wilds question |
 | 6.2 | 20 exam lessons with deep dives and linked questions |
